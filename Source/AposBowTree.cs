@@ -199,6 +199,8 @@ public static class AposBowTree
         if (n > 0) AposReactions.Add(AposReactions.Pierce, pierceDmg, n);
     }
 
+    static readonly Color SplinterColor = new Color(0.85f, 1f, 0.7f);
+
     // splinters from a point: each to one of the nearest zombies (not the centre one); chain = may split again
     static void Burst(EntityPlayerLocal player, Vector3 pos, EntityAlive centre, int n, string element, bool full, bool chain)
     {
@@ -211,10 +213,18 @@ public static class AposBowTree
         if (needles) dmg *= 1f + DrawBonus(player);           // Thousand Needles: the full draw bonus
         if (R("A8") > 0) dmg *= 2f;                             // Splinter Storm: every splinter in the head
         int hits = Mathf.Min(n, near.Count);
+        // the burst is seen even with nobody around: splinters that found no zombie fly off as short streaks
+        Vector3 from = centre != null ? AposFx3D.Chest(centre) : pos + Vector3.up;
+        for (int i = hits; i < Mathf.Min(n, 10); i++)
+        {
+            float a = Random.value * Mathf.PI * 2f;
+            Vector3 dir = new Vector3(Mathf.Cos(a), Random.Range(-0.35f, 0.25f), Mathf.Sin(a));
+            AposFx3D.Tracer(from, from + dir * Random.Range(1.5f, 2.5f), SplinterColor, 0.25f);
+        }
         for (int i = 0; i < hits; i++)
         {
             EntityAlive e = near[i];
-            AposFx3D.Tracer(pos, AposFx3D.Chest(e), new Color(0.85f, 1f, 0.7f), 0.25f);   // the splinter's flight
+            AposFx3D.Tracer(from, AposFx3D.Chest(e), SplinterColor, 0.35f);   // the splinter's flight
             Splinter(player, e, dmg, element, chain);
             // Thousand Needles: the splinter goes on through one more zombie
             if (needles && i + hits < near.Count) Splinter(player, near[i + hits], dmg, element, false);

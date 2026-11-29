@@ -221,8 +221,8 @@ public static class AposFx3D
             AposFxAnim a = go.AddComponent<AposFxAnim>();
             a.Kind = 3; a.Life = life; a.Color = color; a.A = from - Origin.position; a.B = to - Origin.position;
             a.L1 = core; a.L2 = glow;
-            core.startWidth = core.endWidth = 0.04f;
-            glow.startWidth = glow.endWidth = 0.18f;
+            core.startWidth = 0.03f; core.endWidth = 0.06f;
+            glow.startWidth = 0.1f; glow.endWidth = 0.25f;
             core.positionCount = glow.positionCount = 2;
             a.Step(0f);
         }
