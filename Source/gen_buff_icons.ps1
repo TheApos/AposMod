@@ -236,6 +236,22 @@ $icons['ui_apos_crippled'] = {
     $g.DrawLine($p, 96, 104, 110, 112)                                      # footrest to the small wheel
 }
 
+# A drop of blood: knife Bloodsucker stacks and Hot Blood, bleeding and the bow's Hunter's Wound above zombies
+# (the vanilla "drop" sprite is the drop-item arrow, not blood)
+$icons['ui_apos_blood'] = {
+    param($g)
+    $d = New-Object Drawing.Drawing2D.GraphicsPath
+    $d.AddBezier(64, 4, 58, 30, 22, 56, 22, 82)                            # left side down from the tip
+    $d.AddArc(22, 40, 84, 84, 180, -180)                                    # round bottom
+    $d.AddBezier(106, 82, 106, 56, 70, 30, 64, 4)                           # right side back to the tip
+    $d.CloseFigure()
+    $g.FillPath($white, $d)
+    $g.CompositingMode = 'SourceCopy'
+    $hl = New-Object Drawing.Pen([Drawing.Color]::Transparent, 7); $hl.StartCap = 'Round'; $hl.EndCap = 'Round'
+    $g.DrawArc($hl, 36, 54, 56, 56, 150, 50)                                # a highlight on the left
+    $g.CompositingMode = 'SourceOver'
+}
+
 # Backstab / Spine Strike (knife): a figure seen from behind with a knife stuck in its spine
 $icons['ui_apos_backstab'] = {
     param($g)

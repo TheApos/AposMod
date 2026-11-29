@@ -85,7 +85,7 @@ public static class AposStatus
         if (slow > 0.001f) Add("run", "-" + Pct(slow), new Color(0.45f, 0.75f, 1f));
         // machine gun Suppression: its own icon (a figure shielding itself), how much it slows
         if (b.HasBuff("buffAposSuppressed") && -b.GetCustomVar("aposSupSlow") > 0.001f) Add("ui_apos_suppressed", "-" + Pct(-b.GetCustomVar("aposSupSlow")), new Color(0.45f, 0.75f, 1f));
-        if (b.HasBuff("buffAposWound")) Add("drop", "x" + Mathf.Max(1, (int)b.GetCustomVar("aposWound")), new Color(1f, 0.35f, 0.3f));
+        if (b.HasBuff("buffAposWound")) Add("ui_apos_blood", "x" + Mathf.Max(1, (int)b.GetCustomVar("aposWound")), new Color(1f, 0.35f, 0.3f));
         if (b.HasBuff("buffAposShattered")) Add("ui_apos_shattered", "+50%", new Color(1f, 0.6f, 0.2f));
         // spear "Tip in the Wound": +25% per hit on it, up to +100%
         if (b.GetCustomVar("aposTip") > 0f && b.GetCustomVar("aposTipHits") > 0f) Add("spear", "+" + Mathf.RoundToInt(25f * b.GetCustomVar("aposTipHits")) + "%", new Color(1f, 0.5f, 0.3f));
@@ -99,7 +99,7 @@ public static class AposStatus
     static readonly string[] EffectPrefix = { "buffBurning", "buffInjuryBleeding", "buffAposDeepBleed", "buffInjuryStunned0", "buffInjuryKnockdown0",
                                               "buffInjuryCrippled01", "buffShocked", "buffAposCorroded", "buffAposAcidSlow", "buffAposEmp", "buffAposConfused", "buffAposMiasma" };
     static readonly int[] EffectKind = { 0, 1, 1, 2, 2, 3, 4, 5, 5, 4, 6, 7 };
-    static readonly string[] KindIcon = { "fire", "critical", "stunned", "ui_apos_crippled", "electric_power", "drop", "twitch_confused_controls", "infection" };
+    static readonly string[] KindIcon = { "fire", "critical", "stunned", "ui_apos_crippled", "electric_power", "ui_apos_blood", "twitch_confused_controls", "infection" };
     static readonly Color[] KindColor =
     {
         new Color(1f, 0.5f, 0.1f), new Color(1f, 0.2f, 0.2f), new Color(1f, 0.6f, 0.1f), new Color(1f, 0.45f, 0.45f),
