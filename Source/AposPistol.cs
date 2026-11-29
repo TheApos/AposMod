@@ -200,6 +200,7 @@ public static class AposPistol
             hitsInRow = 0;
             squad = true;
             AposHud.FlashSprite("ui_apos_squad");
+            AposFx3D.Impact(player, target, 1.5f, new Color(1f, 0.45f, 0.2f), 5f);   // the x10 shot lands
         }
         bool asHead = head || squad || AposCrossbow.BodyAsHead(target); // crossbow Weak Spot on a marked zombie
         if (squad) mult *= SquadMult;

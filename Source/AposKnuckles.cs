@@ -155,9 +155,16 @@ public static class AposKnuckles
             bloodBank = 0f;
             if (used > 0 && R("A6") > 0) player.AddHealth(Mathf.RoundToInt(LickWounds[R("A6")] * used));
             if (!response.Fatal && used > 0) AposKnock.Ragdoll(target, player.position, 300f, lastFull && R("A8") > 0 ? 3f : 1.5f);
+            // Counter Punch: the more charges went into it, the bigger the blast (Knockout: red and heavy)
+            if (used > 0)
+            {
+                bool knockout = lastFull && R("A8") > 0;
+                AposFx3D.Impact(player, target, Mathf.Min(3.5f, 0.8f + used * 0.4f), knockout ? new Color(1f, 0.25f, 0.2f) : new Color(1f, 0.55f, 0.2f), knockout ? 14f : 3f + used * 1.5f);
+            }
             // King of the Ring: full charges and a 10+ combo: the power punch knocks down everyone within 3 m at 50%
             if (R("H3") > 0 && lastFull && combo >= 10)
             {
+                AposFx3D.Shockwave(target.position, 3f, new Color(1f, 0.8f, 0.3f), 0.5f);
                 foreach (EntityAlive e in AposMelee.Around(target.position, 3f))
                 {
                     if (e == target) continue;

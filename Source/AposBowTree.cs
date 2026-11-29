@@ -214,6 +214,7 @@ public static class AposBowTree
         for (int i = 0; i < hits; i++)
         {
             EntityAlive e = near[i];
+            AposFx3D.Tracer(pos, AposFx3D.Chest(e), new Color(0.85f, 1f, 0.7f), 0.25f);   // the splinter's flight
             Splinter(player, e, dmg, element, chain);
             // Thousand Needles: the splinter goes on through one more zombie
             if (needles && i + hits < near.Count) Splinter(player, near[i + hits], dmg, element, false);

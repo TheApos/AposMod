@@ -178,6 +178,7 @@ public static class AposShotgun
             // Shockwave: any shotgun kill knocks down everyone within 2.5 m of the body
             if (R("H1") > 0)
             {
+                AposFx3D.Shockwave(target.position, 2.5f, new Color(1f, 0.75f, 0.35f), 0.45f);
                 foreach (EntityAlive e in Around(target, 2.5f)) AposKnock.Ragdoll(e, target.position, 300f, 1.5f);
             }
             // Blood and Bone: a zombie that dies bleeding sprays everyone within 3 m
@@ -203,6 +204,8 @@ public static class AposShotgun
         knocked.Add(target.entityId);
         float time = elite ? 1.5f : down + Bouncer[bouncer];
         AposKnock.Ragdoll(target, player.position, force, time);
+        bool slug = force >= SlugForce;
+        AposFx3D.Impact(player, target, slug ? 1.8f : 1.1f, new Color(1f, 0.75f, 0.35f), slug ? 5f : 0f);   // the throw: slugs shake
         if (R("A5") > 0) target.Buffs.AddBuff(Shattered, -1, true, false, time + 3f);
         if (R("H2") > 0) target.Buffs.AddBuff("buffInjuryBleeding");
         int ram = R("A3");

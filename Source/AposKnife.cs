@@ -114,8 +114,10 @@ public static class AposKnife
         if (lastSpine)
         {
             Audio.Manager.PlayInsidePlayerHead("breakleg", player.entityId);
+            AposFx3D.Impact(player, target, 1.2f, new Color(0.95f, 0.12f, 0.12f), 6f);
             if (dealt > 0) AposReactions.Add(AposReactions.SpineStrike, dealt, 1);
         }
+        else if (lastBackstab) AposFx3D.Flash(AposFx3D.Chest(target), new Color(1f, 0.5f, 0.15f), 3f, 3f, 0.25f);
         AddStacks(player, lastPower ? 2 : 1);
         if (lastCrit && R("H1") > 0) AddStacks(player, 3);
         if (lastCrit && R("H3") > 0)

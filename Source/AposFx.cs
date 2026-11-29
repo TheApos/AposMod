@@ -207,6 +207,58 @@ public static class AposFx3D
         Shockwave(at, radius, orange, 0.45f);
     }
 
+    // a straight light streak between two points, fading (rifle ricochets, bow splinters)
+    public static void Tracer(Vector3 from, Vector3 to, Color color, float life)
+    {
+        try
+        {
+            GameObject go = Make("AposTracer", from);
+            LineRenderer core = Line(go, true);
+            if (core == null) { Object.Destroy(go); return; }
+            GameObject g2 = new GameObject("glow");
+            g2.transform.SetParent(go.transform, false);
+            LineRenderer glow = Line(g2, true);
+            AposFxAnim a = go.AddComponent<AposFxAnim>();
+            a.Kind = 3; a.Life = life; a.Color = color; a.A = from - Origin.position; a.B = to - Origin.position;
+            a.L1 = core; a.L2 = glow;
+            core.startWidth = core.endWidth = 0.04f;
+            glow.startWidth = glow.endWidth = 0.18f;
+            core.positionCount = glow.positionCount = 2;
+            a.Step(0f);
+        }
+        catch (System.Exception e) { Debug.LogWarning("[AposMod] Tracer fx: " + e.Message); }
+    }
+
+    // a hit that lands hard: a ring at the feet, a flash at the chest, a camera shake (0 = none)
+    public static void Impact(EntityPlayerLocal player, EntityAlive e, float radius, Color color, float shake)
+    {
+        if (e == null) return;
+        Shockwave(e.position, radius, color, 0.35f + radius * 0.05f);
+        Flash(Chest(e), color, radius * 2.5f, 3f + radius, 0.3f);
+        if (shake > 0f) ShakeCamera(player, 0.25f, shake);
+    }
+
+    // the baton's Chain Lightning: a flash, a fast ring at the chest and a shock wave over the ground to the radius,
+    // an arc to every zombie hit, arcs hopping from zombie to zombie, and a short camera shake
+    public static void ChainLightning(EntityPlayerLocal player, EntityAlive center, float radius, List<EntityAlive> hit)
+    {
+        Color blue = new Color(0.45f, 0.8f, 1f);
+        Vector3 at = Chest(center);
+        Flash(at, blue, radius * 3f, 8f, 0.45f);
+        Shockwave(at, radius * 0.5f, Color.Lerp(blue, Color.white, 0.6f), 0.25f);
+        Shockwave(center.position, radius, blue, 0.55f);
+        Shockwave(center.position, radius * 1.15f, new Color(0.3f, 0.55f, 1f), 0.75f);
+        EntityAlive prev = null;
+        foreach (EntityAlive e in hit)
+        {
+            if (e == null || e == center) continue;
+            Lightning(at, Chest(e), blue, 0.35f);
+            if (prev != null) Lightning(Chest(prev), Chest(e), new Color(0.6f, 0.85f, 1f), 0.25f);
+            prev = e;
+        }
+        ShakeCamera(player, 0.3f, 8f);
+    }
+
     // the sledge's Earthquake: dust and a bang at the impact, a fast bright ring and a slower wide one, a warm flash and
     // the camera shaking. big = the main quake (Doomsday: red), otherwise the Aftershock echo (smaller)
     public static void Quake(EntityPlayerLocal player, Vector3 at, float radius, bool big, bool doomsday)
@@ -243,7 +295,7 @@ public static class AposFx3D
 
 public class AposFxAnim : MonoBehaviour
 {
-    public int Kind;          // 0 lightning, 1 light, 2 ring
+    public int Kind;          // 0 lightning, 1 light, 2 ring, 3 tracer
     public float Life, Size;
     public Color Color;
     public Vector3 A, B;
@@ -287,6 +339,14 @@ public class AposFxAnim : MonoBehaviour
             L1.startColor = L1.endColor = new Color(core.r, core.g, core.b, fade);
             if (L2 != null) L2.startColor = L2.endColor = new Color(Color.r, Color.g, Color.b, 0.45f * fade);
         }
+        else if (Kind == 3)
+        {
+            L1.SetPosition(0, A); L1.SetPosition(1, B);
+            L2.SetPosition(0, A); L2.SetPosition(1, B);
+            Color core = Color.Lerp(Color, Color.white, 0.6f);
+            L1.startColor = new Color(core.r, core.g, core.b, 0.2f * fade); L1.endColor = new Color(core.r, core.g, core.b, fade);
+            L2.startColor = new Color(Color.r, Color.g, Color.b, 0f); L2.endColor = new Color(Color.r, Color.g, Color.b, 0.4f * fade);
+        }
         else if (Kind == 1)
         {
             if (Light != null) Light.intensity = Size * fade * fade;
@@ -311,7 +371,7 @@ public class AposFxCommand : ConsoleCmdAbstract
 {
     public override string[] getCommands() { return new string[] { "aposfx" }; }
 
-    public override string getDescription() { return "AposMod: show an effect in front of you: aposfx shock|boom|bolt|quake [doom]|echo|knock"; }
+    public override string getDescription() { return "AposMod: show an effect in front of you: aposfx shock|boom|bolt|quake [doom]|echo|knock|chain|impact|tracer"; }
 
     public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
     {
@@ -325,6 +385,16 @@ public class AposFxCommand : ConsoleCmdAbstract
         else if (what == "quake") AposFx3D.Quake(p, at, 4f, true, _params.Count > 1 && _params[1] == "doom");
         else if (what == "echo") AposFx3D.Quake(p, at, 4f, false, false);
         else if (what == "knock") AposFx3D.Knock(p, p);
+        else if (what == "chain") AposFx3D.ChainLightning(p, p, 4f, new List<EntityAlive>());
+        else if (what == "impact") { AposFx3D.Shockwave(at, 2f, new Color(1f, 0.7f, 0.25f), 0.45f); AposFx3D.Flash(at, new Color(1f, 0.7f, 0.25f), 5f, 5f, 0.3f); AposFx3D.ShakeCamera(p, 0.25f, 6f); }
+        else if (what == "tracer")
+        {
+            for (int i = 0; i < 3; i++)
+            {
+                float a = (i - 1) * 0.6f;
+                AposFx3D.Tracer(at, at + new Vector3(Mathf.Cos(a) * f.x - Mathf.Sin(a) * f.z, 0f, Mathf.Sin(a) * f.x + Mathf.Cos(a) * f.z) * 5f, new Color(1f, 0.85f, 0.4f), 0.4f);
+            }
+        }
         else if (what == "bolt") AposFx3D.Lightning(p.getHeadPosition() + f, at, new Color(0.45f, 0.8f, 1f), 0.5f);
         else
         {

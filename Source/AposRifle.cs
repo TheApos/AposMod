@@ -146,8 +146,10 @@ public static class AposRifle
         done.Add(center.entityId);
         string element = null;
         foreach (string el in Elements) if (center.Buffs.HasBuff(el)) { element = el; break; }
+        Color streak = new Color(1f, 0.85f, 0.4f);
         for (int i = 0; i < n; i++)
         {
+            if (!done.Contains(near[i].entityId)) AposFx3D.Tracer(AposFx3D.Chest(center), AposFx3D.Chest(near[i]), streak, 0.3f);
             Bounce(player, near[i], per, element, done);
             if (!storm || !allowChain) continue;
             // Ricochet Storm: every ricochet jumps on to 2 more zombies (each zombie once)
@@ -156,6 +158,7 @@ public static class AposRifle
             for (int j = 0; j < next.Count && k < 2; j++)
             {
                 if (done.Contains(next[j].entityId)) continue;
+                AposFx3D.Tracer(AposFx3D.Chest(near[i]), AposFx3D.Chest(next[j]), streak, 0.3f);
                 Bounce(player, next[j], per, element, done);
                 k++;
             }

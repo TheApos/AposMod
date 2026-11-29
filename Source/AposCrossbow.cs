@@ -38,7 +38,11 @@ public static class AposCrossbow
     {
         if (e == null || e.IsDead() || e is EntityPlayer) return;
         float time = 10f + Mathf.Min(20f, Lasting[R("A2")] * AposAffixes.Level(player, "attPerception"));
-        if (!Marked(e)) e.Buffs.SetCustomVar("aposMarkHops", Hops[R("A6")]);
+        if (!Marked(e))
+        {
+            e.Buffs.SetCustomVar("aposMarkHops", Hops[R("A6")]);
+            AposFx3D.Impact(player, e, 1f, new Color(1f, 0.2f, 0.2f), 0f);   // newly marked: a red ring and a flash
+        }
         e.Buffs.SetCustomVar("aposMarkTime", time);
         e.Buffs.AddBuff("buffAposMark");
     }
