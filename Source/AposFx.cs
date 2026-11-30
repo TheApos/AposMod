@@ -229,6 +229,20 @@ public static class AposFx3D
         catch (System.Exception e) { Debug.LogWarning("[AposMod] Tracer fx: " + e.Message); }
     }
 
+    // a spray of short sparks from a point, in a cone around a direction (shotgun hits)
+    public static void Sparks(Vector3 from, Vector3 dir, int count, float spread, float length, Color color)
+    {
+        dir.y = 0f;
+        if (dir.sqrMagnitude < 0.001f) dir = Vector3.forward;
+        dir.Normalize();
+        Vector3 side = Vector3.Cross(Vector3.up, dir);
+        for (int i = 0; i < count; i++)
+        {
+            Vector3 d = dir + side * Random.Range(-spread, spread) + Vector3.up * Random.Range(-0.3f, 0.6f);
+            Tracer(from, from + d.normalized * length * Random.Range(0.6f, 1.2f), color, Random.Range(0.2f, 0.35f));
+        }
+    }
+
     // a hit that lands hard: a ring at the feet, a flash at the chest, a camera shake (0 = none)
     public static void Impact(EntityPlayerLocal player, EntityAlive e, float radius, Color color, float shake)
     {
@@ -371,7 +385,7 @@ public class AposFxCommand : ConsoleCmdAbstract
 {
     public override string[] getCommands() { return new string[] { "aposfx" }; }
 
-    public override string getDescription() { return "AposMod: show an effect in front of you: aposfx shock|boom|bolt|quake [doom]|echo|knock|chain|impact|tracer"; }
+    public override string getDescription() { return "AposMod: show an effect in front of you: aposfx shock|boom|bolt|quake [doom]|echo|knock|chain|impact|tracer|slug"; }
 
     public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
     {
@@ -385,6 +399,15 @@ public class AposFxCommand : ConsoleCmdAbstract
         else if (what == "quake") AposFx3D.Quake(p, at, 4f, true, _params.Count > 1 && _params[1] == "doom");
         else if (what == "echo") AposFx3D.Quake(p, at, 4f, false, false);
         else if (what == "knock") AposFx3D.Knock(p, p);
+        else if (what == "slug")
+        {
+            Color hot = new Color(1f, 0.7f, 0.3f);
+            AposFx3D.Sparks(at + Vector3.up, f, 10, 0.6f, 3f, hot);
+            AposFx3D.Flash(at + Vector3.up, hot, 7f, 7f, 0.3f);
+            AposFx3D.Shockwave(at, 1.2f, Color.Lerp(hot, Color.white, 0.5f), 0.25f);
+            AposFx3D.Shockwave(at, 2.5f, hot, 0.5f);
+            AposFx.Blast(at); AposFx3D.ShakeCamera(p, 0.25f, 6f);
+        }
         else if (what == "chain") AposFx3D.ChainLightning(p, p, 4f, new List<EntityAlive>());
         else if (what == "impact") { AposFx3D.Shockwave(at, 2f, new Color(1f, 0.7f, 0.25f), 0.45f); AposFx3D.Flash(at, new Color(1f, 0.7f, 0.25f), 5f, 5f, 0.3f); AposFx3D.ShakeCamera(p, 0.25f, 6f); }
         else if (what == "tracer")

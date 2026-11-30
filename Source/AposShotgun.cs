@@ -204,8 +204,19 @@ public static class AposShotgun
         knocked.Add(target.entityId);
         float time = elite ? 1.5f : down + Bouncer[bouncer];
         AposKnock.Ragdoll(target, player.position, force, time);
+        // the throw: a spray of sparks flying on in the shot's direction, a flash and rings; a slug also kicks up dust and shakes
         bool slug = force >= SlugForce;
-        AposFx3D.Impact(player, target, slug ? 1.8f : 1.1f, new Color(1f, 0.75f, 0.35f), slug ? 5f : 0f);   // the throw: slugs shake
+        Color hot = new Color(1f, 0.7f, 0.3f);
+        Vector3 chest = AposFx3D.Chest(target), push = target.position - player.position;
+        AposFx3D.Sparks(chest, push, slug ? 10 : 6, slug ? 0.6f : 0.9f, slug ? 3f : 2f, hot);
+        AposFx3D.Flash(chest, hot, slug ? 7f : 4f, slug ? 7f : 4f, 0.3f);
+        AposFx3D.Shockwave(target.position, slug ? 1.2f : 0.8f, Color.Lerp(hot, Color.white, 0.5f), 0.25f);
+        AposFx3D.Shockwave(target.position, slug ? 2.5f : 1.4f, hot, 0.5f);
+        if (slug)
+        {
+            AposFx.Blast(target.position + Vector3.up * 0.2f);
+            AposFx3D.ShakeCamera(player, 0.25f, 6f);
+        }
         if (R("A5") > 0) target.Buffs.AddBuff(Shattered, -1, true, false, time + 3f);
         if (R("H2") > 0) target.Buffs.AddBuff("buffInjuryBleeding");
         int ram = R("A3");
