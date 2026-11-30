@@ -683,6 +683,8 @@
 				<!-- melee trees: stamina of power / normal swings -->
 				<passive_effect name="StaminaLoss" operation="perc_add" value="@aposMStamPower" tags="secondary"/>
 				<passive_effect name="StaminaLoss" operation="perc_add" value="@aposMStamNormal" tags="primary"/>
+				<!-- ...and the food the extra power-swing stamina would cost to regain is taken off (Source/AposMastery.cs) -->
+				<passive_effect name="FoodLossPerStaminaPointGained" operation="perc_add" value="@aposMFoodStam"/>
 				<!-- spear tree: the power hit goes through more zombies -->
 				<passive_effect name="EntityPenetrationCount" operation="base_add" value="@aposMPiercePower"><requirement name="IsSecondaryAttack"/></passive_effect>
 			</effect_group>

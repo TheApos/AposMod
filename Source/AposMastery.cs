@@ -308,10 +308,10 @@ public class AposMastery : MonoBehaviour
     // stat cvars read by buffAposMastery (buffs.xml); the held class's file sets them every frame, otherwise they are 0
     public const int StatDmg = 0, StatSpeed = 1, StatReload = 2, StatSpread = 3, StatMag = 4,
                      StatPierce = 5, StatRays = 6, StatBuckSpread = 7, StatRange = 8, StatStamPower = 9, StatStamNormal = 10,
-                     StatPiercePower = 11;
+                     StatPiercePower = 11, StatFoodStam = 12;
     static readonly string[] StatVars = { "aposMDmg", "aposMSpeed", "aposMReload", "aposMSpread", "aposMMagAdd",
                                           "aposMPierce", "aposMRays", "aposMBuckSpread", "aposMRange", "aposMStamPower", "aposMStamNormal",
-                                          "aposMPiercePower" };
+                                          "aposMPiercePower", "aposMFoodStam" };
     static readonly float[] stats = new float[StatVars.Length];
 
     public static void SetStat(int stat, float value) { stats[stat] = value; }
@@ -338,6 +338,10 @@ public class AposMastery : MonoBehaviour
         AposHud.ModBuffs(player);
         AposHud.StatusInfo(player);
         RefundGrandSlam(player);
+        // power swings that cost x more stamina (clubs, sledges, batons) would also cost x more food, because the game
+        // charges food for regaining stamina (FoodLossPerStaminaPointGained): that food cost is lowered to compensate
+        float extra = Mathf.Max(0f, stats[StatStamPower]);
+        stats[StatFoodStam] = -extra / (1f + extra);
         for (int i = 0; i < StatVars.Length; i++)
         {
             if (player.Buffs.GetCustomVar(StatVars[i]) != stats[i]) player.Buffs.SetCustomVar(StatVars[i], stats[i]);
