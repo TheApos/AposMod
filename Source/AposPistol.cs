@@ -152,9 +152,7 @@ public static class AposPistol
     {
         int b2 = R("B2");
         if (b2 == 0) return 0f;
-        ItemActionRanged ranged = Ranged(player);
-        int baseMag = ranged != null ? ranged.BulletsPerMagazine : 0;
-        return Mathf.Max(MagRounds[b2], Mathf.Round(baseMag * MagPct[b2]));
+        return Mathf.Max(MagRounds[b2], Mathf.Round(AposMastery.BaseMagazine(player) * MagPct[b2]));
     }
 
     static ItemActionRanged Ranged(EntityPlayerLocal player)

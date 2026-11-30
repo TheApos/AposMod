@@ -316,6 +316,19 @@ public class AposMastery : MonoBehaviour
 
     public static void SetStat(int stat, float value) { stats[stat] = value; }
 
+    // the held gun's magazine without our mastery bonus. Guns in 3.x set it with a passive (MagazineSize base_set 30),
+    // not BulletsPerMagazine, so it is read through the effect system and our own aposMMagAdd is taken off again
+    public static int BaseMagazine(EntityPlayerLocal p)
+    {
+        if (p == null || p.inventory == null) return 0;
+        ItemValue iv = p.inventory.holdingItemItemValue;
+        ItemClass ic = p.inventory.holdingItem;
+        ItemActionRanged ranged = ic != null && ic.Actions != null && ic.Actions.Length > 0 ? ic.Actions[0] as ItemActionRanged : null;
+        if (ranged == null || iv == null) return 0;
+        float total = EffectManager.GetValue(PassiveEffects.MagazineSize, iv, ranged.BulletsPerMagazine, p);
+        return Mathf.Max(0, Mathf.RoundToInt(total - p.Buffs.GetCustomVar(StatVars[StatMag])));
+    }
+
     static void UpdateHeld(EntityPlayerLocal player)
     {
         HeldClass = ClassOf(player.inventory.holdingItem);

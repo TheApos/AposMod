@@ -96,7 +96,7 @@ public static class AposMG
         if (Time.time < overheatUntil) speed = -95f;               // overheated: barely fires
         AposMastery.SetStat(AposMastery.StatSpeed, speed / 100f);
         AposMastery.SetStat(AposMastery.StatSpread, Mathf.Max(-1f, recoil / 100f));
-        AposMastery.SetStat(AposMastery.StatMag, Drum[R("B3")] > 0f ? Mathf.Round(BaseMag(player) * Drum[R("B3")]) : 0f);
+        AposMastery.SetStat(AposMastery.StatMag, Drum[R("B3")] > 0f ? Mathf.Round(AposMastery.BaseMagazine(player) * Drum[R("B3")]) : 0f);
         // Wall of Fire: you move 40% slower while firing
         if (R("A8") > 0 && firing) player.Buffs.AddBuff("buffAposWallSlow");
 
@@ -129,13 +129,6 @@ public static class AposMG
         if (d == null || d.actionData == null || d.actionData.Count == 0) return false;
         ItemActionRanged.ItemActionDataRanged r = d.actionData[0] as ItemActionRanged.ItemActionDataRanged;
         return r != null && r.isReloading;
-    }
-
-    static int BaseMag(EntityPlayerLocal p)
-    {
-        ItemClass held = p.inventory.holdingItem;
-        ItemActionRanged ranged = held != null && held.Actions != null && held.Actions.Length > 0 ? held.Actions[0] as ItemActionRanged : null;
-        return ranged != null ? ranged.BulletsPerMagazine : 0;
     }
 
     static void OnShots(EntityPlayerLocal player, int n)
