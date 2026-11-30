@@ -21,6 +21,69 @@ public static class AposFx
         }
     }
 
+    // ===== the game's own particle effects, by name (as the game spawns blood_death on a zombie's death) =====
+    static readonly HashSet<string> missingParticles = new HashSet<string>();
+
+    public static bool Particle(string name, Vector3 worldPos, int entityId)
+    {
+        try
+        {
+            if (!ParticleEffect.IsAvailable(name))
+            {
+                if (missingParticles.Add(name)) Debug.Log("[AposMod] particle not loaded: " + name + " (aposfx list shows the loaded ones)");
+                return false;
+            }
+            GameManager.Instance.SpawnParticleEffectClient(new ParticleEffect(name, worldPos, 1f, Color.white, null, null, false, 1f, ""), entityId, false, false);
+            return true;
+        }
+        catch (System.Exception e) { Debug.LogWarning("[AposMod] particle " + name + ": " + e.Message); return false; }
+    }
+
+    // names of the particle effects the game has loaded (ParticleEffect.loadedTs), optionally filtered
+    public static List<string> ParticleNames(string filter)
+    {
+        List<string> names = new List<string>();
+        if (ParticleEffect.loadedTs == null) return names;
+        foreach (Transform t in ParticleEffect.loadedTs.Values)
+        {
+            if (t == null) continue;
+            if (filter == null || t.name.IndexOf(filter, System.StringComparison.OrdinalIgnoreCase) >= 0) names.Add(t.name);
+        }
+        names.Sort();
+        return names;
+    }
+
+    // ===== a colour flash around the screen edges =====
+    static Color edgeColor;
+    static float edgeAt = -10f, edgeLife = 0.4f;
+    static Texture2D vignette;
+
+    public static void ScreenFlash(Color color, float life)
+    {
+        edgeColor = color; edgeLife = life; edgeAt = Time.time;
+    }
+
+    static void DrawEdge()
+    {
+        float t = (Time.time - edgeAt) / edgeLife;
+        if (t < 0f || t >= 1f) return;
+        if (vignette == null)
+        {
+            vignette = new Texture2D(64, 64, TextureFormat.RGBA32, false);
+            for (int y = 0; y < 64; y++)
+                for (int x = 0; x < 64; x++)
+                {
+                    float dx = (x + 0.5f) / 32f - 1f, dy = (y + 0.5f) / 32f - 1f;
+                    float d = Mathf.Sqrt(dx * dx + dy * dy) / 1.414f;
+                    vignette.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Clamp01((d - 0.45f) / 0.55f)));
+                }
+            vignette.wrapMode = TextureWrapMode.Clamp;
+            vignette.Apply();
+        }
+        GUI.color = new Color(edgeColor.r, edgeColor.g, edgeColor.b, 0.85f * (1f - t));
+        GUI.DrawTexture(new Rect(0f, 0f, Screen.width, Screen.height), vignette);
+    }
+
     // ===== toast =====
     static string toast;
     static Color toastColor;
@@ -60,6 +123,7 @@ public static class AposFx
         if (player == null || player.playerCamera == null) return;
         Camera cam = player.playerCamera;
         Color old = GUI.color;
+        DrawEdge();
         if (markers.Count > 0)
         {
             if (ring == null)
@@ -243,6 +307,40 @@ public static class AposFx3D
         }
     }
 
+    // sparks flying out in every direction from a point (a headshot burst)
+    public static void SparksAround(Vector3 from, int count, float length, Color color)
+    {
+        for (int i = 0; i < count; i++)
+        {
+            Vector3 d = Random.onUnitSphere;
+            Tracer(from, from + d * length * Random.Range(0.6f, 1.2f), color, Random.Range(0.18f, 0.3f));
+        }
+    }
+
+    // a short beam of light straight up from a zombie's head (a new crossbow Mark)
+    public static void Beam(EntityAlive e, Color color, float life)
+    {
+        if (e == null) return;
+        Vector3 head = e.position + Vector3.up * e.height;
+        Tracer(head + Vector3.up * 4f, head, color, life);
+        Flash(head, color, 3f, 3f, life * 0.6f);
+    }
+
+    // a fading streak that follows a flying body (Home Run)
+    public static void Trail(EntityAlive e, Color color, float life)
+    {
+        try
+        {
+            if (e == null || e.transform == null) return;
+            GameObject go = new GameObject("AposTrail");
+            LineRenderer l = Line(go, true);
+            if (l == null) { Object.Destroy(go); return; }
+            AposFxTrail tr = go.AddComponent<AposFxTrail>();
+            tr.Body = e; tr.Line = l; tr.Life = life; tr.Color = color;
+        }
+        catch (System.Exception ex) { Debug.LogWarning("[AposMod] Trail fx: " + ex.Message); }
+    }
+
     // a hit that lands hard: a ring at the feet, a flash at the chest, a camera shake (0 = none)
     public static void Impact(EntityPlayerLocal player, EntityAlive e, float radius, Color color, float shake)
     {
@@ -252,16 +350,14 @@ public static class AposFx3D
         if (shake > 0f) ShakeCamera(player, 0.25f, shake);
     }
 
-    // the baton's Chain Lightning: a flash, a fast ring at the chest and a shock wave over the ground to the radius,
-    // an arc to every zombie hit, arcs hopping from zombie to zombie, and a short camera shake
+    // the baton's Chain Lightning: a blue flash, an arc to every zombie hit, arcs hopping from zombie to zombie, a blue
+    // flash around the screen edges and a short camera shake (the game's own shock sparks run over every shocked body)
     public static void ChainLightning(EntityPlayerLocal player, EntityAlive center, float radius, List<EntityAlive> hit)
     {
         Color blue = new Color(0.45f, 0.8f, 1f);
         Vector3 at = Chest(center);
         Flash(at, blue, radius * 3f, 8f, 0.45f);
-        Shockwave(at, radius * 0.5f, Color.Lerp(blue, Color.white, 0.6f), 0.25f);
-        Shockwave(center.position, radius, blue, 0.55f);
-        Shockwave(center.position, radius * 1.15f, new Color(0.3f, 0.55f, 1f), 0.75f);
+        AposFx.ScreenFlash(new Color(0.35f, 0.7f, 1f), 0.3f);
         EntityAlive prev = null;
         foreach (EntityAlive e in hit)
         {
@@ -304,6 +400,33 @@ public static class AposFx3D
                 GameManager.Instance.StartCoroutine(player.shakeCamera(Vector3.one, time, strength, 1f));
         }
         catch (System.Exception e) { Debug.LogWarning("[AposMod] Camera shake: " + e.Message); }
+    }
+}
+
+// follows a body: the last 0.3 s of its chest positions as a fading line
+public class AposFxTrail : MonoBehaviour
+{
+    public EntityAlive Body;
+    public LineRenderer Line;
+    public float Life;
+    public Color Color;
+    float age;
+    readonly System.Collections.Generic.List<Vector3> pts = new System.Collections.Generic.List<Vector3>();
+    readonly System.Collections.Generic.List<float> times = new System.Collections.Generic.List<float>();
+
+    void Update()
+    {
+        age += Time.deltaTime;
+        if (age >= Life || Body == null || Body.transform == null) { Destroy(gameObject); return; }
+        pts.Add(Body.transform.position + Vector3.up * Body.height * 0.6f);   // scene space
+        times.Add(age);
+        while (times.Count > 2 && age - times[0] > 0.3f) { times.RemoveAt(0); pts.RemoveAt(0); }
+        Line.positionCount = pts.Count;
+        for (int i = 0; i < pts.Count; i++) Line.SetPosition(i, pts[i]);
+        float fade = 1f - age / Life;
+        Line.startWidth = 0.05f; Line.endWidth = 0.45f;
+        Line.startColor = new Color(Color.r, Color.g, Color.b, 0f);
+        Line.endColor = new Color(Color.r, Color.g, Color.b, 0.6f * fade);
     }
 }
 
@@ -385,7 +508,7 @@ public class AposFxCommand : ConsoleCmdAbstract
 {
     public override string[] getCommands() { return new string[] { "aposfx" }; }
 
-    public override string getDescription() { return "AposMod: show an effect in front of you: aposfx shock|boom|bolt|quake [doom]|echo|knock|chain|impact|tracer|slug"; }
+    public override string getDescription() { return "AposMod: show an effect in front of you: aposfx shock|boom|bolt|quake [doom]|echo|knock|chain|impact|tracer|slug|edge | list [filter] (the game's loaded particle effects) | p <name> (spawn one)"; }
 
     public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
     {
@@ -399,6 +522,17 @@ public class AposFxCommand : ConsoleCmdAbstract
         else if (what == "quake") AposFx3D.Quake(p, at, 4f, true, _params.Count > 1 && _params[1] == "doom");
         else if (what == "echo") AposFx3D.Quake(p, at, 4f, false, false);
         else if (what == "knock") AposFx3D.Knock(p, p);
+        else if (what == "list")
+        {
+            List<string> names = AposFx.ParticleNames(_params.Count > 1 ? _params[1] : null);
+            SingletonMonoBehaviour<SdtdConsole>.Instance.Output(names.Count + " particle effects loaded: " + string.Join(", ", names.ToArray()));
+        }
+        else if (what == "p" && _params.Count > 1)
+        {
+            if (!AposFx.Particle(_params[1], at + Vector3.up, -1))
+                SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Not loaded: " + _params[1] + " (aposfx list [filter])");
+        }
+        else if (what == "edge") AposFx.ScreenFlash(new Color(0.95f, 0.1f, 0.1f), 0.45f);
         else if (what == "slug")
         {
             Color hot = new Color(1f, 0.7f, 0.3f);

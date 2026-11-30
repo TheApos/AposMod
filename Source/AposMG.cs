@@ -238,8 +238,13 @@ public static class AposMG
         float cap = SlowMax[R("A1")] + (commando ? 0.2f : 0f);
         float slow = all ? cap : Mathf.Min(cap, -e.Buffs.GetCustomVar("aposSupSlow") + SlowPer[R("A4")] * hits * strength);
         bool full = slow >= cap - 0.001f;
-        // the moment a zombie becomes fully suppressed: a small cold ring at its feet
-        if (full && e.Buffs.GetCustomVar("aposSupFull") < 0.5f) AposFx3D.Shockwave(e.position, 1.2f, new Color(0.55f, 0.75f, 1f), 0.4f);
+        // the moment a zombie becomes fully suppressed: a cold flash and a few sparks pressing it down
+        if (full && e.Buffs.GetCustomVar("aposSupFull") < 0.5f)
+        {
+            Color cold = new Color(0.55f, 0.75f, 1f);
+            AposFx3D.Flash(AposFx3D.Chest(e), cold, 3f, 3f, 0.3f);
+            AposFx3D.Sparks(e.position + Vector3.up * (e.height + 0.4f), Vector3.down, 5, 0.4f, 1.2f, cold);
+        }
         e.Buffs.SetCustomVar("aposSupSlow", -slow);
         e.Buffs.SetCustomVar("aposSupFull", full ? 1f : 0f);
         e.Buffs.SetCustomVar("aposSupTime", 8f);

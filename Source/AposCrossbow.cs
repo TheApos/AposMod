@@ -41,7 +41,7 @@ public static class AposCrossbow
         if (!Marked(e))
         {
             e.Buffs.SetCustomVar("aposMarkHops", Hops[R("A6")]);
-            AposFx3D.Impact(player, e, 1f, new Color(1f, 0.2f, 0.2f), 0f);   // newly marked: a red ring and a flash
+            AposFx3D.Beam(e, new Color(1f, 0.2f, 0.2f), 0.5f);   // newly marked: a red beam down onto its head
         }
         e.Buffs.SetCustomVar("aposMarkTime", time);
         e.Buffs.AddBuff("buffAposMark");

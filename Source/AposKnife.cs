@@ -114,7 +114,11 @@ public static class AposKnife
         if (lastSpine)
         {
             Audio.Manager.PlayInsidePlayerHead("breakleg", player.entityId);
-            AposFx3D.Impact(player, target, 1.2f, new Color(0.95f, 0.12f, 0.12f), 6f);
+            // a burst of blood, a red flash on the body and around the screen edges, a shake
+            AposFx.Particle("blood_death", AposFx3D.Chest(target), target.entityId);
+            AposFx3D.Flash(AposFx3D.Chest(target), new Color(0.95f, 0.12f, 0.12f), 3f, 4f, 0.3f);
+            AposFx.ScreenFlash(new Color(0.9f, 0.05f, 0.05f), 0.4f);
+            AposFx3D.ShakeCamera(player, 0.25f, 6f);
             if (dealt > 0) AposReactions.Add(AposReactions.SpineStrike, dealt, 1);
         }
         else if (lastBackstab) AposFx3D.Flash(AposFx3D.Chest(target), new Color(1f, 0.5f, 0.15f), 3f, 3f, 0.25f);

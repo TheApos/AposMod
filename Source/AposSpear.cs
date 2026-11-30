@@ -257,8 +257,9 @@ public static class AposSpear
             if (!dashHits.Add(e.entityId)) continue;
             AposSplash.Deal(e, Mathf.Max(1, Mathf.RoundToInt(dashHit)), player.entityId, EnumDamageTypes.Piercing);
             if (!e.IsDead()) AposKnock.Ragdoll(e, player.position, 300f, 2f);
-            // every zombie on the way: a gold ring under it, a clang, a line in the feed (merged into "xN")
-            AposFx3D.Shockwave(e.position, 1.5f, new Color(1f, 0.8f, 0.3f), 0.35f);
+            // every zombie on the way: sparks thrown sideways, a gold flash, a clang, a line in the feed (merged into "xN")
+            AposFx3D.Sparks(AposFx3D.Chest(e), dashDir, 6, 1.2f, 1.6f, new Color(1f, 0.8f, 0.3f));
+            AposFx3D.Flash(AposFx3D.Chest(e), new Color(1f, 0.8f, 0.3f), 3f, 3f, 0.25f);
             Audio.Manager.PlayInsidePlayerHead("metalhitmetal", player.entityId);
             AposReactions.Add(AposReactions.Breakthrough, Mathf.Max(1, Mathf.RoundToInt(dashHit)), 1);
         }

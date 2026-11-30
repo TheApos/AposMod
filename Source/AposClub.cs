@@ -155,7 +155,12 @@ public static class AposClub
         float force = HomeRunForce + Mathf.Min(600f, WindUp[R("A2")] * AposAffixes.Level(player, "attStrength"))
             + (player.Buffs.HasBuff("buffBikerSetBonus") ? BruiserForce : 0f);
         AposKnock.Ragdoll(target, player.position, force, LaunchTime);
-        AposFx3D.Impact(player, target, 2f, new Color(1f, 0.7f, 0.25f), 6f);      // Home Run: the crack of the bat
+        // Home Run: the crack of the bat (a flash, a puff of dust) and a streak behind the flying zombie
+        Color warm = new Color(1f, 0.75f, 0.35f);
+        AposFx3D.Flash(AposFx3D.Chest(target), warm, 5f, 5f, 0.3f);
+        AposFx.Particle("p_twitch_smokePuff", AposFx3D.Chest(target), target.entityId);
+        AposFx3D.Trail(target, warm, 1.2f);
+        AposFx3D.ShakeCamera(player, 0.25f, 6f);
         if (R("A3") > 0 || R("A8") > 0)
             flights.Add(new Flight { Body = target, Until = Time.time + 1.2f, LandAt = Time.time + 0.9f, Damage = dealt, Wide = R("H2") > 0 && maxRage, Hit = new HashSet<int>() });
     }
