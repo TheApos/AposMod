@@ -22,6 +22,10 @@ body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--f-body); 
 h1 { font: 600 26px/1.2 var(--f-body); margin: 0 0 6px; text-wrap: balance; }
 .lead { color: var(--muted); margin: 0 0 18px; max-width: 68ch; }
 .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; color: var(--muted); margin-bottom: 22px; }
+.sets { margin: 0 0 18px; padding-left: 20px; font-size: 13.5px; color: var(--muted); }
+.sets li { margin-bottom: 6px; } .sets b { color: var(--ink); font-weight: 500; }
+.setup { font-size: 13.5px; color: var(--muted); margin: -4px 0 10px; }
+.setup b { color: var(--ink); font-weight: 500; }
 .legend b { color: var(--ink); font-weight: 500; }
 h2 { font: 600 13px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 28px 0 10px; }
 .item { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: grid; grid-template-columns: 2.2em minmax(0, 1fr) auto; gap: 4px 12px; margin-bottom: 8px; }
@@ -55,7 +59,14 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent);
   <h1>AposMod 2.0 — що перевірити в грі</h1>
   <p class="lead">Тут лише ризиковані місця: зроблене в C# і Harmony, а не в XML, залежне від поведінки рушія або ще не бачене в грі. За замовчуванням кожен пункт стоїть «OK»; міняй статус тільки там, де щось не так, і пиши коментар. Наприкінці натисни «Скопіювати звіт» і встав його мені в чат. Статуси й коментарі зберігаються в цьому браузері.</p>
   <div class="legend"><span><b>Умови</b> — що прокачати або де стати</span><span><b>Ризик</b> — чому може не спрацювати</span><span>Консоль: F1</span></div>
-  <p class="lead">Виклик зомбі: <code>se 0 назва кількість</code> — «0» означає біля тебе, з'являються у випадковому місці поруч, не обов'язково перед тобою. Звичайний: <code>se 0 zombieBoe</code>; товстий: <code>se 0 zombieMutated</code>; натовп: <code>se 0 zombieBoe 10</code>. Зробити найближчого елітою: <code>aposelite make 3</code>. Режим бога, щоб не заважали: <code>dm</code> (творчий режим) або <code>god</code>.</p>
+  <p class="lead">Виклик зомбі: <code>se 0 назва кількість</code> — «0» означає біля тебе, з'являються у випадковому місці поруч. Звичайний: <code>se 0 zombieBoe</code>; живучий: <code>se 0 zombieMutated</code>; натовп: <code>se 0 zombieBoe 10</code>. Еліта з найближчого: <code>aposelite make 3</code>. Щоб не заважали: <code>dm</code> або <code>god</code>.</p>
+  <p class="lead">Тести йдуть по зброї: бери одну зброю і проходь її блок до кінця. На початку блоку — набір прокачки; команди вводь <b>зі зброєю цього класу в руках</b>, по одній. Що дають набори (25 очок):</p>
+  <ul class="sets">
+    <li><b>Набір A</b> — вся гілка A + B1–B5: <code>aposmastery max</code> <code>aposmastery reset</code> <code>aposmastery branch A</code> <code>aposmastery branch B</code></li>
+    <li><b>Набір B</b> — вся гілка B + A1–A5: <code>aposmastery max</code> <code>aposmastery reset</code> <code>aposmastery branch B</code> <code>aposmastery branch A</code></li>
+    <li><b>Гібриди</b> — H1–H3 + B1–B7 + A1–A6: <code>aposmastery reset</code> <code>aposmastery level 8</code> <code>aposmastery branch A</code> <code>aposmastery level 16</code> <code>aposmastery branch B</code> <code>aposmastery level 25</code> <code>aposmastery branch H</code> <code>aposmastery branch B</code></li>
+    <li><b>Без навичок</b>: <code>aposmastery reset</code>. Перевірити стан: <code>aposmastery</code>.</li>
+  </ul>
   <div id="list"></div>
   <h2>Загальний коментар</h2>
   <textarea id="general" placeholder="Усе інше: що впало в око, FPS, тексти, ідеї"></textarea>
@@ -69,57 +80,90 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent);
 </div></div>
 
 <script>
+const B = "<b>Прокачка:</b> ";
+const SA = B + "набір A (вся гілка A + B1–B5)", SB = B + "набір B (вся гілка B + A1–A5)", SH = B + "гібриди (H1–H3 + B1–B7 + A1–A6)", S0 = B + "без навичок — <code>aposmastery reset</code>";
+// [group, setup, [[id, what, conditions, risk], ...]]: ids are stable keys for the saved marks
 const GROUPS = [
- ["Нові ефекти (C#, у грі ще не бачені)", [
-  ["Хмарка пилу на Home Run", "Дубинка, силовий удар у голову по <code>se 0 zombieBoe</code>. Перед цим <code>aposfx list smoke</code> — чи є <code>p_twitch_smokePuff</code> у списку.", "частинку беремо з гри за назвою; якщо гра її не завантажила, пилу не буде (у лозі: <code>particle not loaded</code>)."],
-  ["Кров на кидку дробовика і Spine Strike", "<code>se 0 zombieBoe 3</code>. Дробовик кулею (Slug) по зомбі; ніж зі Spine Strike (B8), удар точно ззаду (підкрадись, поки він іде від тебе).", "частинка гри <code>blood_death</code> з коду, перевіряємо, що з'являється на тілі, а не біля ніг чи в повітрі."],
-  ["Шлейф за підкинутим зомбі", "Відійди 1+ км від старту, <code>se 0 zombieBoe</code>, Home Run.", "шлейф малюється в координатах сцени; при «плаваючому центрі» світу може зсунутися або тягнутись від нуля."],
-  ["Траси й іскри далеко від центру світу", "У віддаленому місці карти: <code>se 0 zombieBoe 5</code>; гвинтівка з рикошетом, лук з уламками, дробовик.", "та сама проблема плаваючого центру: лінії можуть вилітати не з тієї точки."],
-  ["Спалах по краях екрана", "<code>aposfx edge</code>; жезл Chain Lightning (синій), Spine Strike і Knockout (червоний).", "малюється поверх екрана (IMGUI): перевір, що зникає і не лишається поверх інвентаря чи меню."],
-  ["Трус камери", "<code>se 0 zombieBoe 3</code>. Кувалда силовим (Землетрус), Knockout кастетів; спробуй також одразу відкрити інвентар.", "використовуємо корутину гри <code>shakeCamera</code>; може смикати камеру в меню або після смерті."],
-  ["Chain Lightning: дуги ланцюгом", "<code>se 0 zombieBoe 5</code>, дочекайся, поки зберуться довкола; жезл, силовий удар.", "дуги між зомбі, без кілець; перевір, що кожен оглушений зомбі отримав дугу."],
-  ["Промінь нової Мітки", "<code>se 0 zombieBoe</code>; арбалет, перше влучання в зомбі без Мітки.", "червоний промінь згори в голову; у низьких приміщеннях може бути не видно."],
-  ["Напис x10 у Firing Squad", "<code>se 0 zombieMutated</code> (живучий, щоб не помер раніше); пістолет, гібрид H1 (Расстрел), 8 влучань поспіль.", "напис ставиться до шкоди наступного удару; може з'явитися на іншому зомбі або не з'явитися."],
-  ["Іскри повного придушення", "<code>se 0 zombieMutated</code>; кулемет, стріляй по ньому, поки не стане повністю придушеним.", "спрацьовує лише один раз на зомбі; може блимати щокадру."],
-  ["FPS у великій бійці", "<code>se 0 zombieBoe 20</code> (або нічна орда); дробовик, Ricochet Storm, Chain Lightning по багатьох.", "кожен ефект — окремий об'єкт; при десятках одночасно можливі просідання."],
+ ["Дубинка", SA, [
+  ["club-dust", "Хмарка пилу на Home Run", "<code>se 0 zombieBoe</code>; силовий удар у голову. Перед цим <code>aposfx list smoke</code> — чи є <code>p_twitch_smokePuff</code> у списку.", "частинку беремо з гри за назвою; якщо гра її не завантажила, пилу не буде (у лозі: <code>particle not loaded</code>)."],
+  ["club-conc", "Значок Сотрясение (+50%) над зомбі", "<code>se 0 zombieMutated</code>; Concussion (A5): оглуши зомбі і подивись на рядок значків над ним.", "іконки з атласу гри + наші; могли змінитись номери кадрів."],
+  ["club-gauges", "Датчики Rage і Batting Streak", "<code>se 0 zombieBoe 6</code> (Rage дають вбивства). Rage (B1) — правий датчик з %, Batting Streak (A7) — лівий.", "два датчики одночасно можуть налазити один на одного."],
+  ["club-food", "Їжа: дубинка", "З дубинкою в руках: <code>cvar aposMFoodStam</code> ≈ −0.23.", "пасивка гри <code>FoodLossPerStaminaPointGained</code> через бафф."],
  ]],
- ["Виправлення 2.0.1–2.0.2 (C#)", [
-  ["Drum Mag збільшує магазин", "Кулемет, B3 Drum Mag. AK-47: 30 → 36 / 42 / 53. Потримай зброю 30 с, двічі перезаряди.", "розмір рахується від розміру з попереднього кадру; якщо щось не так, магазин може «рости» або стрибати."],
-  ["Extended Mag пістолетів", "Пістолет або ПП, B2 Extended Mag.", "та сама нова функція розміру магазина."],
-  ["Магазин з афіксом і модом", "Кулемет з Drum Mag + афікс Extended або барабанний мод магазина.", "усі прибавки мають скластись, а не перекрити одна одну."],
-  ["Їжа на силових ударах", "З кувалдою чи жезлом у руках: <code>cvar aposMFoodStam</code> ≈ −0.33; з дубинкою ≈ −0.23; з іншою зброєю 0.", "пасивка гри <code>FoodLossPerStaminaPointGained</code> через бафф; перевір, що голод справді тане повільніше в бою."],
-  ["Сет Nerd: Chain Lightning +1 м", "<code>se 0 zombieBoe 4</code>. Повний сет Nerd, жезл без Wide Arc, силовий: зомбі на ~3.5 м теж оглушений.", "бонус додано в 2.0, раніше був лише в тексті."],
+ ["Кувалда", SB, [
+  ["sledge-shake", "Землетрус і трус камери", "<code>se 0 zombieBoe 3</code>; силовий удар (Землетрус), одразу після нього відкрий інвентар.", "використовуємо корутину гри <code>shakeCamera</code>; може смикати камеру в меню або після смерті."],
+  ["sledge-armor", "Значок Ломка брони над зомбі", "<code>se 0 zombieMutated</code>; Armor Break (B3), кілька ударів.", "іконки з атласу гри + наші; могли змінитись номери кадрів."],
+  ["sledge-food", "Їжа на силових ударах", "З кувалдою в руках: <code>cvar aposMFoodStam</code> ≈ −0.33; помахай силовими і подивись, що голод тане повільніше, ніж у 2.0.0.", "пасивка гри <code>FoodLossPerStaminaPointGained</code> через бафф."],
  ]],
- ["HUD і статуси (C# + Harmony)", [
-  ["Крапля крові замість стрілки", "<code>se 0 zombieMutated</code>. Ніж: стаки біля прицілу, Hot Blood (A3), регенерація біля пояса; лук: Мисливська рана (B3) і кислотні стріли над зомбі.", "новий спрайт <code>ui_apos_blood</code> з атласу мода; якщо атлас не підхопить — порожнє місце."],
-  ["Злиття бонусів швидкості", "Два джерела швидкості руху разом (напр. спис Hit and Back + Adrenaline) або атаки (Frenzy + Hot Barrel).", "один рядок з двома значками й сумою %."],
-  ["Пігулка «наступний удар сильніший»", "<code>se 0 zombieBoe</code> далеко від себе, щоб не помітив. Два бонуси разом: Shadows (присід, невидимий) + Spotter гвинтівки, або Opener кастетів.", "множник має бути добутком, а не сумою."],
-  ["Значки над зомбі", "<code>se 0 zombieMutated 2</code>. Покалічені ноги (візок), Ломка брони кувалди (B3), Придушення, Сотрясение дубинки (+50%).", "іконки з атласу гри + наші; могли змінитись номери кадрів."],
-  ["Датчики Rage і Batting Streak", "<code>se 0 zombieBoe 6</code> (Rage дають вбивства). Дубинка: Rage (B1) — правий датчик з %, Batting Streak (A7) — лівий.", "два датчики одночасно можуть налазити один на одного."],
-  ["Написи над числами шкоди", "<code>se 0 zombieMutated</code>, підкрадись ззаду. Ніж: Backstab! і SPINE STRIKE!! з підписом; стрічка реакцій справа — рядок SPINE STRIKE!!.", "напис чіпляється до наступного числа на цьому зомбі; при швидких ударах може зникати."],
-  ["Роз'їдена броня −20%", "<code>se 0 zombieBoe</code>, стань поруч, <code>aposelite make Acidic</code>; дай йому вдарити тебе й подивись на свою колонку бафів (Роз'єдена броня).", "число на бафі через ключ локалізації; може показати порожньо."],
-  ["Рядки в вікні «Ефекти»", "Будь-яка зброя з лічильником; відкрий вікно персонажа → Ефекти.", "порожні бафи-заглушки з підміненим текстом (Harmony)."],
+ ["Жезл", S0, [
+  ["baton-arcs", "Chain Lightning: дуги ланцюгом", "<code>se 0 zombieBoe 5</code>, дочекайся, поки зберуться довкола; силовий удар.", "дуги між зомбі, без кілець; перевір, що кожен оглушений зомбі отримав дугу."],
+  ["baton-edge", "Синій спалах по краях екрана", "Спершу <code>aposfx edge</code>, потім Chain Lightning; одразу відкрий інвентар.", "малюється поверх екрана (IMGUI): має зникати і не лишатися поверх інвентаря чи меню."],
+  ["baton-nerd", "Сет Nerd: Chain Lightning +1 м", "Без навичок (без Wide Arc). Повний сет Nerd; <code>se 0 zombieBoe 4</code>; силовий: зомбі на ~3.5 м теж оглушений.", "бонус додано в 2.0, раніше був лише в тексті."],
+  ["baton-food", "Їжа: жезл", "З жезлом у руках: <code>cvar aposMFoodStam</code> ≈ −0.33.", "те саме, що в кувалди."],
  ]],
- ["Майстерність і збереження", [
-  ["Старий сейв 1.6.x → 2.0", "Завантаж сейв з 1.6.17 (копію!). Має з'явитися <code>AposMastery.dat.v1</code>, а очки Grand Slam повернутись.", "одноразова конвертація файлу; помилка = втрачений прогрес."],
-  ["Скидання біля Кузні", "Біля Кузні ерідію: скинути одну навичку (20) і все дерево (250).", "ерідій має списатись лише раз, очки — повернутись."],
-  ["Кооп-клієнт", "Якщо граєш з кимось: зайди клієнтом, прокачай рівень, перезайди.", "прогрес клієнта в окремій локальній папці; може не зберегтись."],
+ ["Кастети", SA, [
+  ["knuck-ko", "Knockout: червоний спалах і трус камери", "<code>se 0 zombieBoe 3</code>; Knockout (A8).", "спалах IMGUI і корутина <code>shakeCamera</code>."],
  ]],
- ["Інше", [
-  ["Еліта з консолі", "<code>se 0 zombieMutated</code>, стань поруч, <code>aposelite make Armored Giant Regen</code> — 3 зірки, ×12 здоров'я.", "назви модифікаторів регістронезалежні; перевір, що зірок саме 3."],
-  ["Довідник", "Відкрий Reference.html з телефона.", "ліве меню, липкі вкладки і віджети на вузькому екрані не перевірені."],
+ ["Ніж — набір A", SA, [
+  ["knife-drop", "Крапля крові замість стрілки", "<code>se 0 zombieMutated</code>. Стаки Thirst біля прицілу, Hot Blood (A3), регенерація біля пояса.", "новий спрайт <code>ui_apos_blood</code> з атласу мода; якщо атлас не підхопить — порожнє місце."],
+ ]],
+ ["Ніж — набір B", SB, [
+  ["knife-labels", "Написи Backstab! і SPINE STRIKE!!", "<code>se 0 zombieMutated</code>, підкрадись ззаду, поки він іде від тебе. Backstab (B2), Spine Strike (B8); у стрічці реакцій справа — рядок SPINE STRIKE!!.", "напис чіпляється до наступного числа на цьому зомбі; при швидких ударах може зникати."],
+  ["knife-blood", "Spine Strike: кров і червоний спалах", "Той самий удар ззаду: кров на тілі, червоні краї екрана, трус.", "частинка гри <code>blood_death</code> з коду — має бути на тілі, а не біля ніг чи в повітрі."],
+ ]],
+ ["Пістолет / ПП", SH, [
+  ["pistol-mag", "Extended Mag", "Extended Mag (B2, 3 ранги): магазин більший, ніж після <code>aposmastery reset</code>. Потримай 30 с, двічі перезаряди.", "нова функція розміру магазина (виправлення 2.0.2)."],
+  ["pistol-squad", "Напис x10 у Firing Squad", "<code>se 0 zombieMutated</code>; Firing Squad (H1), 8 влучань поспіль.", "напис ставиться до шкоди наступного удару; може з'явитися на іншому зомбі або не з'явитися."],
+  ["pistol-speed", "Злиття бонусів швидкості атаки", "Hot Barrel (B5) + Gunfighter (H2) активні разом.", "має бути один рядок з двома значками й сумою %."],
+ ]],
+ ["Гвинтівка", SH, [
+  ["rifle-pill", "Пігулка «наступний удар сильніший»", "<code>se 0 zombieBoe</code> далеко від себе, щоб не помітив. Spotter (H2) + Shadows (перк From the Shadows 5: присід, невидимий).", "множник має бути добутком, а не сумою."],
+ ]],
+ ["Дробовик", S0, [
+  ["shot-blood", "Кров на кидку кулею (Slug)", "<code>se 0 zombieBoe 3</code>; набої Slug.", "частинка <code>blood_death</code> — має бути на тілі."],
+ ]],
+ ["Кулемет", SB, [
+  ["mg-drum", "Drum Mag збільшує магазин", "Drum Mag (B3, 3 ранги). AK-47: 30 → 53. Потримай зброю 30 с, двічі перезаряди.", "розмір рахується від розміру з попереднього кадру; якщо щось не так, магазин може «рости» або стрибати."],
+  ["mg-affix", "Магазин з афіксом і модом", "Той самий Drum Mag + афікс магазина (<code>aposaffix 6</code> повторюй, поки не випаде) або мод магазина.", "усі прибавки мають скластись, а не перекрити одна одну."],
+  ["mg-supp", "Повне придушення: іскри і значок", "<code>se 0 zombieMutated</code>; стріляй, поки не стане повністю придушеним.", "іскри — один раз на зомбі; можуть блимати щокадру."],
+ ]],
+ ["Лук", SB, [
+  ["bow-drop", "Крапля крові над зомбі", "<code>se 0 zombieMutated</code>. Hunter's Wound (B3) і кислотні стріли.", "спрайт <code>ui_apos_blood</code> з атласу мода."],
+ ]],
+ ["Арбалет", B + "не потрібна", [
+  ["xbow-beam", "Промінь нової Мітки", "<code>se 0 zombieBoe</code>; перше влучання в зомбі без Мітки.", "червоний промінь згори в голову; у низьких приміщеннях може бути не видно."],
+ ]],
+ ["Далеко від старту (1+ км)", B + "лишається з блоків вище", [
+  ["far-trail", "Шлейф за підкинутим зомбі", "Дубинка: <code>se 0 zombieBoe</code>, Home Run.", "шлейф малюється в координатах сцени; при «плаваючому центрі» світу може зсунутися або тягнутись від нуля."],
+  ["far-tracers", "Траси й іскри", "<code>se 0 zombieBoe 5</code>; по черзі дробовик, гвинтівка (рикошет), лук (уламки).", "лінії можуть вилітати не з тієї точки."],
+ ]],
+ ["HUD — будь-яка зброя", "", [
+  ["hud-window", "Рядки в вікні «Ефекти»", "Будь-яка зброя з лічильником; відкрий вікно персонажа → Ефекти.", "порожні бафи-заглушки з підміненим текстом (Harmony)."],
+  ["hud-corrode", "Роз'їдена броня −20%", "<code>se 0 zombieBoe</code>, стань поруч, <code>aposelite make Acidic</code>; дай йому вдарити тебе й подивись на свою колонку бафів.", "число на бафі через ключ локалізації; може показати порожньо."],
+  ["hud-cripple", "Значок покалічених ніг (візок)", "<code>se 0 zombieMutated 2</code>; зброя з афіксом Crippling Blows.", "іконки з атласу гри; могли змінитись номери кадрів."],
+ ]],
+ ["Майстерність і збереження", "", [
+  ["save-old", "Старий сейв 1.6.x → 2.0", "Завантаж сейв з 1.6.17 (копію!). Має з'явитися <code>AposMastery.dat.v1</code>, а очки Grand Slam повернутись.", "одноразова конвертація файлу; помилка = втрачений прогрес."],
+  ["save-forge", "Скидання біля Кузні", "Біля Кузні ерідію: скинути одну навичку (20) і все дерево (250).", "ерідій має списатись лише раз, очки — повернутись."],
+  ["save-coop", "Кооп-клієнт", "Якщо граєш з кимось: зайди клієнтом, прокачай рівень, перезайди.", "прогрес клієнта в окремій локальній папці; може не зберегтись."],
+ ]],
+ ["Інше", "", [
+  ["elite-make", "Еліта з консолі", "<code>se 0 zombieMutated</code>, стань поруч, <code>aposelite make Armored Giant Regen</code> — 3 зірки, ×12 здоров'я.", "назви модифікаторів регістронезалежні; перевір, що зірок саме 3."],
+  ["ref-phone", "Довідник", "Відкрий Reference.html з телефона.", "ліве меню, липкі вкладки і віджети на вузькому екрані не перевірені."],
+  ["fps", "FPS у великій бійці (останнім)", "<code>se 0 zombieBoe 20</code> (або нічна орда); дробовик, Chain Lightning по багатьох; за бажання гвинтівка з набором B (Ricochet Storm).", "кожен ефект — окремий об'єкт; при десятках одночасно можливі просідання."],
  ]],
 ];
-const KEY = "aposRiskCheck";
+const KEY = "aposRiskCheck2";
 let state = {};
 try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
 const list = document.getElementById("list");
 let n = 0; const items = [];
-GROUPS.forEach(([g, rows]) => {
+GROUPS.forEach(([g, setup, rows]) => {
   const h = document.createElement("h2"); h.textContent = g; list.appendChild(h);
-  rows.forEach(([what, cond, why]) => {
-    n++; const id = "c" + n; const s = state[id] || { st: "ok", c: "" };
+  if (setup) { const p = document.createElement("p"); p.className = "setup"; p.innerHTML = setup; list.appendChild(p); }
+  rows.forEach(([key, what, cond, why]) => {
+    n++; const id = key; const s = state[id] || { st: "ok", c: "" };
     state[id] = s; items.push({ id, n, g, what });
     const el = document.createElement("div"); el.className = "item " + s.st; el.id = "item-" + id;
     el.innerHTML = `<div class="num">${String(n).padStart(2, "0")}</div><div class="what">${what}</div>
