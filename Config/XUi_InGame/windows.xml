@@ -353,7 +353,7 @@
 					<label depth="6" name="btnLabel" pos="54,-6" width="158" height="46" font_size="15" justify="left" effect="outline" effect_color="[black]" effect_distance="1,1" text="" />
 				</rect>
 				<rect name="btnNode1" pos="45,-388" width="100" height="84" controller="SimpleButton">
-					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,0" disabledcolor="0,0,0,0" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
+					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,6" disabledcolor="0,0,0,6" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
 					<sprite depth="4" name="tint" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq" color="20,20,20,230" />
 					<sprite depth="5" name="border" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq_line" color="90,90,90,255" />
 					<sprite depth="7" name="sel" pos="17,5" width="66" height="66" sprite="menu_empty2px" color="255,255,255,255" type="sliced" fillcenter="false" visible="false" />
@@ -365,7 +365,7 @@
 					<label depth="6" name="btnLabel" pos="0,-63" width="100" height="20" font_size="13" justify="center" effect="outline" effect_color="[black]" effect_distance="1,1" text="" />
 				</rect>
 				<rect name="btnNode2" pos="45,-388" width="100" height="84" controller="SimpleButton">
-					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,0" disabledcolor="0,0,0,0" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
+					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,6" disabledcolor="0,0,0,6" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
 					<sprite depth="4" name="tint" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq" color="20,20,20,230" />
 					<sprite depth="5" name="border" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq_line" color="90,90,90,255" />
 					<sprite depth="7" name="sel" pos="17,5" width="66" height="66" sprite="menu_empty2px" color="255,255,255,255" type="sliced" fillcenter="false" visible="false" />
@@ -377,7 +377,7 @@
 					<label depth="6" name="btnLabel" pos="0,-63" width="100" height="20" font_size="13" justify="center" effect="outline" effect_color="[black]" effect_distance="1,1" text="" />
 				</rect>
 				<rect name="btnNode3" pos="45,-388" width="100" height="84" controller="SimpleButton">
-					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,0" disabledcolor="0,0,0,0" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
+					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,6" disabledcolor="0,0,0,6" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
 					<sprite depth="4" name="tint" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq" color="20,20,20,230" />
 					<sprite depth="5" name="border" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq_line" color="90,90,90,255" />
 					<sprite depth="7" name="sel" pos="17,5" width="66" height="66" sprite="menu_empty2px" color="255,255,255,255" type="sliced" fillcenter="false" visible="false" />
@@ -389,7 +389,7 @@
 					<label depth="6" name="btnLabel" pos="0,-63" width="100" height="20" font_size="13" justify="center" effect="outline" effect_color="[black]" effect_distance="1,1" text="" />
 				</rect>
 				<rect name="btnNode4" pos="45,-388" width="100" height="84" controller="SimpleButton">
-					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,0" disabledcolor="0,0,0,0" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
+					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,6" disabledcolor="0,0,0,6" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
 					<sprite depth="4" name="tint" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq" color="20,20,20,230" />
 					<sprite depth="5" name="border" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq_line" color="90,90,90,255" />
 					<sprite depth="7" name="sel" pos="17,5" width="66" height="66" sprite="menu_empty2px" color="255,255,255,255" type="sliced" fillcenter="false" visible="false" />
@@ -401,7 +401,7 @@
 					<label depth="6" name="btnLabel" pos="0,-63" width="100" height="20" font_size="13" justify="center" effect="outline" effect_color="[black]" effect_distance="1,1" text="" />
 				</rect>
 				<rect name="btnNode5" pos="45,-388" width="100" height="84" controller="SimpleButton">
-					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,0" disabledcolor="0,0,0,0" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
+					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,6" disabledcolor="0,0,0,6" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
 					<sprite depth="4" name="tint" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq" color="20,20,20,230" />
 					<sprite depth="5" name="border" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq_line" color="90,90,90,255" />
 					<sprite depth="7" name="sel" pos="17,5" width="66" height="66" sprite="menu_empty2px" color="255,255,255,255" type="sliced" fillcenter="false" visible="false" />
@@ -413,7 +413,7 @@
 					<label depth="6" name="btnLabel" pos="0,-63" width="100" height="20" font_size="13" justify="center" effect="outline" effect_color="[black]" effect_distance="1,1" text="" />
 				</rect>
 				<rect name="btnNode6" pos="45,-388" width="100" height="84" controller="SimpleButton">
-					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,0" disabledcolor="0,0,0,0" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
+					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,6" disabledcolor="0,0,0,6" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
 					<sprite depth="4" name="tint" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq" color="20,20,20,230" />
 					<sprite depth="5" name="border" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq_line" color="90,90,90,255" />
 					<sprite depth="7" name="sel" pos="17,5" width="66" height="66" sprite="menu_empty2px" color="255,255,255,255" type="sliced" fillcenter="false" visible="false" />
@@ -425,7 +425,7 @@
 					<label depth="6" name="btnLabel" pos="0,-63" width="100" height="20" font_size="13" justify="center" effect="outline" effect_color="[black]" effect_distance="1,1" text="" />
 				</rect>
 				<rect name="btnNode7" pos="45,-388" width="100" height="84" controller="SimpleButton">
-					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,0" disabledcolor="0,0,0,0" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
+					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,6" disabledcolor="0,0,0,6" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
 					<sprite depth="4" name="tint" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq" color="20,20,20,230" />
 					<sprite depth="5" name="border" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq_line" color="90,90,90,255" />
 					<sprite depth="7" name="sel" pos="17,5" width="66" height="66" sprite="menu_empty2px" color="255,255,255,255" type="sliced" fillcenter="false" visible="false" />
@@ -437,7 +437,7 @@
 					<label depth="6" name="btnLabel" pos="0,-63" width="100" height="20" font_size="13" justify="center" effect="outline" effect_color="[black]" effect_distance="1,1" text="" />
 				</rect>
 				<rect name="btnNode8" pos="45,-388" width="100" height="84" controller="SimpleButton">
-					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,0" disabledcolor="0,0,0,0" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
+					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,6" disabledcolor="0,0,0,6" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
 					<sprite depth="4" name="tint" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq" color="20,20,20,230" />
 					<sprite depth="5" name="border" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq_line" color="90,90,90,255" />
 					<sprite depth="7" name="sel" pos="17,5" width="66" height="66" sprite="menu_empty2px" color="255,255,255,255" type="sliced" fillcenter="false" visible="false" />
@@ -449,7 +449,7 @@
 					<label depth="6" name="btnLabel" pos="0,-63" width="100" height="20" font_size="13" justify="center" effect="outline" effect_color="[black]" effect_distance="1,1" text="" />
 				</rect>
 				<rect name="btnNode9" pos="45,-388" width="100" height="84" controller="SimpleButton">
-					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,0" disabledcolor="0,0,0,0" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
+					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,6" disabledcolor="0,0,0,6" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
 					<sprite depth="4" name="tint" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq" color="20,20,20,230" />
 					<sprite depth="5" name="border" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq_line" color="90,90,90,255" />
 					<sprite depth="7" name="sel" pos="17,5" width="66" height="66" sprite="menu_empty2px" color="255,255,255,255" type="sliced" fillcenter="false" visible="false" />
@@ -461,7 +461,7 @@
 					<label depth="6" name="btnLabel" pos="0,-63" width="100" height="20" font_size="13" justify="center" effect="outline" effect_color="[black]" effect_distance="1,1" text="" />
 				</rect>
 				<rect name="btnNode10" pos="45,-388" width="100" height="84" controller="SimpleButton">
-					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,0" disabledcolor="0,0,0,0" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
+					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,6" disabledcolor="0,0,0,6" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
 					<sprite depth="4" name="tint" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq" color="20,20,20,230" />
 					<sprite depth="5" name="border" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq_line" color="90,90,90,255" />
 					<sprite depth="7" name="sel" pos="17,5" width="66" height="66" sprite="menu_empty2px" color="255,255,255,255" type="sliced" fillcenter="false" visible="false" />
@@ -473,7 +473,7 @@
 					<label depth="6" name="btnLabel" pos="0,-63" width="100" height="20" font_size="13" justify="center" effect="outline" effect_color="[black]" effect_distance="1,1" text="" />
 				</rect>
 				<rect name="btnNode11" pos="45,-388" width="100" height="84" controller="SimpleButton">
-					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,0" disabledcolor="0,0,0,0" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
+					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,6" disabledcolor="0,0,0,6" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
 					<sprite depth="4" name="tint" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq" color="20,20,20,230" />
 					<sprite depth="5" name="border" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq_line" color="90,90,90,255" />
 					<sprite depth="7" name="sel" pos="17,5" width="66" height="66" sprite="menu_empty2px" color="255,255,255,255" type="sliced" fillcenter="false" visible="false" />
@@ -485,7 +485,7 @@
 					<label depth="6" name="btnLabel" pos="0,-63" width="100" height="20" font_size="13" justify="center" effect="outline" effect_color="[black]" effect_distance="1,1" text="" />
 				</rect>
 				<rect name="btnNode12" pos="45,-388" width="100" height="84" controller="SimpleButton">
-					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,0" disabledcolor="0,0,0,0" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
+					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,6" disabledcolor="0,0,0,6" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
 					<sprite depth="4" name="tint" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq" color="20,20,20,230" />
 					<sprite depth="5" name="border" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq_line" color="90,90,90,255" />
 					<sprite depth="7" name="sel" pos="17,5" width="66" height="66" sprite="menu_empty2px" color="255,255,255,255" type="sliced" fillcenter="false" visible="false" />
@@ -497,7 +497,7 @@
 					<label depth="6" name="btnLabel" pos="0,-63" width="100" height="20" font_size="13" justify="center" effect="outline" effect_color="[black]" effect_distance="1,1" text="" />
 				</rect>
 				<rect name="btnNode13" pos="45,-388" width="100" height="84" controller="SimpleButton">
-					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,0" disabledcolor="0,0,0,0" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
+					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,6" disabledcolor="0,0,0,6" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
 					<sprite depth="4" name="tint" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq" color="20,20,20,230" />
 					<sprite depth="5" name="border" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq_line" color="90,90,90,255" />
 					<sprite depth="7" name="sel" pos="17,5" width="66" height="66" sprite="menu_empty2px" color="255,255,255,255" type="sliced" fillcenter="false" visible="false" />
@@ -509,7 +509,7 @@
 					<label depth="6" name="btnLabel" pos="0,-63" width="100" height="20" font_size="13" justify="center" effect="outline" effect_color="[black]" effect_distance="1,1" text="" />
 				</rect>
 				<rect name="btnNode14" pos="45,-388" width="100" height="84" controller="SimpleButton">
-					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,0" disabledcolor="0,0,0,0" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
+					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,6" disabledcolor="0,0,0,6" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
 					<sprite depth="4" name="tint" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq" color="20,20,20,230" />
 					<sprite depth="5" name="border" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq_line" color="90,90,90,255" />
 					<sprite depth="7" name="sel" pos="17,5" width="66" height="66" sprite="menu_empty2px" color="255,255,255,255" type="sliced" fillcenter="false" visible="false" />
@@ -521,7 +521,7 @@
 					<label depth="6" name="btnLabel" pos="0,-63" width="100" height="20" font_size="13" justify="center" effect="outline" effect_color="[black]" effect_distance="1,1" text="" />
 				</rect>
 				<rect name="btnNode15" pos="45,-388" width="100" height="84" controller="SimpleButton">
-					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,0" disabledcolor="0,0,0,0" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
+					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,6" disabledcolor="0,0,0,6" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
 					<sprite depth="4" name="tint" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq" color="20,20,20,230" />
 					<sprite depth="5" name="border" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq_line" color="90,90,90,255" />
 					<sprite depth="7" name="sel" pos="17,5" width="66" height="66" sprite="menu_empty2px" color="255,255,255,255" type="sliced" fillcenter="false" visible="false" />
@@ -533,7 +533,7 @@
 					<label depth="6" name="btnLabel" pos="0,-63" width="100" height="20" font_size="13" justify="center" effect="outline" effect_color="[black]" effect_distance="1,1" text="" />
 				</rect>
 				<rect name="btnNode16" pos="45,-388" width="100" height="84" controller="SimpleButton">
-					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,0" disabledcolor="0,0,0,0" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
+					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,6" disabledcolor="0,0,0,6" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
 					<sprite depth="4" name="tint" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq" color="20,20,20,230" />
 					<sprite depth="5" name="border" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq_line" color="90,90,90,255" />
 					<sprite depth="7" name="sel" pos="17,5" width="66" height="66" sprite="menu_empty2px" color="255,255,255,255" type="sliced" fillcenter="false" visible="false" />
@@ -545,7 +545,7 @@
 					<label depth="6" name="btnLabel" pos="0,-63" width="100" height="20" font_size="13" justify="center" effect="outline" effect_color="[black]" effect_distance="1,1" text="" />
 				</rect>
 				<rect name="btnNode17" pos="45,-388" width="100" height="84" controller="SimpleButton">
-					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,0" disabledcolor="0,0,0,0" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
+					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,6" disabledcolor="0,0,0,6" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
 					<sprite depth="4" name="tint" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq" color="20,20,20,230" />
 					<sprite depth="5" name="border" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq_line" color="90,90,90,255" />
 					<sprite depth="7" name="sel" pos="17,5" width="66" height="66" sprite="menu_empty2px" color="255,255,255,255" type="sliced" fillcenter="false" visible="false" />
@@ -557,7 +557,7 @@
 					<label depth="6" name="btnLabel" pos="0,-63" width="100" height="20" font_size="13" justify="center" effect="outline" effect_color="[black]" effect_distance="1,1" text="" />
 				</rect>
 				<rect name="btnNode18" pos="45,-388" width="100" height="84" controller="SimpleButton">
-					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,0" disabledcolor="0,0,0,0" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
+					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,6" disabledcolor="0,0,0,6" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
 					<sprite depth="4" name="tint" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq" color="20,20,20,230" />
 					<sprite depth="5" name="border" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq_line" color="90,90,90,255" />
 					<sprite depth="7" name="sel" pos="17,5" width="66" height="66" sprite="menu_empty2px" color="255,255,255,255" type="sliced" fillcenter="false" visible="false" />
@@ -569,7 +569,7 @@
 					<label depth="6" name="btnLabel" pos="0,-63" width="100" height="20" font_size="13" justify="center" effect="outline" effect_color="[black]" effect_distance="1,1" text="" />
 				</rect>
 				<rect name="btnNode19" pos="45,-388" width="100" height="84" controller="SimpleButton">
-					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,0" disabledcolor="0,0,0,0" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
+					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,6" disabledcolor="0,0,0,6" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
 					<sprite depth="4" name="tint" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq" color="20,20,20,230" />
 					<sprite depth="5" name="border" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq_line" color="90,90,90,255" />
 					<sprite depth="7" name="sel" pos="17,5" width="66" height="66" sprite="menu_empty2px" color="255,255,255,255" type="sliced" fillcenter="false" visible="false" />
@@ -581,7 +581,7 @@
 					<label depth="6" name="btnLabel" pos="0,-63" width="100" height="20" font_size="13" justify="center" effect="outline" effect_color="[black]" effect_distance="1,1" text="" />
 				</rect>
 				<rect name="btnNode20" pos="45,-388" width="100" height="84" controller="SimpleButton">
-					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,0" disabledcolor="0,0,0,0" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
+					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,6" disabledcolor="0,0,0,6" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
 					<sprite depth="4" name="tint" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq" color="20,20,20,230" />
 					<sprite depth="5" name="border" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq_line" color="90,90,90,255" />
 					<sprite depth="7" name="sel" pos="17,5" width="66" height="66" sprite="menu_empty2px" color="255,255,255,255" type="sliced" fillcenter="false" visible="false" />
@@ -593,7 +593,7 @@
 					<label depth="6" name="btnLabel" pos="0,-63" width="100" height="20" font_size="13" justify="center" effect="outline" effect_color="[black]" effect_distance="1,1" text="" />
 				</rect>
 				<rect name="btnNode21" pos="45,-388" width="100" height="84" controller="SimpleButton">
-					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,0" disabledcolor="0,0,0,0" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
+					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,6" disabledcolor="0,0,0,6" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
 					<sprite depth="4" name="tint" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq" color="20,20,20,230" />
 					<sprite depth="5" name="border" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq_line" color="90,90,90,255" />
 					<sprite depth="7" name="sel" pos="17,5" width="66" height="66" sprite="menu_empty2px" color="255,255,255,255" type="sliced" fillcenter="false" visible="false" />
@@ -605,7 +605,7 @@
 					<label depth="6" name="btnLabel" pos="0,-63" width="100" height="20" font_size="13" justify="center" effect="outline" effect_color="[black]" effect_distance="1,1" text="" />
 				</rect>
 				<rect name="btnNode22" pos="45,-388" width="100" height="84" controller="SimpleButton">
-					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,0" disabledcolor="0,0,0,0" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
+					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="0,0,0,6" disabledcolor="0,0,0,6" hoversprite="menu_empty" hovercolor="255,255,255,22" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
 					<sprite depth="4" name="tint" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq" color="20,20,20,230" />
 					<sprite depth="5" name="border" pos="24,-2" width="52" height="52" sprite="ui_apos_ms_sq_line" color="90,90,90,255" />
 					<sprite depth="7" name="sel" pos="17,5" width="66" height="66" sprite="menu_empty2px" color="255,255,255,255" type="sliced" fillcenter="false" visible="false" />

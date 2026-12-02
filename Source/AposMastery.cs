@@ -992,7 +992,7 @@ public class XUiC_AposMastery : XUiController
             Paint(railA[t], onA ? BranchA : new Color(0.3f, 0.3f, 0.3f));
             Paint(railB[t], onB ? BranchB : new Color(0.3f, 0.3f, 0.3f));
         }
-        SetLabel(hyNote, hasTree ? "[A0A0A0]" + L("aposMasteryHybrids") + "[-]\n[C8AA64]" + Mathf.Min(pa, 5) + "/5 · " + Mathf.Min(pb, 5) + "/5[-]\n[A0A0A0]≥8: [-][C8AA64]"
+        SetLabel(hyNote, hasTree ? "[A0A0A0]≥5:[-] [C8AA64]" + Mathf.Min(pa, 5) + "/5 · " + Mathf.Min(pb, 5) + "/5[-]\n[A0A0A0]≥8:[-] [C8AA64]"
             + Mathf.Min(pa, 8) + "/8 · " + Mathf.Min(pb, 8) + "/8[-]" : "");
 
         // node 0 = class trait; nodes 1.. = skills
