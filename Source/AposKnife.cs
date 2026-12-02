@@ -71,7 +71,7 @@ public static class AposKnife
         lastSpine = R("B8") > 0 && behind;
         // the label over this hit's damage number (like "Kill!"); Spine Strike is the stronger one and wins
         if (lastSpine) AposDamageNumbers.LabelNextHit(target, "SPINE STRIKE!!", Localization.Get("aposSpineSub"), new Color(0.95f, 0.12f, 0.12f), 1.6f);
-        else if (lastBackstab) AposDamageNumbers.LabelNextHit(target, "Backstab!", null, new Color(1f, 0.7f, 0.2f), 1.1f);
+        else if (lastBackstab) AposDamageNumbers.LabelNextHit(target, "Backstab!", null, AposDamageNumbers.BuffedColor, 1.1f);
         if (lastBackstab) mult += Backstab[R("B2")];
         if (R("A8") > 0 && !bleeding) mult -= 0.3f;                   // Blood Feast downside
         if (R("B8") > 0)
@@ -92,7 +92,7 @@ public static class AposKnife
             mult *= CritPower[R("B3")];
             // label: "Crit!" alone, or under Backstab! as its subline (Spine Strike keeps its own)
             string critSub = AposDamageNumbers.CritText() + " x" + CritPower[R("B3")].ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
-            if (lastBackstab && !lastSpine) AposDamageNumbers.LabelNextHit(target, "Backstab!", critSub, new Color(1f, 0.7f, 0.2f), 1.1f);
+            if (lastBackstab && !lastSpine) AposDamageNumbers.LabelNextHit(target, "Backstab!", critSub, AposDamageNumbers.BuffedColor, 1.1f);
             else if (!lastSpine) AposDamageNumbers.LabelNextHit(target, critSub, null, AposDamageNumbers.BuffedColor, 1.1f);
         }
         // crits and back hits (Backstab, Spine Strike) are boosted hits: blue number like other buffs
