@@ -204,7 +204,9 @@ public static class AposPistol
             AposFx3D.SparksAround(headPos, 12, 1.2f, squadC);
             AposFx3D.Flash(headPos, squadC, 4f, 5f, 0.3f);
             AposFx3D.ShakeCamera(player, 0.25f, 5f);
-            AposDamageNumbers.LabelNextHit(target, "x10", null, squadC, 1.3f);
+            // the label and the number in the boosted red, like Kill! / Crit! / Backstab!
+            AposDamageNumbers.LabelNextHit(target, "x10", null, AposDamageNumbers.BuffedColor, 1.3f);
+            AposDamageNumbers.BoostNextHit(target);
         }
         bool asHead = head || squad || AposCrossbow.BodyAsHead(target); // crossbow Weak Spot on a marked zombie
         if (squad) mult *= SquadMult;

@@ -554,19 +554,30 @@
 
 <section id="systems" data-sec>
   <h2>Systems</h2>
-  <div class="k" style="margin-bottom:8px">Damage number colors</div>
+  <div class="k" style="margin-bottom:8px">Damage number colours</div>
   <div class="legend">
     <div class="dmg"><span class="num n-white">45</span><span>Normal hit</span></div>
     <div class="dmg"><span class="num n-yellow">90!</span><span>Headshot</span></div>
-    <div class="dmg"><span class="num n-red">120</span><span>Boosted hit (a bit bigger): buffs (Headhunter, Rage, Counter Punch, Mark, Suppression, acid), knife crit ("Crit! x2.5" above it) and Backstab</span></div>
-    <div class="dmg"><span class="num n-red">Kill!</span><span>Killing blow (text above the number)</span></div>
-    <div class="dmg"><span class="num n-red">Backstab!</span><span>Skill label above the number (knife: Backstab!, SPINE STRIKE!!)</span></div>
+    <div class="dmg"><span class="num n-red">120</span><span>Boosted hit, a bit bigger: buff, crit, back hit</span></div>
+    <div class="dmg"><span class="num n-hurt">25</span><span>Damage to you</span></div>
+  </div>
+  <div class="k" style="margin:14px 0 8px">Red labels above the number</div>
+  <div class="dmglabels">
+    <div class="dmglabel"><span class="lab n-red">Kill!</span><span class="num n-red">120</span><span class="d">Killing blow, any weapon</span></div>
+    <div class="dmglabel"><span class="lab n-red">Crit! x2.5</span><span class="num n-red">120</span><span class="d">Knife crit; the multiplier comes from Critical Power (x2 … x4)</span></div>
+    <div class="dmglabel"><span class="lab n-red">Backstab!</span><span class="num n-red">120</span><span class="d">Knife: a hit in the back or on a zombie that does not see you</span></div>
+    <div class="dmglabel"><span class="lab n-red">Backstab!<small>Crit! x3</small></span><span class="num n-red">120</span><span class="d">A crit in the back: both labels together</span></div>
+    <div class="dmglabel"><span class="lab n-red">SPINE STRIKE!!<small>x2 through armor</small></span><span class="num n-red">120</span><span class="d">Knife capstone: a true hit in the spine</span></div>
+    <div class="dmglabel"><span class="lab n-red">x10</span><span class="num n-red">120</span><span class="d">Pistol, Firing Squad: every 8th hit in a row</span></div>
+    <p class="dmgnote">Buffs also turn the number red: Headhunter, Rage, Counter Punch, the crossbow Mark, full machine-gun Suppression, acid on the zombie.</p>
+  </div>
+  <div class="k" style="margin:14px 0 8px">Elements</div>
+  <div class="legend">
     <div class="dmg"><span class="num n-magenta">60</span><span>Elemental reaction</span></div>
     <div class="dmg"><span class="num n-orange">8</span><span>Burning</span></div>
     <div class="dmg"><span class="num n-green">3</span><span>Acid</span></div>
     <div class="dmg"><span class="num n-blue">5</span><span>Shock</span></div>
     <div class="dmg"><span class="num n-pink">4</span><span>Bleeding</span></div>
-    <div class="dmg"><span class="num" style="color:#ff7373">25</span><span>Damage to you</span></div>
   </div>
   <p class="tagline" style="margin-top:8px">These are the game's own 3D numbers (they fan out from the head), just in the mod's colors. Visible up to 120 m, distant numbers get bigger, they stay for 3 s. The mod turns them on even if the world option is off.</p>
 

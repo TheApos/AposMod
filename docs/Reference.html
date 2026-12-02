@@ -83,7 +83,15 @@ h2 small { font: 500 13px var(--f-body); color: var(--muted); }
 .dmg { display: flex; gap: 10px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; }
 .num { font: 400 20px var(--f-display); min-width: 70px; text-align: center; text-shadow: 1px 1px 0 rgba(0,0,0,.6); background: #26282c; border-radius: 3px; padding: 2px 8px; }
 .n-white { color: #ffffff; } .n-yellow { color: #ffd91a; } .n-cyan { color: #4dd9ff; } .n-red { color: #ff2a1a; }
-.n-magenta { color: #ff3df2; } .n-green { color: #8cff2e; } .n-orange { color: #ff8c1a; } .n-blue { color: #4073ff; } .n-pink { color: #ff7380; }
+.n-magenta { color: #ff3df2; } .n-green { color: #8cff2e; } .n-orange { color: #ff8c1a; } .n-blue { color: #4073ff; } .n-pink { color: #ff7380; } .n-hurt { color: #ff7373; }
+.dmglabels { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 8px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 12px 14px; }
+.dmglabel { display: grid; grid-template-columns: 150px 70px minmax(0, 1fr); gap: 10px; align-items: center; }
+.dmglabel .lab { font: 400 17px var(--f-display); text-align: center; text-shadow: 1px 1px 0 rgba(0,0,0,.6); line-height: 1.1; }
+.dmglabel .lab small { display: block; font-size: 11px; opacity: .85; }
+.dmglabel .num { font-size: 16px; min-width: 0; }
+.dmglabel .d { font-size: 13.5px; }
+.dmgnote { grid-column: 1 / -1; margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+@media (max-width: 520px) { .dmglabel { grid-template-columns: 120px minmax(0, 1fr); } .dmglabel .num { display: none; } }
 code, .mono { font: 13px var(--f-mono); background: var(--amber-soft); padding: 1px 5px; border-radius: 3px; }
 pre { font: 13px var(--f-mono); background: var(--panel); border: 1px solid var(--line); padding: 10px 12px; border-radius: 4px; overflow-x: auto; margin: 0; }
 .legendary h3 .trait { color: var(--gold); }
@@ -953,19 +961,30 @@ html, body { overflow-x: clip; }
 
 <section id="systems" data-sec>
   <h2>Systems</h2>
-  <div class="k" style="margin-bottom:8px">Damage number colors</div>
+  <div class="k" style="margin-bottom:8px">Damage number colours</div>
   <div class="legend">
     <div class="dmg"><span class="num n-white">45</span><span>Normal hit</span></div>
     <div class="dmg"><span class="num n-yellow">90!</span><span>Headshot</span></div>
-    <div class="dmg"><span class="num n-red">120</span><span>Boosted hit (a bit bigger): buffs (Headhunter, Rage, Counter Punch, Mark, Suppression, acid), knife crit ("Crit! x2.5" above it) and Backstab</span></div>
-    <div class="dmg"><span class="num n-red">Kill!</span><span>Killing blow (text above the number)</span></div>
-    <div class="dmg"><span class="num n-red">Backstab!</span><span>Skill label above the number (knife: Backstab!, SPINE STRIKE!!)</span></div>
+    <div class="dmg"><span class="num n-red">120</span><span>Boosted hit, a bit bigger: buff, crit, back hit</span></div>
+    <div class="dmg"><span class="num n-hurt">25</span><span>Damage to you</span></div>
+  </div>
+  <div class="k" style="margin:14px 0 8px">Red labels above the number</div>
+  <div class="dmglabels">
+    <div class="dmglabel"><span class="lab n-red">Kill!</span><span class="num n-red">120</span><span class="d">Killing blow, any weapon</span></div>
+    <div class="dmglabel"><span class="lab n-red">Crit! x2.5</span><span class="num n-red">120</span><span class="d">Knife crit; the multiplier comes from Critical Power (x2 … x4)</span></div>
+    <div class="dmglabel"><span class="lab n-red">Backstab!</span><span class="num n-red">120</span><span class="d">Knife: a hit in the back or on a zombie that does not see you</span></div>
+    <div class="dmglabel"><span class="lab n-red">Backstab!<small>Crit! x3</small></span><span class="num n-red">120</span><span class="d">A crit in the back: both labels together</span></div>
+    <div class="dmglabel"><span class="lab n-red">SPINE STRIKE!!<small>x2 through armor</small></span><span class="num n-red">120</span><span class="d">Knife capstone: a true hit in the spine</span></div>
+    <div class="dmglabel"><span class="lab n-red">x10</span><span class="num n-red">120</span><span class="d">Pistol, Firing Squad: every 8th hit in a row</span></div>
+    <p class="dmgnote">Buffs also turn the number red: Headhunter, Rage, Counter Punch, the crossbow Mark, full machine-gun Suppression, acid on the zombie.</p>
+  </div>
+  <div class="k" style="margin:14px 0 8px">Elements</div>
+  <div class="legend">
     <div class="dmg"><span class="num n-magenta">60</span><span>Elemental reaction</span></div>
     <div class="dmg"><span class="num n-orange">8</span><span>Burning</span></div>
     <div class="dmg"><span class="num n-green">3</span><span>Acid</span></div>
     <div class="dmg"><span class="num n-blue">5</span><span>Shock</span></div>
     <div class="dmg"><span class="num n-pink">4</span><span>Bleeding</span></div>
-    <div class="dmg"><span class="num" style="color:#ff7373">25</span><span>Damage to you</span></div>
   </div>
   <p class="tagline" style="margin-top:8px">These are the game's own 3D numbers (they fan out from the head), just in the mod's colors. Visible up to 120 m, distant numbers get bigger, they stay for 3 s. The mod turns them on even if the world option is off.</p>
 
@@ -1611,15 +1630,26 @@ aposbow off | on  turn off / on arrow auto-nock</pre>
   <div class="legend">
     <div class="dmg"><span class="num n-white">45</span><span>Обычный удар</span></div>
     <div class="dmg"><span class="num n-yellow">90!</span><span>Хедшот</span></div>
-    <div class="dmg"><span class="num n-red">120</span><span>Усиленный удар (чуть крупнее): баффы (Headhunter, Rage, Counter Punch, Mark, Suppression, кислота), крит ножа (над цифрой «Крит! x2.5») и удар в спину (Backstab)</span></div>
-    <div class="dmg"><span class="num n-red">Труп!</span><span>Смертельный удар (надпись над цифрой)</span></div>
-    <div class="dmg"><span class="num n-red">Backstab!</span><span>Надпись навыка над числом (нож: Backstab!, SPINE STRIKE!!)</span></div>
+    <div class="dmg"><span class="num n-red">120</span><span>Усиленный удар, цифра чуть крупнее: бафф, крит, удар в спину</span></div>
+    <div class="dmg"><span class="num n-hurt">25</span><span>Урон по вам</span></div>
+  </div>
+  <div class="k" style="margin:14px 0 8px">Красные надписи над цифрой</div>
+  <div class="dmglabels">
+    <div class="dmglabel"><span class="lab n-red">Труп!</span><span class="num n-red">120</span><span class="d">Смертельный удар, любое оружие</span></div>
+    <div class="dmglabel"><span class="lab n-red">Крит! x2.5</span><span class="num n-red">120</span><span class="d">Крит ножа; множитель — от Силы крита (x2 … x4)</span></div>
+    <div class="dmglabel"><span class="lab n-red">Backstab!</span><span class="num n-red">120</span><span class="d">Нож: удар в спину или по зомби, который вас не видит</span></div>
+    <div class="dmglabel"><span class="lab n-red">Backstab!<small>Крит! x3</small></span><span class="num n-red">120</span><span class="d">Крит в спину: обе надписи вместе</span></div>
+    <div class="dmglabel"><span class="lab n-red">SPINE STRIKE!!<small>x2 сквозь броню</small></span><span class="num n-red">120</span><span class="d">Капстоун ножа: настоящий удар в хребет</span></div>
+    <div class="dmglabel"><span class="lab n-red">x10</span><span class="num n-red">120</span><span class="d">Пистолет, Расстрел: каждое 8-е попадание подряд</span></div>
+    <p class="dmgnote">Красную цифру дают и баффы: Headhunter, Rage, Counter Punch, Метка арбалета, полное подавление пулемёта, кислота на зомби.</p>
+  </div>
+  <div class="k" style="margin:14px 0 8px">Стихии</div>
+  <div class="legend">
     <div class="dmg"><span class="num n-magenta">60</span><span>Реакция стихий</span></div>
     <div class="dmg"><span class="num n-orange">8</span><span>Горение</span></div>
     <div class="dmg"><span class="num n-green">3</span><span>Кислота</span></div>
     <div class="dmg"><span class="num n-blue">5</span><span>Ток</span></div>
     <div class="dmg"><span class="num n-pink">4</span><span>Кровотечение</span></div>
-    <div class="dmg"><span class="num" style="color:#ff7373">25</span><span>Урон по вам</span></div>
   </div>
   <p class="tagline" style="margin-top:8px">Цифры — игровые 3D-цифры (разлетаются веером от головы), только в цветах мода. Видны до 120 м, дальние цифры увеличиваются, держатся 3 с. Включаются модом, даже если опция мира выключена.</p>
 
@@ -2265,15 +2295,26 @@ aposbow off | on  выключить / включить автоналожени
   <div class="legend">
     <div class="dmg"><span class="num n-white">45</span><span>Звичайний удар</span></div>
     <div class="dmg"><span class="num n-yellow">90!</span><span>Хедшот</span></div>
-    <div class="dmg"><span class="num n-red">120</span><span>Посилений удар (трохи більший): баффи (Headhunter, Rage, Counter Punch, Mark, Suppression, кислота), крит ножа (над цифрою «Крит! x2.5») і удар у спину (Backstab)</span></div>
-    <div class="dmg"><span class="num n-red">Труп!</span><span>Смертельний удар (напис над цифрою)</span></div>
-    <div class="dmg"><span class="num n-red">Backstab!</span><span>Напис навички над числом (ніж: Backstab!, SPINE STRIKE!!)</span></div>
+    <div class="dmg"><span class="num n-red">120</span><span>Посилений удар, трохи більша цифра: бафф, крит, удар у спину</span></div>
+    <div class="dmg"><span class="num n-hurt">25</span><span>Шкода по вас</span></div>
+  </div>
+  <div class="k" style="margin:14px 0 8px">Червоні написи над цифрою</div>
+  <div class="dmglabels">
+    <div class="dmglabel"><span class="lab n-red">Труп!</span><span class="num n-red">120</span><span class="d">Смертельний удар, будь-яка зброя</span></div>
+    <div class="dmglabel"><span class="lab n-red">Крит! x2.5</span><span class="num n-red">120</span><span class="d">Крит ножа; множник — від Сили крита (x2 … x4)</span></div>
+    <div class="dmglabel"><span class="lab n-red">Backstab!</span><span class="num n-red">120</span><span class="d">Ніж: удар у спину або по зомбі, що вас не бачить</span></div>
+    <div class="dmglabel"><span class="lab n-red">Backstab!<small>Крит! x3</small></span><span class="num n-red">120</span><span class="d">Крит у спину: обидва написи разом</span></div>
+    <div class="dmglabel"><span class="lab n-red">SPINE STRIKE!!<small>x2 крізь броню</small></span><span class="num n-red">120</span><span class="d">Капстоун ножа: справжній удар у хребет</span></div>
+    <div class="dmglabel"><span class="lab n-red">x10</span><span class="num n-red">120</span><span class="d">Пістолет, Розстріл: кожне 8-ме влучання поспіль</span></div>
+    <p class="dmgnote">Червону цифру дають і баффи: Headhunter, Rage, Counter Punch, Мітка арбалета, повне придушення кулемета, кислота на зомбі.</p>
+  </div>
+  <div class="k" style="margin:14px 0 8px">Стихії</div>
+  <div class="legend">
     <div class="dmg"><span class="num n-magenta">60</span><span>Реакція стихій</span></div>
     <div class="dmg"><span class="num n-orange">8</span><span>Горіння</span></div>
     <div class="dmg"><span class="num n-green">3</span><span>Кислота</span></div>
     <div class="dmg"><span class="num n-blue">5</span><span>Струм</span></div>
     <div class="dmg"><span class="num n-pink">4</span><span>Кровотеча</span></div>
-    <div class="dmg"><span class="num" style="color:#ff7373">25</span><span>Шкода по вас</span></div>
   </div>
   <p class="tagline" style="margin-top:8px">Цифри — ігрові 3D-цифри (розлітаються віялом від голови), лише в кольорах мода. Видно до 120 м, далекі цифри збільшуються, тримаються 3 с. Вмикаються модом, навіть якщо опція світу вимкнена.</p>
 
