@@ -14,18 +14,37 @@ public static class AposArmor
 
     static float flashUntil;
 
-    // the armor rating goes through every buff, worn item and perk of the player: read it once a second, not every frame
+    // the cap comes from the worn pieces only (their armor with quality and mods), summed again only when the
+    // equipment changes (Equipment.OnChanged), plus a safety refresh every 30 s. Reading the player's whole
+    // PhysicalDamageResist goes through every buff and perk and made the game stutter, even once a second.
     static float cachedMax, maxAt = -100f;
-    static int cachedFor = -1;
+    static EntityPlayerLocal cachedFor;
+    static bool dirty = true;
+
+    static void OnEquipmentChanged() { dirty = true; }
 
     public static float Max(EntityPlayerLocal p)
     {
-        if (p == null) return 0f;
-        if (p.entityId != cachedFor || Time.time - maxAt >= 1f)
+        if (p == null || p.equipment == null) return 0f;
+        if (p != cachedFor)
         {
-            cachedFor = p.entityId;
+            if (cachedFor != null && cachedFor.equipment != null) cachedFor.equipment.OnChanged -= OnEquipmentChanged;
+            cachedFor = p;
+            p.equipment.OnChanged += OnEquipmentChanged;
+            dirty = true;
+        }
+        if (dirty || Time.time - maxAt >= 30f)
+        {
+            dirty = false;
             maxAt = Time.time;
-            cachedMax = Mathf.Max(0f, EffectManager.GetValue(PassiveEffects.PhysicalDamageResist, null, 0f, p) * Share);
+            float rating = 0f;
+            for (int i = 0; i < p.equipment.GetSlotCount(); i++)
+            {
+                ItemValue iv = p.equipment.GetSlotItem(i);
+                if (iv == null || iv.IsEmpty()) continue;
+                rating += EffectManager.GetValue(PassiveEffects.PhysicalDamageResist, iv, 0f, null);
+            }
+            cachedMax = Mathf.Max(0f, rating * Share);
         }
         return cachedMax;
     }
@@ -96,7 +115,8 @@ public static class AposArmor
         }
         float k = Screen.height / 1080f;
         if (numStyle == null) numStyle = new GUIStyle(GUI.skin.label) { fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleRight };
-        numStyle.fontSize = Mathf.RoundToInt(17f * k);
+        int fs = Mathf.Max(8, Mathf.RoundToInt(17f * k));
+        if (numStyle.fontSize != fs) numStyle.fontSize = fs;   // a new size rebuilds the font texture: only when it changes
 
         // the toolbelt is 753 wide, its top 84 above the bottom edge (XUi units, 1080 high)
         float barW = 380f * k, barH = 9f * k, numW = 70f * k;
