@@ -87,7 +87,15 @@ public static class AposKnife
         if (R("B5") > 0 && low) crit = true;
         if (R("H3") > 0 && Stacks(player) >= Cap(player) && ++danceCount % 3 == 0) crit = true;
         if (!crit && chance > 0f && Random.value < chance) crit = true;
-        if (crit) mult *= CritPower[R("B3")];
+        if (crit)
+        {
+            mult *= CritPower[R("B3")];
+            // violet number; the label: "Crit!" alone, or under Backstab! as its subline (Spine Strike keeps its own)
+            AposDamageNumbers.CritNextHit(target);
+            string critSub = AposDamageNumbers.CritText() + " x" + CritPower[R("B3")].ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
+            if (lastBackstab && !lastSpine) AposDamageNumbers.LabelNextHit(target, "Backstab!", critSub, new Color(1f, 0.7f, 0.2f), 1.1f);
+            else if (!lastSpine) AposDamageNumbers.LabelNextHit(target, critSub, null, AposDamageNumbers.CritColor, 1.1f);
+        }
         mult = Mathf.Max(0.1f, mult);
         lastTarget = target.entityId; lastCrit = crit; lastPower = power; lastBleeding = bleeding; lastStealth = unseen;
         // Coup de Grace: below 25% or knocked down: a non-elite dies at once

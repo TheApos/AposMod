@@ -74,6 +74,7 @@ $extra = [ordered]@{
   buffAposPipeVeteranDesc = '[AAAAAA]Source: pipe (makeshift) weapons, AposMod trait[-]\nPipe weapon damage bonus in % (number). +2% per kill with pipe weapons, max +1000%.', '[AAAAAA]Источник: самодельное оружие, черта AposMod[-]\nБонус урона самодельного оружия в % (число). +2% за каждое убийство самодельным оружием, максимум +1000%.'
   aposPipeMaxed           = 'Veteran Junk: maximum bonus reached (+1000%)!', 'Ветеран-самоделка: достигнут максимальный бонус (+1000%)!'
   aposKillText            = 'Kill!', 'Труп!'
+  aposCritText            = 'Crit!', 'Крит!'
   buffAposHeadhunterName  = 'Headhunter', 'Охотник за головами'
   buffAposHeadhunterDesc  = '[AAAAAA]Source: Weapon Mastery: Pistols and SMGs, class trait[-]\nEmpowered shots left (number): more damage, almost no spread.', '[AAAAAA]Источник: Мастерство оружия: Пистолеты и ПП, черта класса[-]\nОсталось усиленных выстрелов (число): больше урона, почти без разброса.'
   buffAposRageName        = 'Rage', 'Ярость'

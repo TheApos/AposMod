@@ -67,6 +67,7 @@ public class AposDamageNumbers : MonoBehaviour
     static readonly Color ShockColor = new Color(0.25f, 0.45f, 1f);     // deep blue (darker than the cyan of buffed hits)
     static readonly Color MarkColor = new Color(1f, 0.2f, 0.1f);        // crossbow Mark ring
     static readonly Color BleedColor = new Color(1f, 0.45f, 0.5f);      // pink
+    public static readonly Color CritColor = new Color(0.72f, 0.45f, 1f);  // violet: a critical hit (knife)
 
     static readonly string[] FireBuffs = { "buffBurningElement", "buffBurningFlamingArrow", "buffBurningMolotov", "buffBurningZombie" };
 
@@ -101,6 +102,28 @@ public class AposDamageNumbers : MonoBehaviour
     {
         if (target == null) return;
         labels[target.entityId] = new Label { Text = text, Sub = sub, Color = color, Size = size, At = Time.time };
+    }
+
+    // a skill marks the next hit on a target as a critical one: its number is drawn in CritColor (set in ModifyHit, before the hit lands)
+    static readonly Dictionary<int, float> crits = new Dictionary<int, float>();
+
+    public static void CritNextHit(EntityAlive target)
+    {
+        if (target != null) crits[target.entityId] = Time.time;
+    }
+
+    static bool TakeCrit(EntityAlive e)
+    {
+        float at;
+        if (!crits.TryGetValue(e.entityId, out at)) return false;
+        crits.Remove(e.entityId);
+        return Time.time - at <= 1f;   // older than 1 s: the hit never landed
+    }
+
+    public static string CritText()
+    {
+        string t = Localization.Get("aposCritText");
+        return string.IsNullOrEmpty(t) || t == "aposCritText" ? "Crit!" : t;
     }
 
     static void ShowLabel(EntityAlive e, Vector3 pos, bool fatal)
@@ -210,9 +233,10 @@ public class AposDamageNumbers : MonoBehaviour
         EntityPlayerLocal player = GameManager.Instance.World.GetPrimaryPlayer();
         bool buffed = AposSettings.BuffColor && player != null && (HasAnyBuff(player, PlayerDamageBuffs)
             || HasAnyBuff(e, TargetDamageBuffs) || e.Buffs.GetCustomVar(SuppressedFullVar) > 0f);
-        // A buffed hit shows the buff colour; "!" still marks a headshot
-        Color c = element ?? (buffed ? BuffedColor : (headshot ? HeadshotColor : NormalColor));
-        Show(headshot ? r.Strength + "!" : r.Strength.ToString(), c, worldPos, headshot ? 1.3f : 1f, false);
+        bool crit = TakeCrit(e);
+        // A crit shows violet, a buffed hit the buff colour; "!" still marks a headshot
+        Color c = element ?? (crit ? CritColor : (buffed ? BuffedColor : (headshot ? HeadshotColor : NormalColor)));
+        Show(headshot ? r.Strength + "!" : r.Strength.ToString(), c, worldPos, headshot || crit ? 1.3f : 1f, false);
         if (r.Fatal) ShowKill(e, worldPos);
         ShowLabel(e, worldPos, r.Fatal);
         return false;
