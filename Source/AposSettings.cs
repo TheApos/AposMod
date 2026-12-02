@@ -11,7 +11,7 @@ public static class AposSettings
     public static float Scale = 1f;       // text size multiplier
     public static float Lifetime = 3f;    // seconds a number stays on screen (vanilla 1.5)
     public static bool KillLabel = true;  // red "Kill!" above killing blows
-    public static bool BuffColor = true;  // cyan numbers for buffed hits
+    public static bool BuffColor = true;  // red ("Kill!" colour) numbers for boosted hits
     public static bool StealthRework = true; // POI trigger/attack volumes spawn sleeping zombies (AposStealth.cs)
     public static bool EliteTags = true;     // names above elite zombies (AposElites.cs)
     public static bool EliteAnnounce = true; // "elite nearby" banner with tips (AposElites.Announce)
@@ -238,7 +238,7 @@ public static class AposSettings
 // aposdmg size 1.3       -> text size (0.5..3)
 // aposdmg time 2         -> seconds on screen (0.5..5)
 // aposdmg kill on|off    -> "Kill!" label
-// aposdmg color on|off   -> cyan colour for buffed hits
+// aposdmg color on|off   -> red colour for boosted hits (buffs, knife crits, Backstab)
 public class AposDamageNumbersCommand : ConsoleCmdAbstract
 {
     public override string[] getCommands()

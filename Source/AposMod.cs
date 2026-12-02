@@ -58,7 +58,7 @@ public class AposDamageNumbers : MonoBehaviour
 
     static readonly Color NormalColor = Color.white;
     static readonly Color HeadshotColor = new Color(1f, 0.85f, 0.1f);
-    public static readonly Color BuffedColor = new Color(0.3f, 0.85f, 1f);   // buffs, crits, back hits
+    public static readonly Color BuffedColor = new Color(1f, 0.15f, 0.1f);   // buffs, crits, back hits: the same red as "Kill!"
     static readonly Color KillColor = new Color(1f, 0.15f, 0.1f);
     static readonly Color HurtColor = new Color(1f, 0.45f, 0.45f);      // damage to players
     static readonly Color ReactionColor = new Color(1f, 0.24f, 0.95f);  // magenta
