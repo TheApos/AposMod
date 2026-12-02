@@ -83,14 +83,14 @@ h1, h2, h3 { font-family: var(--f-disp); font-weight: 500; letter-spacing: .04em
 .bh .cnt { font: 500 12px var(--f-mono); margin-top: 4px; color: var(--muted); }
 
 .treescroll { overflow-x: auto; }
-.tree { display: grid; grid-template-columns: 34px 1fr 1fr 1fr 1fr 1fr 34px; grid-template-rows: repeat(5, 104px) auto; gap: 6px 4px; min-width: 540px; position: relative; }
+.tree { display: grid; grid-template-columns: 34px repeat(6, 1fr) 3fr repeat(6, 1fr) 34px; grid-template-rows: repeat(5, 104px) auto; gap: 6px 4px; min-width: 600px; position: relative; }
 .rail { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font: 600 11px var(--f-mono); color: var(--muted); border-left: 2px solid var(--line); }
 .rail.r { border-left: 0; border-right: 2px solid var(--line); }
 .rail.on.A { color: var(--a); border-color: var(--a); }
 .rail.on.B { color: var(--b); border-color: var(--b); }
 .rail small { font: 500 9px var(--f-disp); letter-spacing: .1em; }
-.center-col { grid-column: 4; grid-row: 1 / span 5; border-inline: 1px dashed #3a3b40; background: repeating-linear-gradient(180deg, transparent 0 10px, rgba(232,176,74,.03) 10px 20px); }
-.hynote { grid-column: 4; grid-row: 5; align-self: center; text-align: center; font-size: 11px; color: var(--muted); padding: 4px; z-index: 1; }
+.center-col { grid-column: 8; grid-row: 1 / span 5; border-inline: 1px dashed #3a3b40; background: repeating-linear-gradient(180deg, transparent 0 10px, rgba(232,176,74,.03) 10px 20px); }
+.hynote { grid-column: 8; grid-row: 5; align-self: center; text-align: center; font-size: 11px; color: var(--muted); padding: 4px; z-index: 1; }
 .hynote b { color: var(--hy); font-family: var(--f-mono); }
 
 .node { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: 0; cursor: pointer; padding: 4px 2px; min-width: 0; }
@@ -107,6 +107,9 @@ h1, h2, h3 { font-family: var(--f-disp); font-weight: 500; letter-spacing: .04em
 .node.A .pips i.on { background: var(--a); } .node.B .pips i.on { background: var(--b); } .node.H .pips i.on { background: var(--hy); }
 .node.locked .ic { opacity: .35; border-style: dashed; }
 .node.locked .nm { opacity: .5; }
+.node.minor .ic { width: 44px; height: 44px; border-radius: 50%; margin-top: 6px; }
+.node.minor .ic svg { width: 22px; height: 22px; }
+.node.minor .nm { font-style: italic; }
 .node.can .ic { box-shadow: 0 0 0 1px var(--gold) inset; }
 .node.notable .ic { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); width: 64px; height: 64px; border-width: 0; outline: 0; }
 .node.notable .ic { background: #26272a; }
@@ -285,6 +288,7 @@ h1, h2, h3 { font-family: var(--f-disp); font-weight: 500; letter-spacing: .04em
           <span><b style="color:var(--gold)">◆ ★</b> ромб — помітна: змінює механіку</span>
           <span><b style="color:var(--gold)">CAP</b> велика рамка — капстоун з мінусом</span>
           <span><b style="color:var(--hy)">⬢</b> шестикутник — гібрид (≥5 або ≥8 в обох гілках)</span>
+          <span>● коло — мінорна: дрібний загальний бонус, рахується в очки ярусу</span>
           <span>пунктир — ярус ще закритий</span>
         </div>
       </div>
@@ -2343,6 +2347,72 @@ h1, h2, h3 { font-family: var(--f-disp); font-weight: 500; letter-spacing: .04em
   };
 
   var CLASSES = { pistols: PISTOLS, shotguns: SHOTGUNS, rifles: RIFLES, mgs: MGS, bows: BOWS, xbows: XBOWS, knives: KNIVES, clubs: CLUBS, sledges: SLEDGES, spears: SPEARS, knuckles: KNUCKLES, batons: BATONS };
+
+  // ===== minor skills (2026-12-02): one small, generic bonus inside each branch, counts toward tier points =====
+  Object.assign(P, {
+    heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    armor: '<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M13 7l-2 5h3l-2 5"/>',
+    run: '<circle cx="14" cy="4.5" r="2"/><path d="M8 21l3-6 3 2v5M6 11l4-3 4 1 2 4 3 1M11 15l-1-5"/>',
+    wrench: '<path d="M14.5 4a4.5 4.5 0 0 0 4.9 6.2L11 18.6a2 2 0 0 1-2.8-2.8l8.4-8.4A4.5 4.5 0 0 1 14.5 4z"/>',
+    stance: '<path d="M12 3v7M8 21l4-8 4 8M6 10h12"/><path d="M4 21h16"/>',
+    lungs: '<path d="M12 3v8M12 9c-2 0-3 1-4 2-2 2-3 6-3 8 0 1 1 2 2 2 3 0 5-2 5-5M12 9c2 0 3 1 4 2 2 2 3 6 3 8 0 1-1 2-2 2-3 0-5-2-5-5"/>'
+  });
+  function minor(id, tier, col, icon, name, en, desc, ranks, why) {
+    return { id: id, br: id[0], tier: tier, col: col, max: 2, icon: icon, minor: true, rev: 2, name: name, en: en, desc: desc, ranks: ranks,
+      chg: "Нова мінорна навичка (2 ранги). " + why };
+  }
+  var MINORS = {
+    pistols: [
+      minor("A9", 3, 2, "heart", "Трофей", "Trophy", "Мінорна. Хедшот-вбивство лікує вас.", ["+4 HP за хедшот-вбивство", "+10 HP за хедшот-вбивство"], "Лікування в дереві пістолета немає; нагорода саме за хедшот, як і вся гілка A."),
+      minor("B9", 2, 2, "run", "Легкий крок", "Light Step", "Мінорна. Поки пістолет або ПП у руках, ви рухаєтесь швидше.", ["+3% швидкості руху", "+8% швидкості руху"], "Темп і перезарядка в гілці B вже є; рух — для «стріляй і біжи»."),
+    ],
+    shotguns: [
+      minor("A9", 2, 2, "armor", "Бронебійна куля", "Armor-Piercing Slug", "Мінорна. Кулі (Slug і Breaching Slug) ігнорують частину броні зомбі.", ["Кулі ігнорують 10% броні", "Кулі ігнорують 25% броні"], "Солдати й бронзомбі — природна ціль для кулі."),
+      minor("B9", 4, 1, "heart", "Живучість", "Grit", "Мінорна. Вбивство з дробовика лікує вас.", ["+4 HP за вбивство", "+10 HP за вбивство"], "Дробовик — ближній бій, а лікування в дереві немає."),
+    ],
+    rifles: [
+      minor("A9", 2, 2, "armor", "Бронебійний", "Armor Piercer", "Мінорна. Постріли ігнорують частину броні зомбі.", ["Ігнорує 10% броні", "Ігнорує 25% броні"], "Снайпер проти солдатів; по еліті вже є Велика дичина (A7)."),
+      minor("B9", 3, 2, "refund", "Запасливий", "Scavenger", "Мінорна. Вбивство з шансом повертає набій у магазин.", ["10% шанс повернути набій", "25% шанс повернути набій"], "Рикошет вбиває натовпом — більше вбивств, більше набоїв назад. Повернення набоїв у дереві гвинтівки ще немає."),
+    ],
+    mgs: [
+      minor("A9", 3, 2, "wrench", "Догляд за стволом", "Barrel Care", "Мінорна. Кулемет зношується повільніше.", ["−15% зношування", "−40% зношування"], "Кулемет найшвидше з'їдає міцність; набої вже повертають Ощадливий (A2) і Стрічка (B5)."),
+      minor("B9", 4, 1, "heart", "Бойовий запал", "Battle High", "Мінорна. Вбивство з кулемета лікує вас.", ["+4 HP за вбивство", "+10 HP за вбивство"], "Лікування в дереві немає; на розкрутці вбивств багато."),
+    ],
+    bows: [
+      minor("A9", 3, 2, "heart", "Мисливська здобич", "Hunter's Spoils", "Мінорна. Вбивство з лука (стрілою або уламком) лікує вас.", ["+4 HP за вбивство", "+10 HP за вбивство"], "Уламки вбивають кількох — лікування росте з натовпом."),
+      minor("B9", 2, 2, "armor", "Гранований наконечник", "Bodkin Point", "Мінорна. Повністю натягнута стріла ігнорує частину броні.", ["Ігнорує 10% броні", "Ігнорує 25% броні"], "Гілка повного натягу; швидкість натягу (B4) і повернення стріл (B7) уже є."),
+    ],
+    xbows: [
+      minor("A9", 2, 2, "run", "Переслідувач", "Stalker", "Мінорна. Поки арбалет у руках, ви рухаєтесь швидше.", ["+3% швидкості руху", "+8% швидкості руху"], "Мітка тримається секунди — встигнути відійти й перезарядитись. Перезарядка вже є (A7, B4)."),
+      minor("B9", 4, 1, "heart", "Вибухова хвиля сил", "Blast Rush", "Мінорна. Кожен зомбі, вбитий вибухом вашого заряду, лікує вас.", ["+3 HP за кожного вбитого вибухом", "+8 HP за кожного вбитого вибухом"], "Нагорода за вибух у натовп; лікування в дереві немає."),
+    ],
+    knives: [
+      minor("A9", 2, 2, "run", "Тихий крок", "Quick Step", "Мінорна. Поки ніж у руках, ви рухаєтесь швидше.", ["+3% швидкості руху", "+8% швидкості руху"], "Лікування в гілці A і так багато, тому рух: підбігти, вдарити, відійти."),
+      minor("B9", 3, 2, "armor", "Між пластин", "Between the Plates", "Мінорна. Удари ножем ігнорують частину броні.", ["Ігнорує 10% броні", "Ігнорує 25% броні"], "Крит-гілці бракувало проти броньованих (солдати)."),
+    ],
+    clubs: [
+      minor("A9", 2, 2, "tear", "Відбивна", "Tenderizer", "Мінорна. Удар битою може відірвати кінцівку.", ["5% шанс відірвати кінцівку", "12% шанс відірвати кінцівку"], "Витривалість (A6, B4) і лікування (B8) вже є; кінцівки — нове для біти."),
+      minor("B9", 3, 2, "run", "Погоня", "Chase", "Мінорна. Поки біта в руках, ви рухаєтесь швидше.", ["+3% швидкості руху", "+8% швидкості руху"], "Лють живе 8 с: швидше дістатися до наступного вбивства."),
+    ],
+    sledges: [
+      minor("A9", 2, 2, "crack", "Руйнівник", "Wrecker", "Мінорна. Кувалда б'є по блоках сильніше: двері, стіни, барикади орди.", ["+15% шкоди по блоках", "+40% шкоди по блоках"], "Броню вже знімає Ламання броні (B3), витривалість — B2."),
+      minor("B9", 4, 1, "heart", "Важкий трофей", "Heavy Trophy", "Мінорна. Вбивство силовим ударом лікує вас.", ["+5 HP за вбивство силовим", "+12 HP за вбивство силовим"], "Лікування в дереві немає; силовий — головний удар гілки B."),
+    ],
+    spears: [
+      minor("A9", 2, 2, "armor", "Гартоване вістря", "Tempered Tip", "Мінорна. Удари списом ігнорують частину броні.", ["Ігнорує 10% броні", "Ігнорує 25% броні"], "Спис пробиває — і натовп, і броню. Швидкість руху вже є (A6)."),
+      minor("B9", 3, 2, "heart", "Спрагле вістря", "Thirsty Tip", "Мінорна. Частина завданої списом шкоди лікує вас.", ["2% шкоди → здоров'я", "5% шкоди → здоров'я"], "Лікування в дереві немає; серія уколів дає багато влучань."),
+    ],
+    knuckles: [
+      minor("A9", 3, 2, "stance", "Тверда стійка", "Firm Stance", "Мінорна. Вас важче збити з ніг або оглушити, поки кастети в руках.", ["−20% шансу бути збитим чи оглушеним", "−50% шансу бути збитим чи оглушеним"], "Гілка A приймає удари; лікування вже є (A6)."),
+      minor("B9", 2, 2, "lungs", "Друге дихання", "Second Breath", "Мінорна. Вбивство кастетами відновлює витривалість.", ["+5 витривалості за вбивство", "+12 витривалості за вбивство"], "Серія ударів з'їдає витривалість; швидкість руху вже є (B2)."),
+    ],
+    batons: [
+      minor("A9", 4, 1, "heart", "Іскра життя", "Life Spark", "Мінорна. Вбивство кийком або Ланцюговою блискавкою лікує вас.", ["+4 HP за вбивство", "+10 HP за вбивство"], "Витривалість від блискавки вже є (A6), лікування — ні."),
+      minor("B9", 2, 2, "star", "Мисливець на велетнів", "Giant Slayer", "Мінорна. Більше шкоди по еліті.", ["+5% шкоди по еліті", "+12% шкоди по еліті"], "Гілка B — одна ціль; Серцевий напад по еліті дає лише +100% у кінці."),
+    ]
+  };
+  Object.keys(MINORS).forEach(function (k) { if (CLASSES[k]) CLASSES[k].skills = CLASSES[k].skills.concat(MINORS[k]); });
+  function branchMax(br) { var n = 0; C.skills.forEach(function (s) { if (s.br === br) n += s.max; }); return n; }
   var ORDER = ["pistols", "shotguns", "rifles", "mgs", "bows", "xbows", "knives", "clubs", "sledges", "spears", "knuckles", "batons"];
   var SOON = [];
 
@@ -2479,6 +2549,7 @@ h1, h2, h3 { font-family: var(--f-disp); font-weight: 500; letter-spacing: .04em
     if (r) cls.push("has");
     if (!reqMet(s)) cls.push("locked"); else if (canLearn(s)) cls.push("can");
     if (s.notable) cls.push("notable");
+    if (s.minor) cls.push("minor");
     if (s.cap || s.big) cls.push("cap");
     if (sel() === s.id) cls.push("sel");
     var chg = needsReview(s);
@@ -2488,8 +2559,13 @@ h1, h2, h3 { font-family: var(--f-disp); font-weight: 500; letter-spacing: .04em
     var lc = links[s.id];
     if (lc) cls.push("link");
     var col, row;
-    if (s.br === "H") { col = "4"; row = s.row; }
-    else { row = ROW[s.tier]; var base = s.br === "A" ? 2 : 5; col = s.span ? base + " / span 2" : String(base + s.col); }
+    if (s.br === "H") { col = "8"; row = s.row; }
+    else {
+      row = ROW[s.tier];
+      var sib = C.skills.filter(function (o) { return o.br === s.br && o.tier === s.tier; }).sort(function (x, y) { return x.col - y.col; });
+      var w = 6 / sib.length;
+      col = ((s.br === "A" ? 2 : 9) + sib.indexOf(s) * w) + " / span " + w;
+    }
     var pips = ""; for (var i = 0; i < s.max; i++) pips += '<i class="' + (i < r ? "on" : "") + '"></i>';
     return '<button class="' + cls.join(" ") + '" data-id="' + s.id + '" style="grid-column:' + col + ";grid-row:" + row + (lc ? ";--lc:" + lc : "") + '" aria-label="' + esc(s.name) + ", ранг " + r + " з " + s.max + '">' +
       (s.notable ? '<span class="star">★</span>' : "") + (s.cap ? '<span class="star">CAP</span>' : "") + (s.big ? '<span class="star">≥8</span>' : "") +
@@ -2504,7 +2580,7 @@ h1, h2, h3 { font-family: var(--f-disp); font-weight: 500; letter-spacing: .04em
     [5, 4, 3, 2, 1].forEach(function (t) {
       ["A", "B"].forEach(function (b) {
         var on = spentIn(b, t) >= TIER_NEED[t];
-        h += '<div class="rail ' + b + (b === "B" ? " r" : "") + (on ? " on" : "") + '" style="grid-column:' + (b === "A" ? 1 : 7) + ";grid-row:" + ROW[t] + '" title="Ярус ' + t + ": потрібно " + TIER_NEED[t] + ' очок нижче в гілці"><small>ЯР ' + t + "</small>" + (on ? TIER_NEED[t] : "🔒" + TIER_NEED[t]) + "</div>";
+        h += '<div class="rail ' + b + (b === "B" ? " r" : "") + (on ? " on" : "") + '" style="grid-column:' + (b === "A" ? 1 : 15) + ";grid-row:" + ROW[t] + '" title="Ярус ' + t + ": потрібно " + TIER_NEED[t] + ' очок нижче в гілці"><small>ЯР ' + t + "</small>" + (on ? TIER_NEED[t] : "🔒" + TIER_NEED[t]) + "</div>";
       });
     });
     var a = spentIn("A"), b = spentIn("B");
@@ -2514,9 +2590,9 @@ h1, h2, h3 { font-family: var(--f-disp); font-weight: 500; letter-spacing: .04em
     tree.innerHTML = h;
 
     document.getElementById("bheads").innerHTML = ["A", "B"].map(function (k) {
-      var n = spentIn(k), seg = "";
-      for (var i = 0; i < 18; i++) seg += '<i class="' + (i < n ? "on" : "") + ([3, 6, 9, 12].indexOf(i) >= 0 ? " tick" : "") + '"></i>';
-      return '<div class="bh ' + k + '"><div class="eyebrow">Гілка ' + k + " · " + C.br[k].en + "</div><h3>" + C.br[k].name + "</h3><p>" + C.br[k].idea + '</p><div class="seg" title="Риски: пороги ярусів 3, 6, 9, 12">' + seg + '</div><div class="cnt">' + n + " / 18 очок</div></div>";
+      var n = spentIn(k), seg = "", bm = branchMax(k);
+      for (var i = 0; i < bm; i++) seg += '<i class="' + (i < n ? "on" : "") + ([3, 6, 9, 12].indexOf(i) >= 0 ? " tick" : "") + '"></i>';
+      return '<div class="bh ' + k + '"><div class="eyebrow">Гілка ' + k + " · " + C.br[k].en + "</div><h3>" + C.br[k].name + "</h3><p>" + C.br[k].idea + '</p><div class="seg" style="grid-template-columns:repeat(' + bm + ', 1fr)" title="Риски: пороги ярусів 3, 6, 9, 12">' + seg + '</div><div class="cnt">' + n + " / " + bm + " очок</div></div>";
     }).join("");
   }
 
@@ -2583,7 +2659,7 @@ h1, h2, h3 { font-family: var(--f-disp); font-weight: 500; letter-spacing: .04em
     var v = s.id === C.attr.skill ? attrViz(S) : C.viz(s, S, rk);
     detail.innerHTML =
       '<div class="dhead"><span class="ic" style="color:' + color + ";border-color:" + (r ? color : "var(--line)") + '">' + icon(s.icon) + '</span><div><div class="eyebrow">' + esc(brName) + "</div><h2>" + esc(s.name) + '</h2><div class="en">' + s.en + " · ранг " + r + "/" + s.max + '</div><div class="badges">' + badges + "</div></div></div>" +
-      (needsReview(s) ? '<div class="chgnote"><b>Змінено після вашого відгуку — потрібне перезатвердження.</b><br>' + esc(s.chg || "") + "</div>" : "") +
+      (needsReview(s) ? '<div class="chgnote"><b>' + (s.minor ? "Нова навичка — потрібне затвердження." : "Змінено після вашого відгуку — потрібне перезатвердження.") + '</b><br>' + esc(s.chg || "") + "</div>" : "") +
       (function () { var bk = brokenBy(s); return bk ? '<div class="brknote' + (bk.lvl === "dead" ? "" : " weak") + '"><b>' + (bk.lvl === "dead" ? "Не працює" : "Послаблено") + ": капстоун «" + esc(bk.by) + "».</b> " + esc(bk.why) + (r ? " Скинути цю навичку можна біля Кузні Ерідію за " + RESET_ONE + " Ерідію." : "") + "</div>" : ""; })() +
       '<p class="desc">' + esc(s.desc) + "</p>" +
       '<div class="ranks">' + rows + "</div>" + req +
