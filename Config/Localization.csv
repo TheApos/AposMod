@@ -482,6 +482,7 @@ aposMasteryResetBlocked,buffs,Buff,,,"This skill cannot be reset alone: a learne
 aposMasteryBaseHint,buffs,Buff,,,"Class trait: always on, the tree makes it stronger.","Особенность класса: работает всегда, дерево её усиливает."
 aposMasteryBaseShort,buffs,Buff,,,"Class trait","Особенность класса"
 aposMasteryHybrids,buffs,Buff,,,"Hybrids","Гибриды"
+aposMasteryTierShort,buffs,Buff,,,"T","Яр"
 aposMasterySubTier,buffs,Buff,,,"Branch {0} · {1} · tier {2}","Ветка {0} · {1} · ярус {2}"
 aposMasterySubHybrid,buffs,Buff,,,"Hybrid: {0} points in each branch","Гибрид: {0} очков в каждой ветке"
 aposMasterySoon,buffs,Buff,,,"The skill tree of this class comes in a later update. Kills already count towards its level.","Дерево навыков этого класса появится в следующем обновлении. Убийства уже идут в его уровень."

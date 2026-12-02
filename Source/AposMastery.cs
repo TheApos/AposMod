@@ -764,7 +764,12 @@ public class XUiC_AposMastery : XUiController
     readonly XUiC_SimpleButton[] nodes = new XUiC_SimpleButton[NodeCount];
     XUiV_Label weaponLabel, levelLabel, pointsLabel, nodeTitle, nodeSub, nodeDesc, resetHint, branchA, branchB, branchH;
     XUiV_Sprite barA, barB, barLevel, detailIcon;
-    readonly XUiV_Label[] tierA = new XUiV_Label[6], tierB = new XUiV_Label[6];
+    // tier rails on both sides of the tree: a bar along each row (lit when the tier is open) and "T2 / 3"
+    readonly XUiV_Label[] railLabelA = new XUiV_Label[6], railLabelB = new XUiV_Label[6];
+    readonly XUiV_Sprite[] railA = new XUiV_Sprite[6], railB = new XUiV_Sprite[6];
+    XUiV_Label hyNote;
+    readonly XUiV_Label[] badge = new XUiV_Label[NodeCount];
+    static readonly Color BranchA = new Color(0.88f, 0.63f, 0.25f), BranchB = new Color(0.31f, 0.66f, 0.88f), BranchH = new Color(0.78f, 0.67f, 0.4f);
     // per node: border, selection frame, icon, rank pips
     readonly XUiV_Sprite[] border = new XUiV_Sprite[NodeCount], sel = new XUiV_Sprite[NodeCount], icon = new XUiV_Sprite[NodeCount], tint = new XUiV_Sprite[NodeCount];
     readonly XUiV_Sprite[,] pips = new XUiV_Sprite[NodeCount, 3];
@@ -794,11 +799,14 @@ public class XUiC_AposMastery : XUiController
         barB = Sprite(this, "barBranchB");
         barLevel = Sprite(this, "barLevel");
         detailIcon = Sprite(this, "detailIcon");
-        for (int t = 2; t <= 5; t++)
+        for (int t = 1; t <= 5; t++)
         {
-            tierA[t] = Label(this, "lblTierA" + t);
-            tierB[t] = Label(this, "lblTierB" + t);
+            railLabelA[t] = Label(this, "lblRailA" + t);
+            railLabelB[t] = Label(this, "lblRailB" + t);
+            railA[t] = Sprite(this, "railA" + t);
+            railB[t] = Sprite(this, "railB" + t);
         }
+        hyNote = Label(this, "lblHyNote");
         for (int i = 0; i < nodes.Length; i++)
         {
             int n = i;
@@ -808,6 +816,7 @@ public class XUiC_AposMastery : XUiController
             tint[i] = Sprite(nodes[i], "tint");
             sel[i] = Sprite(nodes[i], "sel");
             icon[i] = Sprite(nodes[i], "icon");
+            if (i > 0) badge[i] = Label(nodes[i], "badge");
             for (int k = 0; k < 3; k++) pips[i, k] = Sprite(nodes[i], "pip" + (k + 1));
         }
         learn = Button("btnLearn", () =>
@@ -973,12 +982,18 @@ public class XUiC_AposMastery : XUiController
         if (barA != null) barA.Fill = hasTree ? Mathf.Clamp01(pa / (float)Mathf.Max(1, AposMastery.BranchRanks(cls, 'A'))) : 0f;
         if (barB != null) barB.Fill = hasTree ? Mathf.Clamp01(pb / (float)Mathf.Max(1, AposMastery.BranchRanks(cls, 'B'))) : 0f;
         Place(cls, tree);
-        for (int t = 2; t <= 5; t++)
+        string tierShort = L("aposMasteryTierShort");
+        for (int t = 1; t <= 5; t++)
         {
             int need = AposMastery.TierNeed[t];
-            SetLabel(tierA[t], hasTree ? (AposMastery.PointsIn(cls, 'A', t) >= need ? "[FFD24D]" : "[808080]") + need + "[-]" : "");
-            SetLabel(tierB[t], hasTree ? (AposMastery.PointsIn(cls, 'B', t) >= need ? "[FFD24D]" : "[808080]") + need + "[-]" : "");
+            bool onA = hasTree && AposMastery.PointsIn(cls, 'A', t) >= need, onB = hasTree && AposMastery.PointsIn(cls, 'B', t) >= need;
+            SetLabel(railLabelA[t], hasTree ? (onA ? "[E0A040]" : "[707070]") + tierShort + " " + t + "\n" + need + "[-]" : "");
+            SetLabel(railLabelB[t], hasTree ? (onB ? "[50A8E0]" : "[707070]") + tierShort + " " + t + "\n" + need + "[-]" : "");
+            Paint(railA[t], onA ? BranchA : new Color(0.3f, 0.3f, 0.3f));
+            Paint(railB[t], onB ? BranchB : new Color(0.3f, 0.3f, 0.3f));
         }
+        SetLabel(hyNote, hasTree ? "[A0A0A0]" + L("aposMasteryHybrids") + "[-]\n[C8AA64]" + Mathf.Min(pa, 5) + "/5 · " + Mathf.Min(pb, 5) + "/5[-]\n[A0A0A0]≥8: [-][C8AA64]"
+            + Mathf.Min(pa, 8) + "/8 · " + Mathf.Min(pb, 8) + "/8[-]" : "");
 
         // node 0 = class trait; nodes 1.. = skills
         Show(nodes[0], true);
@@ -997,9 +1012,15 @@ public class XUiC_AposMastery : XUiController
             // a capstone not learned yet is orange
             Color frame = r >= sk.Max ? Gold : r > 0 ? GoldDim : can ? Green : open ? Grey : Dark;
             if (capstone && r == 0 && !can) frame = open ? Cap : new Color(0.45f, 0.28f, 0.1f);
-            // a thin soft frame plus a faint fill of the same colour
-            Paint(border[i], new Color(frame.r, frame.g, frame.b, r > 0 || can ? 0.9f : 0.6f));
-            Paint(tint[i], new Color(frame.r, frame.g, frame.b, r > 0 ? 0.16f : can ? 0.12f : 0.05f));
+            // the shape tells the kind (square, notable diamond, minor circle, hybrid hexagon); a locked tier is dashed;
+            // learned ones are filled with the branch colour
+            string shape = Shape(sk, s);
+            SetSprite(tint[i], shape);
+            SetSprite(border[i], shape + (open ? "_line" : "_dash"));
+            Color bc = sk.Branch == 'A' ? BranchA : sk.Branch == 'B' ? BranchB : BranchH;
+            Paint(border[i], new Color(frame.r, frame.g, frame.b, r > 0 || can ? 1f : 0.7f));
+            Paint(tint[i], r > 0 ? new Color(bc.r * 0.55f, bc.g * 0.55f, bc.b * 0.55f, 0.95f) : new Color(0.08f, 0.08f, 0.08f, open ? 0.92f : 0.6f));
+            SetLabel(badge[i], sk.Branch == 'H' && sk.Need >= 8 ? "[FFBE50]≥8[-]" : capstone ? "[FFBE50]CAP[-]" : Notable(sk, s) ? "[FFBE50]★[-]" : "");
             if (icon[i] != null && icon[i].SpriteName != sk.Icon) icon[i].SpriteName = sk.Icon;
             Paint(icon[i], r > 0 ? Gold : open ? new Color(0.85f, 0.85f, 0.85f) : new Color(0.4f, 0.4f, 0.4f));
             for (int k = 0; k < 3; k++)
@@ -1070,6 +1091,22 @@ public class XUiC_AposMastery : XUiController
         SetLabel(resetHint, hint);
     }
 
+    // the card's shape: a hexagon for hybrids, a circle for minor skills (appended after H3), a diamond for a notable
+    // one (one rank in tier 3: it changes the mechanic), a square for the rest
+    static bool Notable(AposMastery.Skill sk, int index) { return sk.Branch != 'H' && sk.Tier == 3 && sk.Max == 1 && index < 19; }
+
+    static string Shape(AposMastery.Skill sk, int index)
+    {
+        if (sk.Branch == 'H') return "ui_apos_ms_hex";
+        if (index >= 19) return "ui_apos_ms_circ";
+        return Notable(sk, index) ? "ui_apos_ms_dia" : "ui_apos_ms_sq";
+    }
+
+    static void SetSprite(XUiV_Sprite v, string name)
+    {
+        if (v != null && v.SpriteName != name) v.SpriteName = name;
+    }
+
     // skill cards are placed from the tree: a branch row (tier) holds 1, 2 or 3 cards (minor skills make the third),
     // hybrids sit in the middle column; tiers 1-5 from the bottom up
     static readonly int[] RowY = { 0, -388, -302, -216, -130, -44 };
@@ -1084,7 +1121,7 @@ public class XUiC_AposMastery : XUiController
             if (n == null || n.ViewComponent == null) continue;
             AposMastery.Skill sk = tree[s];
             int x;
-            if (sk.Branch == 'H') x = 362;                  // hybrids: their own panel in the middle (352..472)
+            if (sk.Branch == 'H') x = 396;                  // hybrids: their own panel in the middle (386..506)
             else
             {
                 int count = 0, order = 0;
@@ -1094,12 +1131,28 @@ public class XUiC_AposMastery : XUiController
                     if (o < s) order++;
                     count++;
                 }
-                int area = sk.Branch == 'A' ? 6 : 484;   // branch panels: 334 wide (A 6..340, B 484..818)
+                int area = sk.Branch == 'A' ? 40 : 518;  // branch panels: 334 wide (A 40..374, B 518..852)
                 x = count >= 3 ? area + 5 + order * 112 : count == 2 ? area + 61 + order * 112 : area + 117;
             }
-            // minor skills (cards 20-22) are smaller (92 x 52): centred in their 100 x 60 slot
-            int inset = s + 1 >= 20 ? 4 : 0;
-            n.ViewComponent.Position = new Vector2i(x + inset, RowY[Mathf.Clamp(sk.Tier, 1, 5)] - inset);
+            n.ViewComponent.Position = new Vector2i(x, RowY[Mathf.Clamp(sk.Tier, 1, 5)]);
+            // minor skills get a smaller circle (40) under the same name line; the rank pips are centred
+            bool minor = s >= 19;
+            int size = minor ? 40 : 52, top = minor ? -8 : -2, ic = minor ? 20 : 26;
+            int nodeIndex = s + 1;
+            foreach (XUiV_Sprite v in new[] { tint[nodeIndex], border[nodeIndex] })
+            {
+                if (v == null) continue;
+                v.Size = new Vector2i(size, size);
+                v.Position = new Vector2i(50 - size / 2, top);
+            }
+            if (icon[nodeIndex] != null)
+            {
+                icon[nodeIndex].Size = new Vector2i(ic, ic);
+                icon[nodeIndex].Position = new Vector2i(50 - ic / 2, top - (size - ic) / 2);
+            }
+            int start = 50 - (sk.Max * 10 + (sk.Max - 1) * 4) / 2;
+            for (int k = 0; k < 3; k++)
+                if (pips[nodeIndex, k] != null) pips[nodeIndex, k].Position = new Vector2i(start + k * 14, -57);
         }
     }
 

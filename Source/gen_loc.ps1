@@ -591,6 +591,7 @@ $extra['aposMasteryResetBlocked'] = 'This skill cannot be reset alone: a learned
 $extra['aposMasteryBaseHint']   = 'Class trait: always on, the tree makes it stronger.', 'Особенность класса: работает всегда, дерево её усиливает.'
 $extra['aposMasteryBaseShort']  = 'Class trait', 'Особенность класса'
 $extra['aposMasteryHybrids']    = 'Hybrids', 'Гибриды'
+$extra['aposMasteryTierShort'] = 'T', 'Яр'
 $extra['aposMasterySubTier']    = 'Branch {0} · {1} · tier {2}', 'Ветка {0} · {1} · ярус {2}'
 $extra['aposMasterySubHybrid']  = 'Hybrid: {0} points in each branch', 'Гибрид: {0} очков в каждой ветке'
 $extra['aposMasterySoon']       = 'The skill tree of this class comes in a later update. Kills already count towards its level.', 'Дерево навыков этого класса появится в следующем обновлении. Убийства уже идут в его уровень.'
