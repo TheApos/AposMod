@@ -59,6 +59,13 @@ public class AposBow : MonoBehaviour
 
     void Update()
     {
+        long t = AposProf.Start();
+        try { UpdateBody(); }
+        finally { AposProf.Stop("AposBow.Update", t); }
+    }
+
+    void UpdateBody()
+    {
         if (Time.time < nextCheck) return;
         nextCheck = Time.time + 0.2f;
         GameManager gm = GameManager.Instance;

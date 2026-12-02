@@ -145,6 +145,13 @@ public class AposDamageNumbers : MonoBehaviour
 
     void Update()
     {
+        long t = AposProf.Start();
+        try { UpdateBody(); }
+        finally { AposProf.Stop("AposDamageNumbers.Update", t); }
+    }
+
+    void UpdateBody()
+    {
         GameManager gm = GameManager.Instance;
         EntityPlayerLocal player = (gm != null && gm.World != null) ? gm.World.GetPrimaryPlayer() : null;
         if (player == null)
@@ -315,6 +322,13 @@ public class AposDamageNumbers : MonoBehaviour
     }
 
     void OnGUI()
+    {
+        long t = AposProf.Start();
+        try { OnGUIBody(); }
+        finally { AposProf.Stop("AposDamageNumbers.OnGUI", t); }
+    }
+
+    void OnGUIBody()
     {
         if (marked.Count == 0 || cam == null || Event.current.type != EventType.Repaint) return;
         Color oldColor = GUI.color;

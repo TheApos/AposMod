@@ -25,6 +25,13 @@ public class AposAmmo : MonoBehaviour
 
     void Update()
     {
+        long t = AposProf.Start();
+        try { UpdateBody(); }
+        finally { AposProf.Stop("AposAmmo.Update", t); }
+    }
+
+    void UpdateBody()
+    {
         GameManager gm = GameManager.Instance;
         EntityPlayerLocal player = (gm != null && gm.World != null) ? gm.World.GetPrimaryPlayer() : null;
         if (player == null) return;

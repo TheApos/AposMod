@@ -35,6 +35,13 @@ public class AposWardrobe : MonoBehaviour
 
     void Update()
     {
+        long t = AposProf.Start();
+        try { UpdateBody(); }
+        finally { AposProf.Stop("AposWardrobe.Update", t); }
+    }
+
+    void UpdateBody()
+    {
         GameManager gm = GameManager.Instance;
         EntityPlayerLocal player = (gm != null && gm.World != null) ? gm.World.GetPrimaryPlayer() : null;
         if (player == null)
@@ -295,6 +302,13 @@ public class AposWardrobe : MonoBehaviour
     // "Changing into outfit 2  |||||||" while switching
     void OnGUI()
     {
+        long t = AposProf.Start();
+        try { OnGUIBody(); }
+        finally { AposProf.Stop("AposWardrobe.OnGUI", t); }
+    }
+
+    void OnGUIBody()
+    {
         if (!Switching || Event.current.type != EventType.Repaint) return;
         if (style == null)
         {
@@ -433,6 +447,13 @@ public class XUiC_AposWardrobe : XUiController
     }
 
     public override void Update(float _dt)
+    {
+        long t = AposProf.Start();
+        try { UpdateBody(_dt); }
+        finally { AposProf.Stop("AposWardrobe.Window", t); }
+    }
+
+    void UpdateBody(float _dt)
     {
         base.Update(_dt);
         if (Time.time < nextRefresh) return;

@@ -51,6 +51,13 @@ public class AposShadow : MonoBehaviour
 
     void Update()
     {
+        long t = AposProf.Start();
+        try { UpdateBody(); }
+        finally { AposProf.Stop("AposShadow.Update", t); }
+    }
+
+    void UpdateBody()
+    {
         EntityPlayerLocal p = Player();
         if (p == null || p.IsDead())
         {
@@ -177,6 +184,13 @@ public class AposShadow : MonoBehaviour
     }
 
     void OnGUI()
+    {
+        long t = AposProf.Start();
+        try { OnGUIBody(); }
+        finally { AposProf.Stop("AposShadow.OnGUI", t); }
+    }
+
+    void OnGUIBody()
     {
         if (hunted.Count == 0 || cam == null || Event.current.type != EventType.Repaint) return;
         if (glow == null) glow = MakeGlow(64, 128);

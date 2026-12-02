@@ -454,7 +454,9 @@ public class AposMastery : MonoBehaviour
     public static int ModifyHit(EntityPlayer attacker, EntityAlive target, DamageSource source, int strength)
     {
         if (!IsLocalWeaponHit(attacker, target, source)) return strength;
-        return AposMinor.ModifyHit(attacker as EntityPlayerLocal, target, ClassHit(attacker, target, source, strength), HeldClass);
+        long t = AposProf.Start();
+        try { return AposMinor.ModifyHit(attacker as EntityPlayerLocal, target, ClassHit(attacker, target, source, strength), HeldClass); }
+        finally { AposProf.Stop("Hit.Modify", t); }
     }
 
     static int ClassHit(EntityPlayer attacker, EntityAlive target, DamageSource source, int strength)
@@ -478,6 +480,14 @@ public class AposMastery : MonoBehaviour
     public static float AfterHit(EntityPlayer attacker, EntityAlive target, DamageSource source, DamageResponse response, int dealt)
     {
         if (!IsLocalWeaponHit(attacker, target, source)) return 0f;
+        long t = AposProf.Start();
+        try { AfterHitBody(attacker, target, response, dealt); }
+        finally { AposProf.Stop("Hit.After", t); }
+        return 0f;
+    }
+
+    static void AfterHitBody(EntityPlayer attacker, EntityAlive target, DamageResponse response, int dealt)
+    {
         if (HeldClass == Pistols) AposPistol.AfterHit(attacker as EntityPlayerLocal, target, response, dealt);
         if (HeldClass == Shotguns) AposShotgun.AfterHit(attacker as EntityPlayerLocal, target, response, dealt);
         if (HeldClass == Rifles) AposRifle.AfterHit(attacker as EntityPlayerLocal, target, response, dealt);
@@ -491,7 +501,6 @@ public class AposMastery : MonoBehaviour
         if (HeldClass == Knuckles) AposKnuckles.AfterHit(attacker as EntityPlayerLocal, target, response, dealt);
         if (HeldClass == Batons) AposBaton.AfterHit(attacker as EntityPlayerLocal, target, response, dealt);
         AposMinor.AfterHit(attacker as EntityPlayerLocal, target, response, dealt, HeldClass);
-        return 0f;
     }
 
     // A kill with the held weapon (any damage type: burning from it counts too) gives mastery to its class
@@ -527,6 +536,13 @@ public class AposMastery : MonoBehaviour
     GUIStyle bannerStyle, bannerSmall;
 
     void OnGUI()
+    {
+        long t = AposProf.Start();
+        try { OnGUIBody(); }
+        finally { AposProf.Stop("AposMastery.OnGUI", t); }
+    }
+
+    void OnGUIBody()
     {
         if (Event.current.type == EventType.Repaint)
         {
@@ -584,6 +600,13 @@ public class AposMastery : MonoBehaviour
 
     // ===== MonoBehaviour: load/save, hotkey =====
     void Update()
+    {
+        long t = AposProf.Start();
+        try { UpdateBody(); }
+        finally { AposProf.Stop("AposMastery.Update", t); }
+    }
+
+    void UpdateBody()
     {
         GameManager gm = GameManager.Instance;
         EntityPlayerLocal player = (gm != null && gm.World != null) ? gm.World.GetPrimaryPlayer() : null;
@@ -926,6 +949,13 @@ public class XUiC_AposMastery : XUiController
     }
 
     public override void Update(float _dt)
+    {
+        long t = AposProf.Start();
+        try { UpdateBody(_dt); }
+        finally { AposProf.Stop("AposMastery.Window", t); }
+    }
+
+    void UpdateBody(float _dt)
     {
         base.Update(_dt);
         if (Time.time < nextRefresh) return;

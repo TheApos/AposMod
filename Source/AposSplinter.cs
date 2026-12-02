@@ -26,6 +26,13 @@ public class AposSplinter : MonoBehaviour
 
     void Update()
     {
+        long t = AposProf.Start();
+        try { UpdateBody(); }
+        finally { AposProf.Stop("AposSplinter.Update", t); }
+    }
+
+    void UpdateBody()
+    {
         GameManager gm = GameManager.Instance;
         if (gm == null || gm.World == null) return;
         AposSplash.ProcessXml(gm.World); // Ricochet and other XML area damage
@@ -81,6 +88,13 @@ public class AposSplinter : MonoBehaviour
     }
 
     void OnGUI()
+    {
+        long t = AposProf.Start();
+        try { OnGUIBody(); }
+        finally { AposProf.Stop("AposSplinter.OnGUI", t); }
+    }
+
+    void OnGUIBody()
     {
         if (Event.current.type == EventType.Repaint) AposReactions.Draw();
     }

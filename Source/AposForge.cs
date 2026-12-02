@@ -217,6 +217,13 @@ public class XUiC_AposForge : XUiController
 
     public override void Update(float _dt)
     {
+        long t = AposProf.Start();
+        try { UpdateBody(_dt); }
+        finally { AposProf.Stop("AposForge.Window", t); }
+    }
+
+    void UpdateBody(float _dt)
+    {
         base.Update(_dt);
         if (busy) TickSharpen();
         else if (resultUntil > 0f && Time.time > resultUntil)

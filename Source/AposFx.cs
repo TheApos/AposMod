@@ -416,6 +416,13 @@ public class AposFxTrail : MonoBehaviour
 
     void Update()
     {
+        long t = AposProf.Start();
+        try { UpdateBody(); }
+        finally { AposProf.Stop("AposFx.Effects", t); }
+    }
+
+    void UpdateBody()
+    {
         age += Time.deltaTime;
         if (age >= Life || Body == null || Body.transform == null) { Destroy(gameObject); return; }
         pts.Add(Body.transform.position + Vector3.up * Body.height * 0.6f);   // scene space
@@ -441,6 +448,13 @@ public class AposFxAnim : MonoBehaviour
     float age, reshape;
 
     void Update()
+    {
+        long t = AposProf.Start();
+        try { UpdateBody(); }
+        finally { AposProf.Stop("AposFx.Effects", t); }
+    }
+
+    void UpdateBody()
     {
         age += Time.deltaTime;
         if (age >= Life) { Destroy(gameObject); return; }

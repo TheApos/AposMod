@@ -259,6 +259,13 @@ public class AposElites : MonoBehaviour
     // ===== Per frame: elite list, fill health, giant scale, regeneration, summoner =====
     void Update()
     {
+        long t = AposProf.Start();
+        try { UpdateBody(); }
+        finally { AposProf.Stop("AposElites.Update", t); }
+    }
+
+    void UpdateBody()
+    {
         GameManager gm = GameManager.Instance;
         player = (gm != null && gm.World != null) ? gm.World.GetPrimaryPlayer() : null;
         elites.Clear();
@@ -614,6 +621,13 @@ public class AposElites : MonoBehaviour
 
     // ===== Name tag: "Armored Explosive Moe", yellow (1 modifier) or orange (2), 40 m, only in line of sight =====
     void OnGUI()
+    {
+        long t = AposProf.Start();
+        try { OnGUIBody(); }
+        finally { AposProf.Stop("AposElites.OnGUI", t); }
+    }
+
+    void OnGUIBody()
     {
         if (Event.current.type == EventType.Repaint) DrawBanner();
         if (elites.Count == 0 || cam == null || player == null || !AposSettings.EliteTags || Event.current.type != EventType.Repaint) return;

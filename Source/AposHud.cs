@@ -535,6 +535,13 @@ public class XUiC_AposHud : XUiController
 
     public override void Update(float _dt)
     {
+        long t = AposProf.Start();
+        try { UpdateBody(_dt); }
+        finally { AposProf.Stop("AposHud.Window", t); }
+    }
+
+    void UpdateBody(float _dt)
+    {
         base.Update(_dt);
         List<AposHud.Widget> list = IsDefense ? AposHud.Defense : AposHud.Attack;
         int n = AposSettings.HudEnabled ? Mathf.Min(Slots, list.Count) : 0;
