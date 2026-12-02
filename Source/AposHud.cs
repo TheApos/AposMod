@@ -590,7 +590,8 @@ public class XUiC_AposHud : XUiController
             Vector2i p;
             if (pos == "right") p = new Vector2i(40, 30 - i * 32);
             else if (pos == "left") p = new Vector2i(-40 - SlotW, 30 - i * 32);
-            else if (pos == "belt") p = new Vector2i(-388 - (i + 1) * SlotW, 59);   // left of the toolbelt (753 wide, top at 84)
+            // left of the toolbelt (753 wide, top at 84) and of the wardrobe's outfit box ("I / II / III", 56 wide at x -62)
+            else if (pos == "belt") p = new Vector2i(-450 - (i + 1) * SlotW, 59);
             else if (pos.StartsWith("at")) p = new Vector2i(AposHud.AttackAt.Value.x + i * SlotW, AposHud.AttackAt.Value.y);
             else p = new Vector2i(-n * SlotW / 2 + i * SlotW, -42);   // below the gauges' bottom ends (y +36)
             slot[i].ViewComponent.Position = p;
