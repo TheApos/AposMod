@@ -14,11 +14,20 @@ public static class AposArmor
 
     static float flashUntil;
 
+    // the armor rating goes through every buff, worn item and perk of the player: read it once a second, not every frame
+    static float cachedMax, maxAt = -100f;
+    static int cachedFor = -1;
+
     public static float Max(EntityPlayerLocal p)
     {
         if (p == null) return 0f;
-        float rating = EffectManager.GetValue(PassiveEffects.PhysicalDamageResist, null, 0f, p);
-        return Mathf.Max(0f, rating * Share);
+        if (p.entityId != cachedFor || Time.time - maxAt >= 1f)
+        {
+            cachedFor = p.entityId;
+            maxAt = Time.time;
+            cachedMax = Mathf.Max(0f, EffectManager.GetValue(PassiveEffects.PhysicalDamageResist, null, 0f, p) * Share);
+        }
+        return cachedMax;
     }
 
     public static float Value(EntityPlayerLocal p)
@@ -67,6 +76,8 @@ public static class AposArmor
 
     static Texture2D white;
     static GUIStyle numStyle;
+    static string text;
+    static int textV = -1, textMax = -1;
     static readonly Color Steel = new Color(0.56f, 0.64f, 0.72f), Empty = new Color(0.56f, 0.64f, 0.72f, 0.14f);
 
     // a thin segmented bar (10 armor per segment) with the number, centred above the toolbelt
@@ -112,7 +123,10 @@ public static class AposArmor
             sx += w + gap;
         }
         GUI.color = new Color(0.88f, 0.91f, 0.94f);
-        GUI.Label(new Rect(x + barW, y - 8f * k, numW, barH + 16f * k), Mathf.FloorToInt(v) + " / " + Mathf.FloorToInt(max), numStyle);
+        // the text is built only when the numbers change (no new string every frame)
+        int iv = Mathf.FloorToInt(v), im = Mathf.FloorToInt(max);
+        if (iv != textV || im != textMax || text == null) { textV = iv; textMax = im; text = iv + " / " + im; }
+        GUI.Label(new Rect(x + barW, y - 8f * k, numW, barH + 16f * k), text, numStyle);
         GUI.color = old;
     }
 }
