@@ -58,7 +58,7 @@ public class AposDamageNumbers : MonoBehaviour
 
     static readonly Color NormalColor = Color.white;
     static readonly Color HeadshotColor = new Color(1f, 0.85f, 0.1f);
-    static readonly Color BuffedColor = new Color(0.3f, 0.85f, 1f);
+    public static readonly Color BuffedColor = new Color(0.3f, 0.85f, 1f);   // buffs, crits, back hits
     static readonly Color KillColor = new Color(1f, 0.15f, 0.1f);
     static readonly Color HurtColor = new Color(1f, 0.45f, 0.45f);      // damage to players
     static readonly Color ReactionColor = new Color(1f, 0.24f, 0.95f);  // magenta
@@ -67,7 +67,6 @@ public class AposDamageNumbers : MonoBehaviour
     static readonly Color ShockColor = new Color(0.25f, 0.45f, 1f);     // deep blue (darker than the cyan of buffed hits)
     static readonly Color MarkColor = new Color(1f, 0.2f, 0.1f);        // crossbow Mark ring
     static readonly Color BleedColor = new Color(1f, 0.45f, 0.5f);      // pink
-    public static readonly Color CritColor = new Color(0.72f, 0.45f, 1f);  // violet: a critical hit (knife)
 
     static readonly string[] FireBuffs = { "buffBurningElement", "buffBurningFlamingArrow", "buffBurningMolotov", "buffBurningZombie" };
 
@@ -104,19 +103,20 @@ public class AposDamageNumbers : MonoBehaviour
         labels[target.entityId] = new Label { Text = text, Sub = sub, Color = color, Size = size, At = Time.time };
     }
 
-    // a skill marks the next hit on a target as a critical one: its number is drawn in CritColor (set in ModifyHit, before the hit lands)
-    static readonly Dictionary<int, float> crits = new Dictionary<int, float>();
+    // a skill marks the next hit on a target as boosted (knife crit, Backstab): its number is drawn in BuffedColor, a bit bigger
+    // (set in ModifyHit, before the hit lands)
+    static readonly Dictionary<int, float> boosted = new Dictionary<int, float>();
 
-    public static void CritNextHit(EntityAlive target)
+    public static void BoostNextHit(EntityAlive target)
     {
-        if (target != null) crits[target.entityId] = Time.time;
+        if (target != null) boosted[target.entityId] = Time.time;
     }
 
-    static bool TakeCrit(EntityAlive e)
+    static bool TakeBoost(EntityAlive e)
     {
         float at;
-        if (!crits.TryGetValue(e.entityId, out at)) return false;
-        crits.Remove(e.entityId);
+        if (!boosted.TryGetValue(e.entityId, out at)) return false;
+        boosted.Remove(e.entityId);
         return Time.time - at <= 1f;   // older than 1 s: the hit never landed
     }
 
@@ -233,10 +233,10 @@ public class AposDamageNumbers : MonoBehaviour
         EntityPlayerLocal player = GameManager.Instance.World.GetPrimaryPlayer();
         bool buffed = AposSettings.BuffColor && player != null && (HasAnyBuff(player, PlayerDamageBuffs)
             || HasAnyBuff(e, TargetDamageBuffs) || e.Buffs.GetCustomVar(SuppressedFullVar) > 0f);
-        bool crit = TakeCrit(e);
-        // A crit shows violet, a buffed hit the buff colour; "!" still marks a headshot
-        Color c = element ?? (crit ? CritColor : (buffed ? BuffedColor : (headshot ? HeadshotColor : NormalColor)));
-        Show(headshot ? r.Strength + "!" : r.Strength.ToString(), c, worldPos, headshot || crit ? 1.3f : 1f, false);
+        bool boost = TakeBoost(e);
+        // A buffed hit (buff, knife crit, Backstab) shows the buff colour; "!" still marks a headshot
+        Color c = element ?? (buffed || boost ? BuffedColor : (headshot ? HeadshotColor : NormalColor));
+        Show(headshot ? r.Strength + "!" : r.Strength.ToString(), c, worldPos, headshot || boost ? 1.3f : 1f, false);
         if (r.Fatal) ShowKill(e, worldPos);
         ShowLabel(e, worldPos, r.Fatal);
         return false;
