@@ -690,6 +690,12 @@
 				<passive_effect name="FoodLossPerStaminaPointGained" operation="perc_add" value="@aposMFoodStam"/>
 				<!-- spear tree: the power hit goes through more zombies -->
 				<passive_effect name="EntityPenetrationCount" operation="base_add" value="@aposMPiercePower"><requirement name="IsSecondaryAttack"/></passive_effect>
+				<!-- minor skills (Mastery 2.1, Source/AposMinor.cs): move speed with the weapon in hand, block damage (sledge),
+				     resistance to being knocked down / stunned (knuckles) -->
+				<passive_effect name="WalkSpeed" operation="perc_add" value="@aposMMove"/>
+				<passive_effect name="RunSpeed" operation="perc_add" value="@aposMMove"/>
+				<passive_effect name="BlockDamage" operation="perc_add" value="@aposMBlock"/>
+				<passive_effect name="BuffResistance" operation="base_add" value="@aposMStagger" tags="buffInjuryKnockdown01,buffInjuryKnockdown02,buffInjuryStunned01,buffInjuryStunned02,buffInjuryStunned03"/>
 			</effect_group>
 		</buff>
 		<!-- bow mastery "Hunter's Wound": slows the zombie (aposWoundSlow, negative); the damage bonus is in Source/AposCombat.cs -->

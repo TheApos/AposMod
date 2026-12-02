@@ -142,6 +142,7 @@ public static class AposClub
         float time = R("A5") > 0 ? 2f : 1f;
         e.Buffs.AddBuff("buffInjuryStunned01", -1, true, false, time);
         e.Buffs.AddBuff("buffAposStunCD", -1, true, false, time + 3f);
+        AposMinor.Rung(e, time);                                                         // minor A9 Ringing Ears
         if (R("A5") > 0) e.Buffs.AddBuff("buffAposConcussed", -1, true, false, time);   // +50% from everything (AposCombat)
         if (R("H1") > 0) AddRage(player, 1, true);                                      // Stunning Rage
     }

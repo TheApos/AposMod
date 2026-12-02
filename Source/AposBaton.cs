@@ -26,6 +26,7 @@ public static class AposBaton
     static readonly float[] Discharge = { 0f, 0.25f, 0.6f };
 
     static int R(string id) { return AposMastery.Rank(AposMastery.Batons, id); }
+    static readonly float[] ChainArmor = { 0f, 1f, 3f };
 
     static float ready, cageUntil;
     static Vector3 cagePos;
@@ -174,6 +175,7 @@ public static class AposBaton
             fed++;
         }
         if (R("A6") > 0 && fed > 0) player.AddStamina(CrowdFeed[R("A6")] * fed);
+        if (R("A10") > 0 && fed > 0) AposArmor.Add(player, ChainArmor[R("A10")] * fed);   // minor A10 Insulator
         if (killed) ready = Time.time;                        // Thunderstorm: a kill by it resets the cooldown
         if (R("A5") > 0)
         {

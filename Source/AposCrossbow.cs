@@ -26,6 +26,7 @@ public static class AposCrossbow
     static readonly int[] MaxMines = { 0, 2, 5 };
 
     static int R(string id) { return AposMastery.Rank(AposMastery.Crossbows, id); }
+    static readonly float[] MineHeal = { 0f, 3f, 8f };
 
     static float rhythmUntil;
 
@@ -231,6 +232,8 @@ public static class AposCrossbow
             AposSplash.Deal(e, d, player.entityId, EnumDamageTypes.Heat);
             if (e.IsDead())
             {
+                // minor B9 Blast Rush: a kill by a charge from a wall / the ground (mine, trap) heals
+                if (c.Body == null && R("B9") > 0) AposMinor.Heal(player, MineHeal[R("B9")]);
                 if (c.Inner && e == c.Body) innerKill = true;
                 if (marked) markedDead.Add(e);
                 continue;

@@ -35,7 +35,7 @@ def q(s):
     return [(m.group(1) if m.group(1) is not None else m.group(2)).replace("''", "'") for m in re.finditer(r"'((?:[^']|'')*)'|\"([^\"]*)\"", s)]
 
 game = {}
-for m in re.finditer(r"^\s*(\w+)_(Base|[ABH]\d)\s*=\s*(.*)$", src, re.M):
+for m in re.finditer(r"^\s*(\w+?)_(Base|[ABH]\d+)\s*=\s*(.*)$", src, re.M):
     v = q(m.group(3))
     game[(m.group(1), m.group(2))] = {'en': v[0], 'ru': v[1], 'den': v[2] if len(v) > 2 else '', 'dru': v[3] if len(v) > 3 else '',
                                       'ren': v[4::2], 'rru': v[5::2]}
@@ -82,7 +82,7 @@ for k in tree['order']:
         g = game[(gk, s['id'])]
         st = tr_uk.get('skill|%s|%s' % (k, s['id']))
         uk = st or {'name': s['name'], 'desc': s['desc'], 'ranks': s['ranks']}
-        o = {f: s[f] for f in ('id', 'br', 'tier', 'col', 'span', 'row', 'need', 'max', 'icon', 'notable', 'cap', 'big') if f in s}
+        o = {f: s[f] for f in ('id', 'br', 'tier', 'col', 'span', 'row', 'need', 'max', 'icon', 'notable', 'cap', 'big', 'minor') if f in s}
         o['max'] = len(g['ren']) or s['max']
         o['name'] = {'en': g['en'], 'ru': g['ru'], 'uk': uk['name']}
         o['desc'] = {'en': g['den'], 'ru': g['dru'], 'uk': uk['desc']}

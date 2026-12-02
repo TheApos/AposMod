@@ -49,7 +49,7 @@ public static class AposShotgun
     }
 
     // ===== ammo =====
-    static bool SlugLoaded(EntityPlayerLocal player)
+    public static bool SlugLoaded(EntityPlayerLocal player)
     {
         ItemClass held = player.inventory.holdingItem;
         ItemActionAttack attack = held != null && held.Actions != null && held.Actions.Length > 0 ? held.Actions[0] as ItemActionAttack : null;

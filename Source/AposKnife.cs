@@ -22,6 +22,7 @@ public static class AposKnife
     static readonly float[] CritPower = { 2f, 2.5f, 3f, 4f };
     static readonly float[] Flurry = { 0f, 10f, 25f, 50f };
     static readonly int[] ChainCrits = { 0, 1, 3 };
+    static readonly float[] CritArmor = { 0f, 2f, 5f };
 
     public static int R(string id) { return AposMastery.Rank(AposMastery.Blades, id); }
 
@@ -133,6 +134,7 @@ public static class AposKnife
         else if (lastBackstab) AposFx3D.Flash(AposFx3D.Chest(target), new Color(1f, 0.5f, 0.15f), 3f, 3f, 0.25f);
         AddStacks(player, lastPower ? 2 : 1);
         if (lastCrit && R("H1") > 0) AddStacks(player, 3);
+        if (lastCrit && R("B10") > 0) AposArmor.Add(player, CritArmor[R("B10")]);   // minor B10 Steel Nerves: combat armor
         if (lastCrit && R("H3") > 0)
         {
             player.Buffs.SetCustomVar("aposKnifeTime", StackTime[R("A7")]);

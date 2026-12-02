@@ -26,6 +26,7 @@ public static class AposKnuckles
     static readonly int[] SecondChance = { 0, 1, 2 };
 
     static int R(string id) { return AposMastery.Rank(AposMastery.Knuckles, id); }
+    static readonly float[] ChargeArmor = { 0f, 3f, 8f };
 
     static int charges, combo, comboTarget = -1, savesLeft;
     static float lastTaken = -100f, lastHitAt = -100f, bloodBank, slowUntil;
@@ -93,7 +94,9 @@ public static class AposKnuckles
             else { combo = 0; comboTarget = -1; }
         }
         int gain = Random.value < TakeIt[R("A4")] ? 2 : 1;
+        int was = charges;
         charges = Mathf.Min(Cap(p), charges + gain);
+        if (R("A10") > 0 && charges > was) AposArmor.Add(p, ChargeArmor[R("A10")] * (charges - was));   // minor A10 Hardened Hide
         AposHud.Flash("boxer");
         bloodBank += damage;
         // Recoil: a hit on you at full charges throws the attacker back and stuns it for 1 s

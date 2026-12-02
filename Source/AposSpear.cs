@@ -29,6 +29,7 @@ public static class AposSpear
     static readonly int[] Riposte = { 0, 2, 4 };
 
     static int R(string id) { return AposMastery.Rank(AposMastery.Spears, id); }
+    static readonly float[] PowerArmor = { 0f, 2f, 5f };
 
     static int chainTarget = -1, chainHits, riposteLeft;
     static float chainAt, sentryReady, dashUntil, noAttackUntil;
@@ -154,6 +155,7 @@ public static class AposSpear
         if (player == null || target.entityId != lastTarget) return;
         lastTarget = -1;
         lastHitPos = target.position;
+        if (lastPower && R("A10") > 0) AposArmor.Add(player, PowerArmor[R("A10")]);   // minor A10 Haft Guard: every zombie of a power hit
         if (R("A6") > 0)
         {
             player.Buffs.SetCustomVar("aposRetreat", Retreat[R("A6")]);

@@ -27,6 +27,7 @@ public static class AposMG
     static readonly float[] Momentum = { 0f, 1f, 0.5f };    // stacks lost per second when you stop (0 = all at once)
 
     static int R(string id) { return AposMastery.Rank(AposMastery.MG, id); }
+    static readonly float[] LongSuppression = { 0f, 0.5f, 1.5f };
 
     static float spin;             // spin-up stacks (float so Momentum can melt them)
     static float lastShot = -10f, fireStart = -10f, secondTimer;
@@ -240,7 +241,7 @@ public static class AposMG
         }
         e.Buffs.SetCustomVar("aposSupSlow", -slow);
         e.Buffs.SetCustomVar("aposSupFull", full ? 1f : 0f);
-        e.Buffs.SetCustomVar("aposSupTime", 8f);
+        e.Buffs.SetCustomVar("aposSupTime", 8f * (1f + LongSuppression[R("A9")]));   // minor A9: suppression lasts longer
         if (!e.Buffs.HasBuff("buffAposSuppressed")) e.Buffs.AddBuff("buffAposSuppressed");
         // Wall of Fire: a fully suppressed zombie stops while you keep hitting it (and 2 s more); elites only -80%
         if (full && R("A8") > 0)

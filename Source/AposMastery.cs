@@ -82,58 +82,59 @@ public class AposMastery : MonoBehaviour
         public string Icon; // a vanilla UI sprite: ui_game_symbol_<Icon>
     }
 
-    // "id branch tier ranks need icon" separated by |; order = order in the window (A1..A8, B1..B8, H1..H3);
+    // "id branch tier ranks need icon" separated by |; order: A1..A8, B1..B8, H1..H3, then the minor skills (A9, B9,
+    // A10 / B10: Mastery 2.1, AposMinor.cs) appended at the end so the saved ranks (by index) stay valid;
     // need = hybrid points in each branch (0 for A / B), icon = ui_game_symbol_<icon>
     static readonly string[] TreeText =
     {
         // Pistols / SMG: A Headhunter, B Lead Storm (AposPistol.cs)
         "A1 A 1 3 0 sight|A2 A 1 3 0 hand|A3 A 2 3 0 shape_ammo|A4 A 2 3 0 cold|A5 A 3 1 0 search|A6 A 3 2 0 critical|A7 A 4 2 0 skull|A8 A 5 1 0 gunslinger|" +
         "B1 B 1 3 0 speed|B2 B 1 3 0 add|B3 B 2 3 0 swap|B4 B 2 3 0 twitch_slow|B5 B 3 1 0 hot|B6 B 3 2 0 bundle|B7 B 4 2 0 twitch_strength_ranged|B8 B 5 1 0 twitch_infinite_ammo|" +
-        "H1 H 3 1 5 run_and_gun|H2 H 4 1 5 pistol|H3 H 5 1 8 explosion",
+        "H1 H 3 1 5 run_and_gun|H2 H 4 1 5 pistol|H3 H 5 1 8 explosion|A9 A 3 2 0 healing_factor|B9 B 2 2 0 run",
         // Shotguns: A slugs, B buckshot (AposShotgun.cs)
         "A1 A 1 3 0 shape_ammo|A2 A 1 3 0 muscle|A3 A 2 3 0 destruction|A4 A 2 3 0 arrow_right|A5 A 3 1 0 brokenbone|A6 A 3 2 0 bundle|A7 A 4 2 0 stunned|A8 A 5 1 0 hard_target|" +
         "B1 B 1 3 0 shape_round|B2 B 1 3 0 wind|B3 B 2 3 0 laceration|B4 B 2 3 0 speed|B5 B 3 1 0 broken_arm|B6 B 3 2 0 drop|B7 B 4 2 0 defense|B8 B 5 1 0 fire|" +
-        "H1 H 3 1 5 concussion|H2 H 4 1 5 twitch_hurt|H3 H 5 1 8 explosion",
+        "H1 H 3 1 5 concussion|H2 H 4 1 5 twitch_hurt|H3 H 5 1 8 explosion|A9 A 2 2 0 armor_iron|B9 B 4 2 0 healing_factor",
         // Rifles: A the shot, B the ricochet (AposRifle.cs)
         "A1 A 1 3 0 head_shot|A2 A 1 3 0 swap|A3 A 2 3 0 star|A4 A 2 3 0 long_shot|A5 A 3 1 0 sneak_attack|A6 A 3 3 0 sight|A7 A 4 1 0 trophy|A8 A 5 1 0 marksmanship|" +
         "B1 B 1 3 0 arrow_compass|B2 B 1 3 0 critical|B3 B 2 3 0 players|B4 B 2 3 0 stunned|B5 B 3 1 0 hard_target|B6 B 3 2 0 fire|B7 B 4 2 0 add|B8 B 5 1 0 explosion|" +
-        "H1 H 3 1 5 percent|H2 H 4 1 5 search|H3 H 5 1 8 arrow_right",
+        "H1 H 3 1 5 percent|H2 H 4 1 5 search|H3 H 5 1 8 arrow_right|A9 A 2 2 0 armor_iron|B9 B 3 2 0 bundle",
         // Machine guns: A suppression, B spin-up (AposMG.cs)
         "A1 A 1 3 0 twitch_slow|A2 A 1 3 0 bundle|A3 A 2 3 0 hard_target|A4 A 2 3 0 twitch_weaken_ranged|A5 A 3 1 0 explosion|A6 A 3 2 0 defense|A7 A 4 2 0 players|A8 A 5 1 0 twitch_stay_still|" +
         "B1 B 1 3 0 speed|B2 B 1 3 0 hand|B3 B 2 3 0 shape_ammo|B4 B 2 3 0 twitch_strength_ranged|B5 B 3 1 0 twitch_infinite_ammo|B6 B 3 2 0 laceration|B7 B 4 2 0 run|B8 B 5 1 0 hot|" +
-        "H1 H 3 1 5 run_and_gun|H2 H 4 1 5 stress_zombie_horde|H3 H 5 1 8 electric_turret",
+        "H1 H 3 1 5 run_and_gun|H2 H 4 1 5 stress_zombie_horde|H3 H 5 1 8 electric_turret|A9 A 3 2 0 clock|B9 B 4 2 0 healing_factor",
         // Bows: A splinters, B the arrow (AposBowTree.cs)
         "A1 A 1 3 0 add|A2 A 1 3 0 knife|A3 A 2 3 0 arrow_compass|A4 A 2 3 0 fire|A5 A 3 1 0 explosion|A6 A 3 2 0 twitch_slow|A7 A 4 2 0 electric_power|A8 A 5 1 0 storm_wasteland|" +
         "B1 B 1 3 0 archery|B2 B 1 3 0 arrow_right|B3 B 2 3 0 laceration|B4 B 2 3 0 speed|B5 B 3 1 0 stealth|B6 B 3 2 0 head_shot|B7 B 4 2 0 bundle|B8 B 5 1 0 spear|" +
-        "H1 H 3 1 5 twitch_hurt|H2 H 4 1 5 noise|H3 H 5 1 8 star",
+        "H1 H 3 1 5 twitch_hurt|H2 H 4 1 5 noise|H3 H 5 1 8 star|A9 A 3 2 0 cardio|B9 B 2 2 0 armor_iron",
         // Crossbows: A the Mark, B Sticky Charge (AposCrossbow.cs)
         "A1 A 1 3 0 hard_target|A2 A 1 3 0 clock|A3 A 2 3 0 players|A4 A 2 3 0 head_shot|A5 A 3 1 0 fire|A6 A 3 2 0 arrow_right|A7 A 4 2 0 swap|A8 A 5 1 0 stress_zombie_horde|" +
         "B1 B 1 3 0 explosion|B2 B 1 3 0 clock|B3 B 2 3 0 hot|B4 B 2 3 0 wrench|B5 B 3 1 0 skull|B6 B 3 2 0 concussion|B7 B 4 2 0 traps|B8 B 5 1 0 twitch_bomb|" +
-        "H1 H 3 1 5 search|H2 H 4 1 5 noise|H3 H 5 1 8 star",
+        "H1 H 3 1 5 search|H2 H 4 1 5 noise|H3 H 5 1 8 star|A9 A 2 2 0 run|B9 B 4 2 0 healing_factor",
         // Knives: A Bloodsucker / bleeding, B crits / back hits (AposKnife.cs)
         "A1 A 1 3 0 drop|A2 A 1 3 0 laceration|A3 A 2 3 0 hot|A4 A 2 3 0 twitch_hurt|A5 A 3 1 0 infection|A6 A 3 2 0 healing_factor|A7 A 4 2 0 clock|A8 A 5 1 0 siphoning_strikes|" +
         "B1 B 1 3 0 critical|B2 B 1 3 0 sneak_attack|B3 B 2 3 0 star|B4 B 2 3 0 speed|B5 B 3 1 0 skull|B6 B 3 2 0 pistol|B7 B 4 2 0 deep_cuts|B8 B 5 1 0 knife|" +
-        "H1 H 3 1 5 twitch_leech|H2 H 4 1 5 smell|H3 H 5 1 8 twitch_dancing",
+        "H1 H 3 1 5 twitch_leech|H2 H 4 1 5 smell|H3 H 5 1 8 twitch_dancing|A9 A 2 2 0 run|B9 B 3 2 0 armor_iron|B10 B 1 2 0 light_armor",
         // Clubs: A Home Run, B Rage (AposClub.cs)
         "A1 A 1 3 0 stunned|A2 A 1 3 0 muscle|A3 A 2 3 0 destruction|A4 A 2 3 0 concussion|A5 A 3 1 0 brokenbone|A6 A 3 2 0 run|A7 A 4 2 0 twitch_homerun_derby|A8 A 5 1 0 grand_slam|" +
         "B1 B 1 3 0 berserker|B2 B 1 3 0 hand|B3 B 2 3 0 hot|B4 B 2 3 0 cardio|B5 B 3 1 0 steroids|B6 B 3 2 0 clock|B7 B 4 2 0 twitch_stay_still|B8 B 5 1 0 twitch_enrage|" +
-        "H1 H 3 1 5 stunned|H2 H 4 1 5 bat|H3 H 5 1 8 stress_zombie_horde",
+        "H1 H 3 1 5 stunned|H2 H 4 1 5 bat|H3 H 5 1 8 stress_zombie_horde|A9 A 2 2 0 concussion|B9 B 3 2 0 run|B10 B 1 2 0 light_armor",
         // Sledgehammers: A Earthquake, B one target (AposSledge.cs)
         "A1 A 1 3 0 destruction2|A2 A 1 3 0 muscle|A3 A 2 3 0 clock|A4 A 2 3 0 twitch_strength_melee|A5 A 3 1 0 fire|A6 A 3 2 0 concussion|A7 A 4 2 0 twitch_slow|A8 A 5 1 0 destruction|" +
         "B1 B 1 3 0 sledge|B2 B 1 3 0 cardio|B3 B 2 3 0 armor_iron|B4 B 2 3 0 speed|B5 B 3 1 0 arrow_right|B6 B 3 2 0 brokenbone|B7 B 4 2 0 twitch_tough|B8 B 5 1 0 skull|" +
-        "H1 H 3 1 5 block_damage|H2 H 4 1 5 hammer|H3 H 5 1 8 explosion",
+        "H1 H 3 1 5 block_damage|H2 H 4 1 5 hammer|H3 H 5 1 8 explosion|A9 A 2 2 0 destruction2|B9 B 4 2 0 armor_iron|A10 A 1 2 0 light_armor",
         // Spears: A the line and distance, B fencing (AposSpear.cs)
         "A1 A 1 3 0 arrow_right|A2 A 1 3 0 spear|A3 A 2 3 0 long_shot|A4 A 2 3 0 twitch_homerun_derby|A5 A 3 1 0 laceration|A6 A 3 2 0 run|A7 A 4 2 0 defense|A8 A 5 1 0 twitch_fast|" +
         "B1 B 1 3 0 speed|B2 B 1 3 0 drop|B3 B 2 3 0 head_shot|B4 B 2 3 0 twitch_strength_melee|B5 B 3 1 0 hard_target|B6 B 3 2 0 parkour|B7 B 4 2 0 swap|B8 B 5 1 0 wind|" +
-        "H1 H 3 1 5 twitch_hurt|H2 H 4 1 5 arrow_left|H3 H 5 1 8 star",
+        "H1 H 3 1 5 twitch_hurt|H2 H 4 1 5 arrow_left|H3 H 5 1 8 star|A9 A 2 2 0 armor_iron|B9 B 3 2 0 healing_factor|A10 A 1 2 0 light_armor",
         // Knuckles: A Counter Punch, B Flurry (AposKnuckles.cs)
         "A1 A 1 3 0 shape_ammo|A2 A 1 3 0 armor_iron|A3 A 2 3 0 boxer|A4 A 2 3 0 add|A5 A 3 1 0 concussion|A6 A 3 2 0 healing_factor|A7 A 4 2 0 twitch_leech|A8 A 5 1 0 skull|" +
         "B1 B 1 3 0 twitch_strength_melee|B2 B 1 3 0 run|B3 B 2 3 0 speed|B4 B 2 3 0 hard_target|B5 B 3 1 0 defense|B6 B 3 2 0 sneak_attack|B7 B 4 2 0 swap|B8 B 5 1 0 twitch_tough|" +
-        "H1 H 3 1 5 boxer|H2 H 4 1 5 hand|H3 H 5 1 8 trophy",
+        "H1 H 3 1 5 boxer|H2 H 4 1 5 hand|H3 H 5 1 8 trophy|A9 A 3 2 0 hard_target|B9 B 2 2 0 cardio|A10 A 1 2 0 light_armor",
         // Batons: A Storm, B Overload (AposBaton.cs)
         "A1 A 1 3 0 explosion|A2 A 1 3 0 clock|A3 A 2 3 0 electric_plugin|A4 A 2 3 0 electric_max_power|A5 A 3 1 0 traps|A6 A 3 2 0 cardio|A7 A 4 2 0 electric_switch|A8 A 5 1 0 storm_wasteland|" +
         "B1 B 1 3 0 electric_power|B2 B 1 3 0 clock|B3 B 2 3 0 hard_target|B4 B 2 3 0 player|B5 B 3 1 0 skull|B6 B 3 2 0 electric_generator|B7 B 4 2 0 explosion|B8 B 5 1 0 electric_generator_up|" +
-        "H1 H 3 1 5 defense|H2 H 4 1 5 junk_turret|H3 H 5 1 8 electric_turret",
+        "H1 H 3 1 5 defense|H2 H 4 1 5 junk_turret|H3 H 5 1 8 electric_turret|A9 A 4 2 0 healing_factor|B9 B 2 2 0 trophy|A10 A 1 2 0 light_armor",
     };
 
     public static readonly Skill[][] Trees = ParseTrees();
@@ -246,6 +247,14 @@ public class AposMastery : MonoBehaviour
         return n;
     }
 
+    // all ranks of a branch (18 for the old trees, more with minor skills): the branch bar in the window
+    public static int BranchRanks(int cls, char branch)
+    {
+        int n = 0;
+        foreach (Skill s in Trees[cls]) if (s.Branch == branch) n += s.Max;
+        return n;
+    }
+
     // is the skill's requirement met (tier points or hybrid points)?
     public static bool Unlocked(int cls, int skill)
     {
@@ -308,10 +317,10 @@ public class AposMastery : MonoBehaviour
     // stat cvars read by buffAposMastery (buffs.xml); the held class's file sets them every frame, otherwise they are 0
     public const int StatDmg = 0, StatSpeed = 1, StatReload = 2, StatSpread = 3, StatMag = 4,
                      StatPierce = 5, StatRays = 6, StatBuckSpread = 7, StatRange = 8, StatStamPower = 9, StatStamNormal = 10,
-                     StatPiercePower = 11, StatFoodStam = 12;
+                     StatPiercePower = 11, StatFoodStam = 12, StatMove = 13, StatBlock = 14, StatStagger = 15;
     static readonly string[] StatVars = { "aposMDmg", "aposMSpeed", "aposMReload", "aposMSpread", "aposMMagAdd",
                                           "aposMPierce", "aposMRays", "aposMBuckSpread", "aposMRange", "aposMStamPower", "aposMStamNormal",
-                                          "aposMPiercePower", "aposMFoodStam" };
+                                          "aposMPiercePower", "aposMFoodStam", "aposMMove", "aposMBlock", "aposMStagger" };
     static readonly float[] stats = new float[StatVars.Length];
 
     public static void SetStat(int stat, float value) { stats[stat] = value; }
@@ -336,6 +345,7 @@ public class AposMastery : MonoBehaviour
         Array.Clear(stats, 0, stats.Length);
         AposHud.Begin();
         AposStatus.Begin();
+        AposArmor.Tick(player);
         AposPistol.Tick(player, HeldClass == Pistols);
         AposShotgun.Tick(player, HeldClass == Shotguns);
         AposRifle.Tick(player, HeldClass == Rifles);
@@ -348,6 +358,7 @@ public class AposMastery : MonoBehaviour
         AposSpear.Tick(player, HeldClass == Spears);
         AposKnuckles.Tick(player, HeldClass == Knuckles);
         AposBaton.Tick(player, HeldClass == Batons);
+        AposMinor.Tick(player, HeldClass);
         AposHud.ModBuffs(player);
         AposHud.StatusInfo(player);
         RefundGrandSlam(player);
@@ -414,7 +425,9 @@ public class AposMastery : MonoBehaviour
         float m = AposClub.Incoming(p) * AposSpear.Incoming();
         int s = Mathf.RoundToInt(strength * m);
         s = AposKnuckles.Incoming(p, attacker, s);
-        return AposBaton.Incoming(attacker, s);
+        s = AposBaton.Incoming(attacker, s);
+        s = AposMinor.Incoming(p, attacker, s);
+        return AposArmor.Absorb(p, attacker, s);      // combat armor takes what is left before health
     }
 
     // a class asks for the hit being processed to tear a limb off (AposCombat sets DamageResponse.Dismember)
@@ -441,6 +454,11 @@ public class AposMastery : MonoBehaviour
     public static int ModifyHit(EntityPlayer attacker, EntityAlive target, DamageSource source, int strength)
     {
         if (!IsLocalWeaponHit(attacker, target, source)) return strength;
+        return AposMinor.ModifyHit(attacker as EntityPlayerLocal, target, ClassHit(attacker, target, source, strength), HeldClass);
+    }
+
+    static int ClassHit(EntityPlayer attacker, EntityAlive target, DamageSource source, int strength)
+    {
         if (HeldClass == Pistols) return AposPistol.ModifyHit(attacker as EntityPlayerLocal, target, source, strength);
         if (HeldClass == Shotguns) return AposShotgun.ModifyHit(attacker as EntityPlayerLocal, target, source, strength);
         if (HeldClass == Rifles) return AposRifle.ModifyHit(attacker as EntityPlayerLocal, target, source, strength);
@@ -472,6 +490,7 @@ public class AposMastery : MonoBehaviour
         if (HeldClass == Spears) AposSpear.AfterHit(attacker as EntityPlayerLocal, target, response, dealt);
         if (HeldClass == Knuckles) AposKnuckles.AfterHit(attacker as EntityPlayerLocal, target, response, dealt);
         if (HeldClass == Batons) AposBaton.AfterHit(attacker as EntityPlayerLocal, target, response, dealt);
+        AposMinor.AfterHit(attacker as EntityPlayerLocal, target, response, dealt, HeldClass);
         return 0f;
     }
 
@@ -483,6 +502,7 @@ public class AposMastery : MonoBehaviour
         ItemClass ic = attacker.inventory.holdingItem;
         int cls = ClassOf(ic);
         if (cls < 0) return;
+        AposMinor.OnKill(attacker as EntityPlayerLocal, target, cls);
         Progress p = progress[cls];
         int before = Level(p);
         p.Kills += AposElites.IsElite(target) ? EliteKills : 1;
@@ -520,6 +540,7 @@ public class AposMastery : MonoBehaviour
             AposHud.DrawGauges(lp);
             AposHud.DrawSpeed(lp);
             AposHud.DrawAlerts(lp);
+            AposArmor.Draw(lp);
         }
         float t = Time.time - bannerStart;
         if (t > BannerTime || bannerTitle == null || Event.current.type != EventType.Repaint) return;
@@ -739,7 +760,7 @@ public class AposMastery : MonoBehaviour
 // tree order (A1..A8, B1..B8, H1..H3). Info panel: level, points, the selected skill, Learn, Reset skill / Reset all.
 public class XUiC_AposMastery : XUiController
 {
-    const int NodeCount = 20;
+    const int NodeCount = 23;   // class trait + up to 22 skills (19 + minor skills)
     readonly XUiC_SimpleButton[] nodes = new XUiC_SimpleButton[NodeCount];
     XUiV_Label weaponLabel, levelLabel, pointsLabel, nodeTitle, nodeSub, nodeDesc, resetHint, branchA, branchB, branchH;
     XUiV_Sprite barA, barB, barLevel, detailIcon;
@@ -949,8 +970,9 @@ public class XUiC_AposMastery : XUiController
         SetLabel(branchA, hasTree ? "[E0A040]A · " + L(bKey + "A") + "[-]  " + pa : "");
         SetLabel(branchB, hasTree ? "[50A8E0]B · " + L(bKey + "B") + "[-]  " + pb : "");
         SetLabel(branchH, hasTree ? "[C0C0C0]" + L("aposMasteryHybrids") + "[-]" : "");
-        if (barA != null) barA.Fill = hasTree ? Mathf.Clamp01(pa / 18f) : 0f;
-        if (barB != null) barB.Fill = hasTree ? Mathf.Clamp01(pb / 18f) : 0f;
+        if (barA != null) barA.Fill = hasTree ? Mathf.Clamp01(pa / (float)Mathf.Max(1, AposMastery.BranchRanks(cls, 'A'))) : 0f;
+        if (barB != null) barB.Fill = hasTree ? Mathf.Clamp01(pb / (float)Mathf.Max(1, AposMastery.BranchRanks(cls, 'B'))) : 0f;
+        Place(cls, tree);
         for (int t = 2; t <= 5; t++)
         {
             int need = AposMastery.TierNeed[t];
@@ -1046,6 +1068,37 @@ public class XUiC_AposMastery : XUiController
         }
         Enable(resetAll, nearForge && spent > 0 && XUiC_AposForge.Count(p, AposElites.Eridium) >= AposMastery.ResetAllCost);
         SetLabel(resetHint, hint);
+    }
+
+    // skill cards are placed from the tree: a branch row (tier) holds 1, 2 or 3 cards (minor skills make the third),
+    // hybrids sit in the middle column; tiers 1-5 from the bottom up
+    static readonly int[] RowY = { 0, -388, -302, -216, -130, -44 };
+    int placedFor = -1;
+    void Place(int cls, AposMastery.Skill[] tree)
+    {
+        if (placedFor == cls) return;
+        placedFor = cls;
+        for (int s = 0; s < tree.Length && s + 1 < nodes.Length; s++)
+        {
+            XUiC_SimpleButton n = nodes[s + 1];
+            if (n == null || n.ViewComponent == null) continue;
+            AposMastery.Skill sk = tree[s];
+            int x;
+            if (sk.Branch == 'H') x = 348;
+            else
+            {
+                int count = 0, order = 0;
+                for (int o = 0; o < tree.Length; o++)
+                {
+                    if (tree[o].Branch != sk.Branch || tree[o].Tier != sk.Tier) continue;
+                    if (o < s) order++;
+                    count++;
+                }
+                int area = sk.Branch == 'A' ? 6 : 456;   // branch backgrounds: 334 wide
+                x = count >= 3 ? area + 5 + order * 112 : count == 2 ? area + 61 + order * 112 : area + 117;
+            }
+            n.ViewComponent.Position = new Vector2i(x, RowY[Mathf.Clamp(sk.Tier, 1, 5)]);
+        }
     }
 
     static void Enable(XUiC_SimpleButton b, bool on)

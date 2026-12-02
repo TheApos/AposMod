@@ -29,12 +29,13 @@ public static class AposBowTree
     static readonly float[] Recovery = { 0f, 0.5f, 1f };
 
     static int R(string id) { return AposMastery.Rank(AposMastery.Bows, id); }
+    static readonly float[] SpoilsStamina = { 0f, 1f, 2f };
 
     // ===== the draw =====
     static float strain, lastDraw, releasedAt = -10f;
     static bool shadowNext;
 
-    static bool FullShot() { return lastDraw >= 0.97f && Time.time - releasedAt < 5f; }
+    public static bool FullShot() { return lastDraw >= 0.97f && Time.time - releasedAt < 5f; }
 
     public static void Reset() { strain = lastDraw = 0f; releasedAt = -10f; shadowNext = false; foreach (Mine m in mines) AposFx.Unmark(m); mines.Clear(); }
 
@@ -229,6 +230,8 @@ public static class AposBowTree
             // Thousand Needles: the splinter goes on through one more zombie
             if (needles && i + hits < near.Count) Splinter(player, near[i + hits], dmg, element, false);
         }
+        // minor A9 Hunter's Spoils: stamina for every zombie a splinter hit
+        if (hits > 0 && R("A9") > 0) player.AddStamina(SpoilsStamina[R("A9")] * hits);
         // Distraction: splinters that found no zombie hit the ground and make noise there
         if (n > hits && R("H2") > 0)
         {

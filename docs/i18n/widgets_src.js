@@ -175,12 +175,19 @@
     if (!reqMet(s)) cls.push('locked'); else if (canLearn(s)) cls.push('can');
     if (s.notable) cls.push('notable');
     if (s.cap || s.big) cls.push('cap');
+    if (s.minor) cls.push('minor');
     if (sel() === s.id) cls.push('sel');
     var bk = brokenBy(s); if (bk) cls.push(bk.lvl);
     var lc = links[s.id]; if (lc) cls.push('link');
     var col, row;
-    if (s.br === 'H') { col = '4'; row = s.row; }
-    else { row = ROW[s.tier]; var base = s.br === 'A' ? 2 : 5; col = s.span ? base + ' / span 2' : String(base + s.col); }
+    if (s.br === 'H') { col = '8'; row = s.row; }
+    else {
+      // a branch row (tier) shares 6 sub-columns: 1, 2 or 3 cards (minor skills make the third)
+      row = ROW[s.tier];
+      var sib = C.skills.filter(function (o) { return o.br === s.br && o.tier === s.tier; }).sort(function (x, y) { return x.col - y.col; });
+      var w = 6 / sib.length;
+      col = ((s.br === 'A' ? 2 : 9) + sib.indexOf(s) * w) + ' / span ' + w;
+    }
     var pips = ''; for (var i = 0; i < s.max; i++) pips += '<i class="' + (i < r ? 'on' : '') + '"></i>';
     return '<button type="button" class="' + cls.join(' ') + '" data-id="' + s.id + '" style="grid-column:' + col + ';grid-row:' + row + (lc ? ';--lc:' + lc : '') +
       '" aria-label="' + esc(tx(s.name)) + ', ' + u('rank') + ' ' + r + ' ' + u('of') + ' ' + s.max + '">' +
@@ -194,7 +201,7 @@
     [5, 4, 3, 2, 1].forEach(function (t) {
       ['A', 'B'].forEach(function (b) {
         var on = spentIn(b, t) >= TIER_NEED[t];
-        out += '<div class="mw-rail mw-' + b + (b === 'B' ? ' r' : '') + (on ? ' on' : '') + '" style="grid-column:' + (b === 'A' ? 1 : 7) + ';grid-row:' + ROW[t] +
+        out += '<div class="mw-rail mw-' + b + (b === 'B' ? ' r' : '') + (on ? ' on' : '') + '" style="grid-column:' + (b === 'A' ? 1 : 15) + ';grid-row:' + ROW[t] +
           '" title="' + esc(fmt(u('needTier'), { t: t, n: TIER_NEED[t] })) + '"><small>' + u('tierShort') + t + '</small>' + (on ? TIER_NEED[t] : '🔒' + TIER_NEED[t]) + '</div>';
       });
     });
@@ -204,10 +211,11 @@
     out += '<button type="button" class="mw-base' + (sel() === 'base' ? ' sel' : '') + '" data-id="base"><span class="t">◆ ' + u('traitShort') + ' · ' + esc(tx(C.base.name)) + '</span><span class="d">' + esc(tx(C.base.desc)) + '</span></button>';
     mroot.querySelector('.mw-tree').innerHTML = out;
     mroot.querySelector('.mw-bheads').innerHTML = ['A', 'B'].map(function (k) {
-      var n = spentIn(k), seg = '';
-      for (var i = 0; i < 18; i++) seg += '<i class="' + (i < n ? 'on' : '') + ([3, 6, 9, 12].indexOf(i) >= 0 ? ' tick' : '') + '"></i>';
+      var n = spentIn(k), seg = '', bm = 0;
+      C.skills.forEach(function (s) { if (s.br === k) bm += s.max; });
+      for (var i = 0; i < bm; i++) seg += '<i class="' + (i < n ? 'on' : '') + ([3, 6, 9, 12].indexOf(i) >= 0 ? ' tick' : '') + '"></i>';
       return '<div class="mw-bh mw-' + k + '"><div class="mw-eyebrow">' + u('branch') + ' ' + k + '</div><h4>' + esc(tx(C.br[k].name)) + '</h4><p>' + esc(tx(C.br[k].idea)) +
-        '</p><div class="mw-seg">' + seg + '</div><div class="mw-cnt">' + n + ' / 18 ' + u('pts18') + '</div></div>';
+        '</p><div class="mw-seg" style="grid-template-columns:repeat(' + bm + ', 1fr)">' + seg + '</div><div class="mw-cnt">' + n + ' / ' + bm + ' ' + u('pts18') + '</div></div>';
     }).join('');
   }
 

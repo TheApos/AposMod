@@ -28,6 +28,8 @@ public static class AposSettings
     public static bool HudEnabled = true;   // combat HUD (AposHud.cs): aposhud on|off
     public static float HudScale = 1f;      // aposhud size N
     public static string HudPos = "below"; // attack counters: below / right / left of the crosshair
+    public static bool ArmorBar = true;     // combat armor bar above the toolbelt (AposArmor.cs): aposhud armor on|off
+    public static float ArmorY = 0f;        // ... moved up (+) or down (-) in 1080p pixels: aposhud armor y N
     public static bool LootBagBeam = false; // loot beam above vanilla zombie loot bags (AposElites.UpdateGlows) // item names / name starts elites never drop (AposElites.WeaponPool)
 
     static string file;
@@ -80,6 +82,8 @@ public static class AposSettings
                 HudScale = Clamp(ReadFloat(h, "scale", HudScale), 0.6f, 1.6f);
                 string hp = h.GetAttribute("pos");
                 if (hp == "below" || hp == "right" || hp == "left") HudPos = hp;
+                ArmorBar = ReadBool(h, "armorBar", ArmorBar);
+                ArmorY = Clamp(ReadFloat(h, "armorY", ArmorY), -100f, 600f);
             }
             XmlElement d = doc.DocumentElement["DamageNumbers"];
             if (d != null)
@@ -145,6 +149,8 @@ public static class AposSettings
             h.SetAttribute("enabled", HudEnabled ? "true" : "false");
             h.SetAttribute("scale", HudScale.ToString("0.##", CultureInfo.InvariantCulture));
             h.SetAttribute("pos", HudPos);
+            h.SetAttribute("armorBar", ArmorBar ? "true" : "false");
+            h.SetAttribute("armorY", ArmorY.ToString("0", CultureInfo.InvariantCulture));
             root.AppendChild(h);
             doc.Save(file);
         }
@@ -546,7 +552,7 @@ public class AposHudCommand : ConsoleCmdAbstract
 
     public override string getDescription()
     {
-        return "AposMod combat HUD: aposhud [on|off | size N (0.6-1.6) | pos below|right|left]";
+        return "AposMod combat HUD: aposhud [on|off | size N (0.6-1.6) | pos below|right|left | armor on|off | armor y N | armor add N]";
     }
 
     public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
@@ -558,8 +564,18 @@ public class AposHudCommand : ConsoleCmdAbstract
         if (cmd == "on" || cmd == "off") AposSettings.HudEnabled = cmd == "on";
         else if (cmd == "size" && float.TryParse(arg, NumberStyles.Float, CultureInfo.InvariantCulture, out f)) AposSettings.HudScale = AposSettings.Clamp(f, 0.6f, 1.6f);
         else if (cmd == "pos" && (arg == "below" || arg == "right" || arg == "left")) AposSettings.HudPos = arg;
+        else if (cmd == "armor" && (arg == "on" || arg == "off")) AposSettings.ArmorBar = arg == "on";
+        else if (cmd == "armor" && arg == "y" && _params.Count > 2 && float.TryParse(_params[2], NumberStyles.Float, CultureInfo.InvariantCulture, out f)) AposSettings.ArmorY = AposSettings.Clamp(f, -100f, 600f);
+        else if (cmd == "armor" && arg == "add" && _params.Count > 2 && float.TryParse(_params[2], NumberStyles.Float, CultureInfo.InvariantCulture, out f))
+        {
+            // test: fill the combat armor pool (capped by 50% of the armor you wear)
+            EntityPlayerLocal pl = GameManager.Instance.World != null ? GameManager.Instance.World.GetPrimaryPlayer() : null;
+            AposArmor.Add(pl, f);
+            console.Output("Combat armor: " + UnityEngine.Mathf.FloorToInt(AposArmor.Value(pl)) + " / " + UnityEngine.Mathf.FloorToInt(AposArmor.Max(pl)));
+            return;
+        }
         else if (cmd != "") console.Output(getDescription());
         if (cmd != "") AposSettings.Save();
-        console.Output("Combat HUD: " + (AposSettings.HudEnabled ? "on" : "off") + ", size " + AposSettings.HudScale.ToString("0.##", CultureInfo.InvariantCulture) + ", attack counters " + AposSettings.HudPos + " the crosshair");
+        console.Output("Combat HUD: " + (AposSettings.HudEnabled ? "on" : "off") + ", size " + AposSettings.HudScale.ToString("0.##", CultureInfo.InvariantCulture) + ", attack counters " + AposSettings.HudPos + " the crosshair; armor bar " + (AposSettings.ArmorBar ? "on" : "off") + ", y " + AposSettings.ArmorY.ToString("0", CultureInfo.InvariantCulture));
     }
 }

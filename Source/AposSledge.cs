@@ -76,6 +76,9 @@ public static class AposSledge
     static int lastTarget = -1;
     static bool lastPower;
     static float lastBase, lastFull;
+    static bool lastExecuted;
+    static float execBoostUntil;
+    static readonly float[] QuakeArmor = { 0f, 2f, 5f };   // minor A10 Stone Skin: per zombie knocked down by a quake
 
     public static int ModifyHit(EntityPlayerLocal player, EntityAlive target, DamageSource source, int strength)
     {
@@ -96,19 +99,22 @@ public static class AposSledge
             mult += Heavy[R("B1")];
             if (R("B6") > 0 && AposMelee.Down(target)) mult += Crush[R("B6")];
             if (R("B7") > 0 && AposMelee.Nearest(target.position, 5f, target, 1).Count == 0) mult += Duel[R("B7")];
+            if (R("B8") > 0 && Time.time < execBoostUntil) { mult += 0.5f; execBoostUntil = 0f; }   // Execution: after an execution
         }
-        lastTarget = target.entityId; lastPower = power;
+        lastTarget = target.entityId; lastPower = power; lastExecuted = false;
         lastBase = strength;
         lastFull = strength * mult;
-        // Execution: a power hit kills a zombie below 40% health at once (elites below 20%)
+        // Execution: a power hit kills a zombie at 40% health or less at once (elites at 25%)
         if (power && R("B8") > 0)
         {
-            float line = AposElites.IsElite(target) ? 0.2f : 0.4f;
-            if (target.Health < target.GetMaxHealth() * line) return target.GetMaxHealth() * 2;
+            float line = AposElites.IsElite(target) ? 0.25f : 0.4f;
+            if (target.Health <= target.GetMaxHealth() * line) { lastExecuted = true; return target.GetMaxHealth() * 2; }
         }
         int result = Mathf.Max(1, Mathf.RoundToInt(lastFull));
         // Armor Break on this zombie: its armor counts lower for your hits
         if (target.Buffs.HasBuff("buffAposArmorBreak")) result = Mathf.RoundToInt(result * ArmorFactor(target, target.Buffs.GetCustomVar("aposArmorBreak")));
+        // Execution: besides its damage, a power hit cuts 15% of the target's current health (through armor)
+        if (power && R("B8") > 0) result += Mathf.RoundToInt(target.Health * 0.15f * AposMinor.ArmorPierce(target, 1f));
         return result;
     }
 
@@ -127,6 +133,14 @@ public static class AposSledge
         if (player == null || target.entityId != lastTarget) return;
         lastTarget = -1;
         if (R("B3") > 0 && !response.Fatal) BreakArmor(target, ArmorBreak[R("B3")]);
+        // Execution: an executed zombie gives the swing's stamina back and the next power hit within 5 s +50%
+        if (lastExecuted)
+        {
+            lastExecuted = false;
+            execBoostUntil = Time.time + 5f;
+            float cost = EffectManager.GetValue(PassiveEffects.StaminaLoss, player.inventory.holdingItemItemValue, 0f, player, null, FastTags<TagGroup.Global>.Parse("secondary"));
+            if (cost > 0f) player.AddStamina(cost);
+        }
         if (lastPower)
         {
             float quakeDmg = R("H2") > 0 ? lastFull : lastBase;          // Heavy Quake: from the boosted hit
@@ -178,6 +192,7 @@ public static class AposSledge
             if (e != center) AposSplash.Deal(e, dmg, player.entityId, EnumDamageTypes.Bashing);
             if (e.IsDead()) continue;
             AposKnock.Ragdoll(e, pos, 250f, down);
+            if (R("A10") > 0) AposArmor.Add(player, QuakeArmor[R("A10")]);
             if (R("A8") > 0) e.Buffs.AddBuff("buffInjuryStunned01", -1, true, false, down + 3f);   // Aftershock: stunned after getting up
             if (element != null && e != center) e.Buffs.AddBuff(element);
             if (R("H1") > 0) BreakArmor(e, Mathf.Max(0.1f, ArmorBreak[R("B3")]));                // Fault Line
