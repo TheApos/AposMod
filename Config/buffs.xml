@@ -212,6 +212,9 @@
 			<display_value value="aposKnifeStacks"/>
 			<effect_group>
 				<passive_effect name="HealthChangeOT" operation="base_add" value="@aposKnifeStacks"/>
+				<!-- the engine (Stat.Tick) charges FoodLossPerHealthPointGained (default 1 food per regenerated HP);
+				     vanilla twitch_buffLeechHeal zeroes it the same way. Water cost (0.06/HP) stays -->
+				<passive_effect name="FoodLossPerHealthPointGained" operation="base_set" value="0"/>
 				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="aposKnifeTime" operation="add" value="-1"/>
 				<triggered_effect trigger="onSelfBuffUpdate" action="RemoveBuff" buff="buffAposKnifeRegen">
 					<requirement name="CVarCompare" cvar="aposKnifeTime" operation="LTE" value="0"/>
