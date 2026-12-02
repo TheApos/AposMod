@@ -1084,7 +1084,7 @@ public class XUiC_AposMastery : XUiController
             if (n == null || n.ViewComponent == null) continue;
             AposMastery.Skill sk = tree[s];
             int x;
-            if (sk.Branch == 'H') x = 348;
+            if (sk.Branch == 'H') x = 362;                  // hybrids: their own panel in the middle (352..472)
             else
             {
                 int count = 0, order = 0;
@@ -1094,10 +1094,12 @@ public class XUiC_AposMastery : XUiController
                     if (o < s) order++;
                     count++;
                 }
-                int area = sk.Branch == 'A' ? 6 : 456;   // branch backgrounds: 334 wide
+                int area = sk.Branch == 'A' ? 6 : 484;   // branch panels: 334 wide (A 6..340, B 484..818)
                 x = count >= 3 ? area + 5 + order * 112 : count == 2 ? area + 61 + order * 112 : area + 117;
             }
-            n.ViewComponent.Position = new Vector2i(x, RowY[Mathf.Clamp(sk.Tier, 1, 5)]);
+            // minor skills (cards 20-22) are smaller (92 x 52): centred in their 100 x 60 slot
+            int inset = s + 1 >= 20 ? 4 : 0;
+            n.ViewComponent.Position = new Vector2i(x + inset, RowY[Mathf.Clamp(sk.Tier, 1, 5)] - inset);
         }
     }
 

@@ -293,28 +293,32 @@
 		<!-- Weapon Mastery window (Source/AposMastery.cs, controller XUiC_AposMastery): Alt+K. Generated layout (Mastery 2.0):
 		     branch A on the left (tiers 1-5 bottom to top), branch B on the right, hybrids in the middle, the class trait
 		     at the bottom (btnNode0). Each skill card: icon, name, rank pips; the border colour shows its state. -->
-		<window name="windowAposMastery" width="1190" height="610" panel="Left" cursor_area="true" controller="AposMastery, AposMod">
+		<window name="windowAposMastery" width="1212" height="610" panel="Left" cursor_area="true" controller="AposMastery, AposMod">
 			<rect style="header.panel">
 				<headerbg />
 				<sprite style="header.icon" sprite="ui_game_symbol_skills"/>
 				<label style="header.name" text="WEAPON MASTERY" text_key="aposMasteryTitle"/>
 			</rect>
-			<rect pos="0,-46" width="960" height="564">
-				<sprite depth="0" name="panelBg" pos="0,0" width="1190" height="564" sprite="menu_empty" color="14,14,14,245" type="sliced" globalopacitymod="0"/>
-				<sprite depth="1" pos="0,0" width="1190" height="564" sprite="menu_empty3px" color="[black]" type="sliced" fillcenter="false"/>
-				<sprite depth="1" pos="808,-8" width="2" height="548" sprite="menu_empty" color="60,60,60,255" />
-				<sprite depth="1" pos="6,-38" width="334" height="416" sprite="menu_empty" color="224,160,64,22" type="sliced"/>
-				<sprite depth="1" pos="456,-38" width="334" height="416" sprite="menu_empty" color="80,168,224,22" type="sliced"/>
+			<rect pos="0,-46" width="1212" height="564">
+				<sprite depth="0" name="panelBg" pos="0,0" width="1212" height="564" sprite="menu_empty" color="14,14,14,245" type="sliced" globalopacitymod="0"/>
+				<sprite depth="1" pos="0,0" width="1212" height="564" sprite="menu_empty3px" color="[black]" type="sliced" fillcenter="false"/>
+				<sprite depth="1" pos="830,-8" width="2" height="548" sprite="menu_empty" color="60,60,60,255" />
+				<sprite depth="1" pos="6,-38" width="334" height="416" sprite="menu_empty" color="224,160,64,30" type="sliced"/>
+				<sprite depth="1" pos="6,-38" width="334" height="416" sprite="menu_empty2px" color="224,160,64,110" type="sliced" fillcenter="false"/>
+				<sprite depth="1" pos="352,-38" width="120" height="416" sprite="menu_empty" color="200,190,160,14" type="sliced"/>
+				<sprite depth="1" pos="352,-38" width="120" height="416" sprite="menu_empty2px" color="150,140,110,90" type="sliced" fillcenter="false"/>
+				<sprite depth="1" pos="484,-38" width="334" height="416" sprite="menu_empty" color="80,168,224,30" type="sliced"/>
+				<sprite depth="1" pos="484,-38" width="334" height="416" sprite="menu_empty2px" color="80,168,224,110" type="sliced" fillcenter="false"/>
 				<sprite depth="2" pos="172,-74" width="3" height="344" sprite="menu_empty" color="120,95,50,255"/>
-				<sprite depth="2" pos="622,-74" width="3" height="344" sprite="menu_empty" color="60,95,120,255"/>
-				<sprite depth="2" pos="397,-74" width="3" height="172" sprite="menu_empty" color="90,90,90,255"/>
+				<sprite depth="2" pos="650,-74" width="3" height="344" sprite="menu_empty" color="60,95,120,255"/>
+				<sprite depth="2" pos="411,-74" width="3" height="172" sprite="menu_empty" color="90,90,90,255"/>
 				<label depth="3" name="lblBranchA" pos="12,-6" width="322" height="22" font_size="16" text="" />
-				<label depth="3" name="lblBranchB" pos="462,-6" width="322" height="22" font_size="16" text="" />
-				<label depth="3" name="lblBranchH" pos="348,-12" width="100" height="22" font_size="14" justify="center" text="" />
+				<label depth="3" name="lblBranchB" pos="490,-6" width="322" height="22" font_size="16" text="" />
+				<label depth="3" name="lblBranchH" pos="352,-12" width="120" height="22" font_size="14" justify="center" text="" />
 				<sprite depth="3" pos="12,-30" width="322" height="5" sprite="menu_empty" color="50,50,50,255" type="sliced" />
 				<filledsprite depth="4" name="barBranchA" pos="12,-30" width="322" height="5" sprite="menu_empty" color="224,160,64,255" type="filled" fill="0" fillspritepad="true" />
-				<sprite depth="3" pos="462,-30" width="322" height="5" sprite="menu_empty" color="50,50,50,255" type="sliced" />
-				<filledsprite depth="4" name="barBranchB" pos="462,-30" width="322" height="5" sprite="menu_empty" color="80,168,224,255" type="filled" fill="0" fillspritepad="true" />
+				<sprite depth="3" pos="490,-30" width="322" height="5" sprite="menu_empty" color="50,50,50,255" type="sliced" />
+				<filledsprite depth="4" name="barBranchB" pos="490,-30" width="322" height="5" sprite="menu_empty" color="80,168,224,255" type="filled" fill="0" fillspritepad="true" />
 				<sprite depth="3" pos="157,-366" width="33" height="18" sprite="menu_empty" color="20,20,20,255" type="sliced" globalopacitymod="0"/>
 				<label depth="4" name="lblTierA2" pos="157,-366" width="33" height="18" font_size="14" justify="center" text="" />
 				<sprite depth="3" pos="157,-280" width="33" height="18" sprite="menu_empty" color="20,20,20,255" type="sliced" globalopacitymod="0"/>
@@ -323,15 +327,15 @@
 				<label depth="4" name="lblTierA4" pos="157,-194" width="33" height="18" font_size="14" justify="center" text="" />
 				<sprite depth="3" pos="157,-108" width="33" height="18" sprite="menu_empty" color="20,20,20,255" type="sliced" globalopacitymod="0"/>
 				<label depth="4" name="lblTierA5" pos="157,-108" width="33" height="18" font_size="14" justify="center" text="" />
-				<sprite depth="3" pos="607,-366" width="33" height="18" sprite="menu_empty" color="20,20,20,255" type="sliced" globalopacitymod="0"/>
-				<label depth="4" name="lblTierB2" pos="607,-366" width="33" height="18" font_size="14" justify="center" text="" />
-				<sprite depth="3" pos="607,-280" width="33" height="18" sprite="menu_empty" color="20,20,20,255" type="sliced" globalopacitymod="0"/>
-				<label depth="4" name="lblTierB3" pos="607,-280" width="33" height="18" font_size="14" justify="center" text="" />
-				<sprite depth="3" pos="607,-194" width="33" height="18" sprite="menu_empty" color="20,20,20,255" type="sliced" globalopacitymod="0"/>
-				<label depth="4" name="lblTierB4" pos="607,-194" width="33" height="18" font_size="14" justify="center" text="" />
-				<sprite depth="3" pos="607,-108" width="33" height="18" sprite="menu_empty" color="20,20,20,255" type="sliced" globalopacitymod="0"/>
-				<label depth="4" name="lblTierB5" pos="607,-108" width="33" height="18" font_size="14" justify="center" text="" />
-				<rect name="btnNode0" pos="290,-472" width="216" height="56" controller="SimpleButton">
+				<sprite depth="3" pos="635,-366" width="33" height="18" sprite="menu_empty" color="20,20,20,255" type="sliced" globalopacitymod="0"/>
+				<label depth="4" name="lblTierB2" pos="635,-366" width="33" height="18" font_size="14" justify="center" text="" />
+				<sprite depth="3" pos="635,-280" width="33" height="18" sprite="menu_empty" color="20,20,20,255" type="sliced" globalopacitymod="0"/>
+				<label depth="4" name="lblTierB3" pos="635,-280" width="33" height="18" font_size="14" justify="center" text="" />
+				<sprite depth="3" pos="635,-194" width="33" height="18" sprite="menu_empty" color="20,20,20,255" type="sliced" globalopacitymod="0"/>
+				<label depth="4" name="lblTierB4" pos="635,-194" width="33" height="18" font_size="14" justify="center" text="" />
+				<sprite depth="3" pos="635,-108" width="33" height="18" sprite="menu_empty" color="20,20,20,255" type="sliced" globalopacitymod="0"/>
+				<label depth="4" name="lblTierB5" pos="635,-108" width="33" height="18" font_size="14" justify="center" text="" />
+				<rect name="btnNode0" pos="304,-472" width="216" height="56" controller="SimpleButton">
 					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="58,46,20,255" disabledcolor="58,46,20,255" hoversprite="ui_game_select_row" hovercolor="90,72,30,255" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
 					<sprite depth="4" name="border" sprite="menu_empty2px" color="255,210,77,180" type="sliced" fillcenter="false" />
 					<sprite depth="7" name="sel" pos="-3,3" width="222" height="62" sprite="menu_empty2px" color="255,255,255,255" type="sliced" fillcenter="false" visible="false" />
@@ -547,65 +551,65 @@
 					<sprite depth="6" name="pip2" pos="44,-48" width="11" height="4" sprite="menu_empty" color="60,60,60,255" />
 					<sprite depth="6" name="pip3" pos="58,-48" width="11" height="4" sprite="menu_empty" color="60,60,60,255" />
 				</rect>
-				<rect name="btnNode20" pos="12,-388" width="100" height="60" controller="SimpleButton">
-					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="34,34,34,255" disabledcolor="34,34,34,255" hoversprite="ui_game_select_row" hovercolor="70,70,70,255" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
+				<rect name="btnNode20" pos="12,-388" width="92" height="52" controller="SimpleButton">
+					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="20,20,20,255" disabledcolor="20,20,20,255" hoversprite="ui_game_select_row" hovercolor="70,70,70,255" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
 					<sprite depth="4" name="tint" sprite="menu_empty" color="90,90,90,30" type="sliced" />
 					<sprite depth="4" name="border" sprite="menu_empty2px" color="90,90,90,255" type="sliced" fillcenter="false" />
-					<sprite depth="7" name="sel" pos="-3,3" width="106" height="66" sprite="menu_empty2px" color="255,255,255,255" type="sliced" fillcenter="false" visible="false" />
-					<sprite depth="6" name="icon" pos="37,-3" width="26" height="26" sprite="ui_game_symbol_skills" color="200,200,200,255" />
-					<label depth="6" name="btnLabel" pos="2,-28" width="96" height="20" font_size="13" justify="center" effect="outline" effect_color="[black]" effect_distance="1,1" text="" />
-					<sprite depth="6" name="pip1" pos="30,-48" width="11" height="4" sprite="menu_empty" color="60,60,60,255" />
-					<sprite depth="6" name="pip2" pos="44,-48" width="11" height="4" sprite="menu_empty" color="60,60,60,255" />
-					<sprite depth="6" name="pip3" pos="58,-48" width="11" height="4" sprite="menu_empty" color="60,60,60,255" />
+					<sprite depth="7" name="sel" pos="-3,3" width="98" height="58" sprite="menu_empty2px" color="255,255,255,255" type="sliced" fillcenter="false" visible="false" />
+					<sprite depth="6" name="icon" pos="36,-3" width="20" height="20" sprite="ui_game_symbol_skills" color="200,200,200,255" />
+					<label depth="6" name="btnLabel" pos="2,-23" width="88" height="18" font_size="12" justify="center" effect="outline" effect_color="[black]" effect_distance="1,1" text="" />
+					<sprite depth="6" name="pip1" pos="33,-43" width="11" height="4" sprite="menu_empty" color="60,60,60,255" />
+					<sprite depth="6" name="pip2" pos="47,-43" width="11" height="4" sprite="menu_empty" color="60,60,60,255" />
+					<sprite depth="6" name="pip3" pos="61,-43" width="11" height="4" sprite="menu_empty" color="60,60,60,255" />
 				</rect>
-				<rect name="btnNode21" pos="12,-388" width="100" height="60" controller="SimpleButton">
-					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="34,34,34,255" disabledcolor="34,34,34,255" hoversprite="ui_game_select_row" hovercolor="70,70,70,255" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
+				<rect name="btnNode21" pos="12,-388" width="92" height="52" controller="SimpleButton">
+					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="20,20,20,255" disabledcolor="20,20,20,255" hoversprite="ui_game_select_row" hovercolor="70,70,70,255" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
 					<sprite depth="4" name="tint" sprite="menu_empty" color="90,90,90,30" type="sliced" />
 					<sprite depth="4" name="border" sprite="menu_empty2px" color="90,90,90,255" type="sliced" fillcenter="false" />
-					<sprite depth="7" name="sel" pos="-3,3" width="106" height="66" sprite="menu_empty2px" color="255,255,255,255" type="sliced" fillcenter="false" visible="false" />
-					<sprite depth="6" name="icon" pos="37,-3" width="26" height="26" sprite="ui_game_symbol_skills" color="200,200,200,255" />
-					<label depth="6" name="btnLabel" pos="2,-28" width="96" height="20" font_size="13" justify="center" effect="outline" effect_color="[black]" effect_distance="1,1" text="" />
-					<sprite depth="6" name="pip1" pos="30,-48" width="11" height="4" sprite="menu_empty" color="60,60,60,255" />
-					<sprite depth="6" name="pip2" pos="44,-48" width="11" height="4" sprite="menu_empty" color="60,60,60,255" />
-					<sprite depth="6" name="pip3" pos="58,-48" width="11" height="4" sprite="menu_empty" color="60,60,60,255" />
+					<sprite depth="7" name="sel" pos="-3,3" width="98" height="58" sprite="menu_empty2px" color="255,255,255,255" type="sliced" fillcenter="false" visible="false" />
+					<sprite depth="6" name="icon" pos="36,-3" width="20" height="20" sprite="ui_game_symbol_skills" color="200,200,200,255" />
+					<label depth="6" name="btnLabel" pos="2,-23" width="88" height="18" font_size="12" justify="center" effect="outline" effect_color="[black]" effect_distance="1,1" text="" />
+					<sprite depth="6" name="pip1" pos="33,-43" width="11" height="4" sprite="menu_empty" color="60,60,60,255" />
+					<sprite depth="6" name="pip2" pos="47,-43" width="11" height="4" sprite="menu_empty" color="60,60,60,255" />
+					<sprite depth="6" name="pip3" pos="61,-43" width="11" height="4" sprite="menu_empty" color="60,60,60,255" />
 				</rect>
-				<rect name="btnNode22" pos="12,-388" width="100" height="60" controller="SimpleButton">
-					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="34,34,34,255" disabledcolor="34,34,34,255" hoversprite="ui_game_select_row" hovercolor="70,70,70,255" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
+				<rect name="btnNode22" pos="12,-388" width="92" height="52" controller="SimpleButton">
+					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="20,20,20,255" disabledcolor="20,20,20,255" hoversprite="ui_game_select_row" hovercolor="70,70,70,255" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
 					<sprite depth="4" name="tint" sprite="menu_empty" color="90,90,90,30" type="sliced" />
 					<sprite depth="4" name="border" sprite="menu_empty2px" color="90,90,90,255" type="sliced" fillcenter="false" />
-					<sprite depth="7" name="sel" pos="-3,3" width="106" height="66" sprite="menu_empty2px" color="255,255,255,255" type="sliced" fillcenter="false" visible="false" />
-					<sprite depth="6" name="icon" pos="37,-3" width="26" height="26" sprite="ui_game_symbol_skills" color="200,200,200,255" />
-					<label depth="6" name="btnLabel" pos="2,-28" width="96" height="20" font_size="13" justify="center" effect="outline" effect_color="[black]" effect_distance="1,1" text="" />
-					<sprite depth="6" name="pip1" pos="30,-48" width="11" height="4" sprite="menu_empty" color="60,60,60,255" />
-					<sprite depth="6" name="pip2" pos="44,-48" width="11" height="4" sprite="menu_empty" color="60,60,60,255" />
-					<sprite depth="6" name="pip3" pos="58,-48" width="11" height="4" sprite="menu_empty" color="60,60,60,255" />
+					<sprite depth="7" name="sel" pos="-3,3" width="98" height="58" sprite="menu_empty2px" color="255,255,255,255" type="sliced" fillcenter="false" visible="false" />
+					<sprite depth="6" name="icon" pos="36,-3" width="20" height="20" sprite="ui_game_symbol_skills" color="200,200,200,255" />
+					<label depth="6" name="btnLabel" pos="2,-23" width="88" height="18" font_size="12" justify="center" effect="outline" effect_color="[black]" effect_distance="1,1" text="" />
+					<sprite depth="6" name="pip1" pos="33,-43" width="11" height="4" sprite="menu_empty" color="60,60,60,255" />
+					<sprite depth="6" name="pip2" pos="47,-43" width="11" height="4" sprite="menu_empty" color="60,60,60,255" />
+					<sprite depth="6" name="pip3" pos="61,-43" width="11" height="4" sprite="menu_empty" color="60,60,60,255" />
 				</rect>
-				<label depth="3" name="lblWeapon" pos="820,-8" width="350" height="28" font_size="24" text="" />
-				<label depth="3" name="lblLevel" pos="820,-40" width="350" height="44" font_size="17" text="" />
-				<sprite depth="3" pos="820,-86" width="350" height="6" sprite="menu_empty" color="50,50,50,255" type="sliced" />
-				<filledsprite depth="4" name="barLevel" pos="820,-86" width="350" height="6" sprite="menu_empty" color="255,210,77,255" type="filled" fill="0" fillspritepad="true" />
-				<label depth="3" name="lblPoints" pos="820,-98" width="350" height="24" font_size="18" text="" />
-				<sprite depth="3" pos="820,-128" width="350" height="2" sprite="menu_empty" color="60,60,60,255" />
-				<sprite depth="3" name="detailIcon" pos="820,-138" width="42" height="42" sprite="ui_game_symbol_skills" color="255,210,77,255" />
-				<label depth="3" name="lblNodeTitle" pos="870,-136" width="300" height="26" font_size="21" text="" />
-				<label depth="3" name="lblNodeSub" pos="870,-162" width="300" height="20" font_size="14" text="" />
-				<label depth="3" name="lblNodeDesc" pos="820,-188" width="350" height="210" font_size="16" text="" />
-				<rect name="btnLearn" pos="820,-404" width="350" height="34" controller="SimpleButton">
+				<label depth="3" name="lblWeapon" pos="842,-8" width="350" height="28" font_size="24" text="" />
+				<label depth="3" name="lblLevel" pos="842,-40" width="350" height="44" font_size="17" text="" />
+				<sprite depth="3" pos="842,-86" width="350" height="6" sprite="menu_empty" color="50,50,50,255" type="sliced" />
+				<filledsprite depth="4" name="barLevel" pos="842,-86" width="350" height="6" sprite="menu_empty" color="255,210,77,255" type="filled" fill="0" fillspritepad="true" />
+				<label depth="3" name="lblPoints" pos="842,-98" width="350" height="24" font_size="18" text="" />
+				<sprite depth="3" pos="842,-128" width="350" height="2" sprite="menu_empty" color="60,60,60,255" />
+				<sprite depth="3" name="detailIcon" pos="842,-138" width="42" height="42" sprite="ui_game_symbol_skills" color="255,210,77,255" />
+				<label depth="3" name="lblNodeTitle" pos="892,-136" width="300" height="26" font_size="21" text="" />
+				<label depth="3" name="lblNodeSub" pos="892,-162" width="300" height="20" font_size="14" text="" />
+				<label depth="3" name="lblNodeDesc" pos="842,-188" width="350" height="210" font_size="16" text="" />
+				<rect name="btnLearn" pos="842,-404" width="350" height="34" controller="SimpleButton">
 					<sprite depth="4" name="border" sprite="menu_empty3px" color="[black]" type="sliced" fillcenter="false" />
 					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="[mediumGrey]" disabledcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
 					<label depth="5" name="btnLabel" pos="0,-6" width="350" height="34" font_size="21" justify="center" text="" />
 				</rect>
-				<rect name="btnReset" pos="820,-444" width="350" height="34" controller="SimpleButton">
+				<rect name="btnReset" pos="842,-444" width="350" height="34" controller="SimpleButton">
 					<sprite depth="4" name="border" sprite="menu_empty3px" color="[black]" type="sliced" fillcenter="false" />
 					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="[mediumGrey]" disabledcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
 					<label depth="5" name="btnLabel" pos="0,-6" width="350" height="34" font_size="18" justify="center" text="" />
 				</rect>
-				<rect name="btnResetAll" pos="820,-484" width="350" height="34" controller="SimpleButton">
+				<rect name="btnResetAll" pos="842,-484" width="350" height="34" controller="SimpleButton">
 					<sprite depth="4" name="border" sprite="menu_empty3px" color="[black]" type="sliced" fillcenter="false" />
 					<button depth="3" name="clickable" sprite="menu_empty" defaultcolor="[mediumGrey]" disabledcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" sound_play_on_hover="[default_hover]" sound="[paging_click]" />
 					<label depth="5" name="btnLabel" pos="0,-6" width="350" height="34" font_size="18" justify="center" text="" />
 				</rect>
-				<label depth="3" name="lblResetHint" pos="820,-522" width="350" height="30" font_size="14" text="" />
+				<label depth="3" name="lblResetHint" pos="842,-522" width="350" height="30" font_size="14" text="" />
 			</rect>
 		</window>	</append>
 	<!-- Wardrobe button under the armor / clothing slots of the character window (Source/AposWardrobe.cs opens Alt+0) -->
