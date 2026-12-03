@@ -4,12 +4,12 @@ using System.Text;
 using UnityEngine;
 
 // Hitch logger: every Update / OnGUI of the mod is timed (AposProf.Start / Stop). When a frame took longer than
-// 0.1 s, the log gets one line: how long the frame was, how much of it the mod took (by part) and whether the
+// 0.05 s, the log gets one line: how long the frame was, how much of it the mod took (by part) and whether the
 // garbage collector ran. So "the game stutters" can be told apart: the mod's own time vs the game's.
 // Log: %APPDATA%/7DaysToDie/logs/output_log_client__*.txt, lines "[AposMod] hitch".
 public static class AposProf
 {
-    const float HitchSeconds = 0.1f;
+    const float HitchSeconds = 0.05f;
     static readonly Dictionary<string, double> cur = new Dictionary<string, double>(), prev = new Dictionary<string, double>();
     static int frame = -1, gcLast = -1;
     static float lastLog = -100f;
@@ -34,7 +34,7 @@ public static class AposProf
         frame = f;
         int gc = System.GC.CollectionCount(0);
         float dt = Time.unscaledDeltaTime;          // the length of the frame that just ended
-        if (gcLast >= 0 && dt > HitchSeconds && Time.realtimeSinceStartup - lastLog > 2f && cur.Count > 0)
+        if (gcLast >= 0 && dt > HitchSeconds && Time.realtimeSinceStartup - lastLog > 1f && cur.Count > 0)
         {
             lastLog = Time.realtimeSinceStartup;
             double total = 0;
@@ -44,6 +44,7 @@ public static class AposProf
             foreach (KeyValuePair<string, double> kv in cur)
                 if (kv.Value >= 0.5) sb.Append(", ").Append(kv.Key).Append(' ').Append(kv.Value.ToString("0.0"));
             sb.Append(gc > gcLast ? "; GC ran (" + (gc - gcLast) + ")" : "; no GC");
+            if (cur.ContainsKey("AposMastery.Window")) sb.Append("; mastery window open");
             UnityEngine.Debug.Log(sb.ToString());
         }
         gcLast = gc;

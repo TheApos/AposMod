@@ -247,7 +247,10 @@ public class AposElites : MonoBehaviour
             if ((e.position - dead.position).sqrMagnitude > ExplosiveRadius[s] * ExplosiveRadius[s]) continue;
             if (e is EntityPlayer)
             {
-                e.DamageEntity(new DamageSource(EnumDamageSource.External, EnumDamageTypes.Heat), ExplosivePlayerDamage[s], false, 1f);
+                int before = e.Health;
+                int dealt = e.DamageEntity(new DamageSource(EnumDamageSource.External, EnumDamageTypes.Heat), ExplosivePlayerDamage[s], false, 1f);
+                Debug.Log("[AposMod] Explosive elite: " + e.EntityName + " at " + Mathf.Sqrt((e.position - dead.position).sqrMagnitude).ToString("0.0")
+                    + " m, blast " + ExplosivePlayerDamage[s] + ", DamageEntity returned " + dealt + ", health " + before + " -> " + e.Health);
             }
             else
             {

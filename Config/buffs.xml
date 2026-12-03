@@ -205,7 +205,7 @@
 			</effect_group>
 		</buff>
 
-		<!-- Knife: regenerates aposKnifeStacks HP/s; every knife hit resets aposKnifeTime to 5 s
+		<!-- Knife: regenerates aposKnifeStacks HP/s; every knife hit resets aposKnifeTime to 5 s, after it the stacks fade 1/s
 		     (same timer pattern as vanilla bleeding, so re-adding never resets the stacks) -->
 		<buff name="buffAposKnifeRegen" name_key="buffAposKnifeRegenName" description_key="buffAposKnifeRegenDesc" icon="ui_apos_bloodsucker" icon_color="230,60,80">
 			<stack_type value="ignore"/>
@@ -216,8 +216,12 @@
 				     vanilla twitch_buffLeechHeal zeroes it the same way. Water cost (0.06/HP) stays -->
 				<passive_effect name="FoodLossPerHealthPointGained" operation="base_set" value="0"/>
 				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="aposKnifeTime" operation="add" value="-1"/>
-				<triggered_effect trigger="onSelfBuffUpdate" action="RemoveBuff" buff="buffAposKnifeRegen">
+				<!-- the time is up: the stacks fade one per second (not all at once); a knife hit refills the timer -->
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="aposKnifeStacks" operation="add" value="-1">
 					<requirement name="CVarCompare" cvar="aposKnifeTime" operation="LTE" value="0"/>
+				</triggered_effect>
+				<triggered_effect trigger="onSelfBuffUpdate" action="RemoveBuff" buff="buffAposKnifeRegen">
+					<requirement name="CVarCompare" cvar="aposKnifeStacks" operation="LTE" value="0"/>
 				</triggered_effect>
 				<triggered_effect trigger="onSelfBuffRemove" action="ModifyCVar" cvar="aposKnifeStacks" operation="set" value="0"/>
 			</effect_group>
