@@ -27,6 +27,7 @@ public static class AposClub
     static readonly float[] Wave = { 0f, 3f, 5f };
 
     static int R(string id) { return AposMastery.Rank(AposMastery.Clubs, id); }
+    const float ConcussionTime = 4f;
 
     static int streak;
     static float lastPowerHit = -10f, nextWave;
@@ -143,7 +144,8 @@ public static class AposClub
         e.Buffs.AddBuff("buffInjuryStunned01", -1, true, false, time);
         e.Buffs.AddBuff("buffAposStunCD", -1, true, false, time + 3f);
         AposMinor.Rung(e, time);                                                         // minor A9 Ringing Ears
-        if (R("A5") > 0) e.Buffs.AddBuff("buffAposConcussed", -1, true, false, time);   // +50% from everything (AposCombat)
+        // Concussion: +50% from everything (AposCombat) for 4 s from the stun, longer than the 2 s stun itself
+        if (R("A5") > 0) e.Buffs.AddBuff("buffAposConcussed", -1, true, false, ConcussionTime);
         if (R("H1") > 0) AddRage(player, 1, true);                                      // Stunning Rage
     }
 

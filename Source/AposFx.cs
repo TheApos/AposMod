@@ -33,7 +33,9 @@ public static class AposFx
                 if (missingParticles.Add(name)) Debug.Log("[AposMod] particle not loaded: " + name + " (aposfx list shows the loaded ones)");
                 return false;
             }
-            GameManager.Instance.SpawnParticleEffectClient(new ParticleEffect(name, worldPos, 1f, Color.white, null, null, false, 1f, ""), entityId, false, false);
+            // a plain world effect, created even if one is already running: tied to an entity (entityThatCausedIt) the game
+            // keeps one effect per entity and may skip it (the Home Run dust on a launched zombie never showed)
+            GameManager.Instance.SpawnParticleEffectClient(new ParticleEffect(name, worldPos, 1f, Color.white, null, null, false, 1f, ""), -1, true, false);
             return true;
         }
         catch (System.Exception e) { Debug.LogWarning("[AposMod] particle " + name + ": " + e.Message); return false; }
