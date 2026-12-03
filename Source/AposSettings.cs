@@ -579,3 +579,23 @@ public class AposHudCommand : ConsoleCmdAbstract
         console.Output("Combat HUD: " + (AposSettings.HudEnabled ? "on" : "off") + ", size " + AposSettings.HudScale.ToString("0.##", CultureInfo.InvariantCulture) + ", attack counters " + AposSettings.HudPos + " the crosshair; armor bar " + (AposSettings.ArmorBar ? "on" : "off") + ", y " + AposSettings.ArmorY.ToString("0", CultureInfo.InvariantCulture));
     }
 }
+
+// aposstatus -> the nearest zombie's buffs and the status row above it (AposStatus.cs), for testing
+public class AposStatusCommand : ConsoleCmdAbstract
+{
+    public override string[] getCommands()
+    {
+        return new string[] { "aposstatus" };
+    }
+
+    public override string getDescription()
+    {
+        return "AposMod: the nearest zombie's buffs and what the status row above it shows (burning, bleeding, Mark, slow...)";
+    }
+
+    public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
+    {
+        EntityPlayerLocal p = GameManager.Instance.World != null ? GameManager.Instance.World.GetPrimaryPlayer() : null;
+        SingletonMonoBehaviour<SdtdConsole>.Instance.Output(p == null ? "No player." : AposStatus.Describe(p));
+    }
+}

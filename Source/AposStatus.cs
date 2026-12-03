@@ -42,6 +42,31 @@ public static class AposStatus
 
     public static void Clear() { icons.Clear(); }
 
+    // aposstatus: what the nearest zombie (10 m) has on it and what the row above it would show, for testing
+    public static string Describe(EntityPlayerLocal p)
+    {
+        EntityAlive best = null;
+        float bd = 100f;
+        foreach (Entity en in p.world.Entities.list)
+        {
+            EntityAlive e = en as EntityAlive;
+            if (e == null || e is EntityPlayer || e.IsDead() || e.Buffs == null) continue;
+            float d = (e.position - p.position).sqrMagnitude;
+            if (d < bd) { bd = d; best = e; }
+        }
+        if (best == null) return "No living zombie within 10 m.";
+        System.Text.StringBuilder sb = new System.Text.StringBuilder();
+        sb.Append(best.EntityName).Append(" at ").Append(Mathf.Sqrt(bd).ToString("0.0")).Append(" m, in sight: ").Append(AposElites.InSight(p, best)).Append("\nbuffs:");
+        foreach (BuffValue v in best.Buffs.ActiveBuffs)
+            if (v != null) sb.Append(' ').Append(v.BuffName).Append(v.Remove ? "(removing)" : "");
+        Collect(p, best);
+        sb.Append("\nrow:");
+        foreach (Tag t in tags) sb.Append(' ').Append(t.Sprite).Append(GetIcon(p, t.Sprite) == null ? "(NO ICON)" : "").Append(' ').Append(t.Text).Append(';');
+        if (tags.Count == 0) sb.Append(" (empty)");
+        tags.Clear();
+        return sb.ToString();
+    }
+
     // draws a sprite of the game's UI atlas (with a soft shadow) into an IMGUI rect; used by the HUD gauges too
     public static void DrawIcon(EntityPlayerLocal p, string sprite, Rect r, Color c)
     {
