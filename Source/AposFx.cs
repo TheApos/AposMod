@@ -24,18 +24,41 @@ public static class AposFx
     // ===== the game's own particle effects, by name (as the game spawns blood_death on a zombie's death) =====
     static readonly HashSet<string> missingParticles = new HashSet<string>();
 
+    // loadedTs is keyed by the hash of the string the effect was LOADED with: the short name for the core effects, but
+    // the whole asset path for effects from bundles (the twitch ones: p_twitch_smokePuff). So a name that is not a key
+    // is looked up by the loaded object's name and spawned with that key (ParticleEffect.ParticleId).
+    static readonly Dictionary<string, int> particleKeys = new Dictionary<string, int>();
+
+    static bool ParticleKey(string name, out int key)
+    {
+        key = ParticleEffect.ToId(name);
+        if (ParticleEffect.IsAvailable(name)) return true;
+        if (particleKeys.TryGetValue(name, out key)) return true;
+        if (ParticleEffect.loadedTs != null)
+            foreach (KeyValuePair<int, Transform> kv in ParticleEffect.loadedTs)
+                if (kv.Value != null && string.Equals(kv.Value.name, name, System.StringComparison.OrdinalIgnoreCase))
+                {
+                    particleKeys[name] = key = kv.Key;
+                    return true;
+                }
+        return false;
+    }
+
     public static bool Particle(string name, Vector3 worldPos, int entityId)
     {
         try
         {
-            if (!ParticleEffect.IsAvailable(name))
+            int key;
+            if (!ParticleKey(name, out key))
             {
                 if (missingParticles.Add(name)) Debug.Log("[AposMod] particle not loaded: " + name + " (aposfx list shows the loaded ones)");
                 return false;
             }
             // a plain world effect, created even if one is already running: tied to an entity (entityThatCausedIt) the game
             // keeps one effect per entity and may skip it (the Home Run dust on a launched zombie never showed)
-            GameManager.Instance.SpawnParticleEffectClient(new ParticleEffect(name, worldPos, 1f, Color.white, null, null, false, 1f, ""), -1, true, false);
+            ParticleEffect pe = new ParticleEffect(name, worldPos, 1f, Color.white, null, null, false, 1f, "");
+            pe.ParticleId = key;
+            GameManager.Instance.SpawnParticleEffectClient(pe, -1, true, false);
             return true;
         }
         catch (System.Exception e) { Debug.LogWarning("[AposMod] particle " + name + ": " + e.Message); return false; }

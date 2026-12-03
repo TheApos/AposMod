@@ -300,8 +300,7 @@ public static class AposBowTree
         try
         {
             Audio.Manager.BroadcastPlay(at, "electric_fence_impact", 0f);
-            if (ParticleEffect.IsAvailable("p_electric_shock"))
-                GameManager.Instance.SpawnParticleEffectClient(new ParticleEffect("p_electric_shock", at, Quaternion.identity, 1f, Color.white, null, null, 1f, null), player.entityId, true, true);
+            AposFx.Particle("p_electric_shock", at, -1);   // found by its loaded name too (AposFx.ParticleKey); logged once if absent
         }
         catch (System.Exception e)
         {
