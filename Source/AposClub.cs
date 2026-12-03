@@ -1,5 +1,5 @@
 // Weapon Mastery 2.0, clubs and bats (docs/Design-Mastery2.md 5є; driven by AposMastery.cs):
-// - Class trait "Home Run": a normal hit stuns for 1 s with a 15% chance, a power hit to the head launches the zombie
+// - Class trait "Home Run": a normal hit stuns for 5 s with a 15% chance, a power hit to the head launches the zombie
 //   (force 800; full Bruiser set +300). A stunned zombie cannot be stunned again for 3 s (buffAposStunCD).
 //   (It used to be XML scaled by Pummel Pete.)
 // - Branch A (power hit and control): Stunning Blow, Wind-Up (x Strength), Hard Landing, Kick Them While Down,
@@ -27,7 +27,8 @@ public static class AposClub
     static readonly float[] Wave = { 0f, 3f, 5f };
 
     static int R(string id) { return AposMastery.Rank(AposMastery.Clubs, id); }
-    const float ConcussionTime = 4f;
+    const float StunTime = 5f;        // every club stun (Stunning Blow, Rage Wave, Crowd Breaker)
+    const float ConcussionTime = 7f;  // Concussion: the 5 s stun + 2 s
 
     static int streak;
     static float lastPowerHit = -10f, nextWave;
@@ -140,11 +141,11 @@ public static class AposClub
     static void Stun(EntityPlayerLocal player, EntityAlive e)
     {
         if (e.IsDead() || e.Buffs.HasBuff("buffAposStunCD")) return;
-        float time = R("A5") > 0 ? 2f : 1f;
+        float time = StunTime;
         e.Buffs.AddBuff("buffInjuryStunned01", -1, true, false, time);
         e.Buffs.AddBuff("buffAposStunCD", -1, true, false, time + 3f);
         AposMinor.Rung(e, time);                                                         // minor A9 Ringing Ears
-        // Concussion: +50% from everything (AposCombat) for 4 s from the stun, longer than the 2 s stun itself
+        // Concussion: +50% from everything (AposCombat) for the stun and 2 s after it
         if (R("A5") > 0) e.Buffs.AddBuff("buffAposConcussed", -1, true, false, ConcussionTime);
         if (R("H1") > 0) AddRage(player, 1, true);                                      // Stunning Rage
     }
