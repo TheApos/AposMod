@@ -295,9 +295,13 @@ public static class AposBowTree
         float dmg = Mathf.Max(SplMin[R("A2")], m.Dmg * SplShare[R("A2")]) * (r2 ? 1f : 0.5f) * (R("A8") > 0 ? 2f : 1f);
         int d = Mathf.Max(1, Mathf.RoundToInt(dmg)), hits = 0;
         Vector3 at = m.Pos + Vector3.up * (m.Body != null ? 1f : 0.2f);
+        // the zap sound; the spark particle only if the game has it loaded (p_electric_shock is not a standalone
+        // effect in 3.x: spawning it by name logged "Unknown particle effect"). The arcs are AposFx3D.Discharge below.
         try
         {
-            GameManager.Instance.SpawnParticleEffectClient(new ParticleEffect("p_electric_shock", at, Quaternion.identity, 1f, Color.white, "electric_fence_impact", null, 1f, null), player.entityId, true, true);
+            Audio.Manager.BroadcastPlay(at, "electric_fence_impact", 0f);
+            if (ParticleEffect.IsAvailable("p_electric_shock"))
+                GameManager.Instance.SpawnParticleEffectClient(new ParticleEffect("p_electric_shock", at, Quaternion.identity, 1f, Color.white, null, null, 1f, null), player.entityId, true, true);
         }
         catch (System.Exception e)
         {
