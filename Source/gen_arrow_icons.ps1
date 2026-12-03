@@ -1,8 +1,9 @@
-﻿# Item icons of the mod's special arrows (ItemIcons/<item>.png, 160x160, the game adds them to its item atlas):
+﻿# Item icons of the mod's special arrows (UIAtlases/ItemIconAtlas/<item>.png, 160x160: the game builds its item icon
+# atlas from mods' UIAtlases/ItemIconAtlas folders, ModManager.ModAtlasesDefaults; a plain ItemIcons folder is ignored):
 # the vanilla iron arrow with the head recoloured (the wooden shaft keeps its colour) and an emblem in the corner,
 # so the arrows can be told apart in the R ammo wheel (it ignores CustomIconTint).
 # Run: & Source/gen_arrow_icons.ps1
-param([string]$Out = (Join-Path $PSScriptRoot '..\ItemIcons'))
+param([string]$Out = (Join-Path $PSScriptRoot '..\UIAtlases\ItemIconAtlas'))
 Add-Type -AssemblyName System.Drawing
 $src = Join-Path $PSScriptRoot '..\..\..\Data\ItemIcons\ammoArrowIron.png'
 if (-not (Test-Path $Out)) { New-Item -ItemType Directory $Out | Out-Null }

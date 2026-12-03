@@ -1472,7 +1472,7 @@
 	<append xpath="/items">
 		<item name="ammoArrowAposAcid">
 			<property name="Extends" value="ammoArrowIron"/>
-			<property name="CustomIcon" value="ammoArrowAposAcid"/> <!-- ItemIcons/ammoArrowAposAcid.png (Source/gen_arrow_icons.ps1) -->
+			<property name="CustomIcon" value="ammoArrowAposAcid"/> <!-- UIAtlases/ItemIconAtlas/ammoArrowAposAcid.png (Source/gen_arrow_icons.ps1) -->
 			<property name="EconomicValue" value="30"/>
 			<property name="DescriptionKey" value="ammoArrowAposAcidDesc"/>
 			<!-- copied from vanilla ammoArrowIron: "Extends" does not inherit effect groups, and without ProjectileVelocity
@@ -1538,7 +1538,7 @@
 		</item>
 		<item name="ammoArrowAposShock">
 			<property name="Extends" value="ammoArrowIron"/>
-			<property name="CustomIcon" value="ammoArrowAposShock"/> <!-- ItemIcons/ammoArrowAposShock.png (Source/gen_arrow_icons.ps1) -->
+			<property name="CustomIcon" value="ammoArrowAposShock"/> <!-- UIAtlases/ItemIconAtlas/ammoArrowAposShock.png (Source/gen_arrow_icons.ps1) -->
 			<property name="EconomicValue" value="30"/>
 			<property name="Damage_type" value="Electrical"/>
 			<property name="DescriptionKey" value="ammoArrowAposShockDesc"/>
@@ -1589,7 +1589,7 @@
 		</item>
 		<item name="ammoArrowAposBleed">
 			<property name="Extends" value="ammoArrowIron"/>
-			<property name="CustomIcon" value="ammoArrowAposBleed"/> <!-- ItemIcons/ammoArrowAposBleed.png (Source/gen_arrow_icons.ps1) -->
+			<property name="CustomIcon" value="ammoArrowAposBleed"/> <!-- UIAtlases/ItemIconAtlas/ammoArrowAposBleed.png (Source/gen_arrow_icons.ps1) -->
 			<property name="EconomicValue" value="30"/>
 			<property name="DescriptionKey" value="ammoArrowAposBleedDesc"/>
 			<!-- copied from vanilla ammoArrowIron: "Extends" does not inherit effect groups, and without ProjectileVelocity
