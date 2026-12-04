@@ -3,6 +3,7 @@
 //   a bow reloads by itself here, so R is only for picking arrows (hold R, point, release).
 // - The bow nocks the next arrow by itself while in hand. Vanilla does it only when you try to shoot an empty bow
 //   (ItemActionCatapult.ExecuteAction -> GameManager.ItemReloadServer); we make the same call.
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -129,9 +130,62 @@ public class AposBow : MonoBehaviour
 [HarmonyLib.HarmonyPatch(typeof(ItemActionAttack), "SetupRadial")]
 public static class AposBowRadialPatch
 {
+    // before the wheel is built: make sure every bow lists the mod's arrows (another mod may have replaced the list)
+    static void Prefix()
+    {
+        AposArrowAmmo.Ensure();
+    }
+
     static void Postfix(ItemActionAttack __instance, XUiC_Radial _xuiRadialWindow)
     {
         if (__instance is ItemActionCatapult && _xuiRadialWindow != null) _xuiRadialWindow.openTime = Time.time - _xuiRadialWindow.displayDelay;
+    }
+}
+
+// The special arrows are added to the bows by XML (items.xml csv), but a mod loaded later can REPLACE a bow's
+// Magazine_items (e.g. Dismember Randomizer), and then they vanish from the R wheel. So once the items are loaded,
+// every weapon whose ammo list has the vanilla arrows gets ours too, in code, whatever the mod load order.
+// The parallel arrays (ray count, spread) grow with it, copying the iron arrow's values.
+public static class AposArrowAmmo
+{
+    static readonly string[] Ours = { "ammoArrowAposAcid", "ammoArrowAposShock", "ammoArrowAposBleed" };
+    static ItemClass[] doneFor;   // the item list it ran on (a new one after joining a server)
+
+    public static void Ensure()
+    {
+        ItemClass[] list = ItemClass.list;
+        if (list == null || list == doneFor) return;
+        doneFor = list;
+        int added = 0;
+        foreach (ItemClass ic in list)
+        {
+            if (ic == null || ic.Actions == null) continue;
+            foreach (ItemAction act in ic.Actions)
+            {
+                ItemActionAttack a = act as ItemActionAttack;
+                if (a == null || a.MagazineItemNames == null) continue;
+                int iron = Array.IndexOf(a.MagazineItemNames, "ammoArrowIron");
+                if (iron < 0) iron = Array.IndexOf(a.MagazineItemNames, "ammoArrowStone");
+                if (iron < 0) continue;
+                foreach (string name in Ours)
+                {
+                    if (Array.IndexOf(a.MagazineItemNames, name) >= 0 || ItemClass.GetItemClass(name, true) == null) continue;
+                    a.MagazineItemNames = Grow(a.MagazineItemNames, name);
+                    if (a.MagazineItemRayCount != null && a.MagazineItemRayCount.Length > iron) a.MagazineItemRayCount = Grow(a.MagazineItemRayCount, a.MagazineItemRayCount[iron]);
+                    if (a.MagazineItemSpread != null && a.MagazineItemSpread.Length > iron) a.MagazineItemSpread = Grow(a.MagazineItemSpread, a.MagazineItemSpread[iron]);
+                    added++;
+                }
+            }
+        }
+        if (added > 0) Debug.Log("[AposMod] special arrows added to bows in code: " + added + " (another mod had replaced their ammo list)");
+    }
+
+    static T[] Grow<T>(T[] arr, T value)
+    {
+        T[] n = new T[arr.Length + 1];
+        Array.Copy(arr, n, arr.Length);
+        n[arr.Length] = value;
+        return n;
     }
 }
 

@@ -341,6 +341,7 @@ public class AposMastery : MonoBehaviour
     static void UpdateHeld(EntityPlayerLocal player)
     {
         HeldClass = ClassOf(player.inventory.holdingItem);
+        AposArrowAmmo.Ensure();   // the mod's arrows on every bow, once per item list (a reference check per frame)
         if (!player.Buffs.HasBuff("buffAposMastery")) player.Buffs.AddBuff("buffAposMastery");
         Array.Clear(stats, 0, stats.Length);
         AposHud.Begin();
