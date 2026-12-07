@@ -342,6 +342,7 @@ public class AposMastery : MonoBehaviour
     {
         HeldClass = ClassOf(player.inventory.holdingItem);
         AposArrowAmmo.Ensure();   // the mod's arrows on every bow, once per item list (a reference check per frame)
+        AposFx.PrewarmParticles(player);   // once per world: bundle effects loaded while the world is still loading
         if (!player.Buffs.HasBuff("buffAposMastery")) player.Buffs.AddBuff("buffAposMastery");
         Array.Clear(stats, 0, stats.Length);
         AposHud.Begin();

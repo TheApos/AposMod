@@ -44,6 +44,22 @@ public static class AposFx
         return false;
     }
 
+    // effects from bundles load on their first use (the first Home Run dust froze the game for 0.6 s): spawn them once,
+    // out of sight under the player, right after the world loads, so the cost hides in the loading
+    static readonly string[] Prewarm = { "p_twitch_smokePuff", "p_electric_shock", "blood_death" };
+    static int prewarmedFor = -1;
+
+    public static void PrewarmParticles(EntityPlayerLocal p)
+    {
+        if (p == null || p.entityId == prewarmedFor) return;
+        prewarmedFor = p.entityId;
+        long t = AposProf.Start();
+        int key;
+        foreach (string n in Prewarm)
+            if (ParticleKey(n, out key)) Particle(n, p.position + Vector3.down * 200f, -1);
+        AposProf.Stop("AposFx.Prewarm", t);
+    }
+
     public static bool Particle(string name, Vector3 worldPos, int entityId)
     {
         try
