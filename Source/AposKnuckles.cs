@@ -164,7 +164,7 @@ public static class AposKnuckles
                 bool knockout = lastFull && R("A8") > 0;
                 Color c = knockout ? new Color(1f, 0.25f, 0.2f) : new Color(1f, 0.55f, 0.2f);
                 AposFx3D.Flash(AposFx3D.Chest(target), c, 2f + used, 3f + used, 0.3f);
-                AposFx.Particle("p_twitch_smokePuff", AposFx3D.Chest(target), target.entityId);
+                AposFx.Particle("p_twitch_smokePuff", AposFx3D.Chest(target), target.entityId, 0.6f);   // one short puff
                 AposFx3D.ShakeCamera(player, 0.25f, knockout ? 14f : 3f + used * 1.5f);
                 if (knockout) AposFx.ScreenFlash(c, 0.45f);
             }

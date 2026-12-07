@@ -162,7 +162,7 @@ public static class AposClub
         // Home Run: the crack of the bat (a flash, a puff of dust) and a streak behind the flying zombie
         Color warm = new Color(1f, 0.75f, 0.35f);
         AposFx3D.Flash(AposFx3D.Chest(target), warm, 5f, 5f, 0.3f);
-        AposFx.Particle("p_twitch_smokePuff", AposFx3D.Chest(target), target.entityId);
+        AposFx.Particle("p_twitch_smokePuff", AposFx3D.Chest(target), target.entityId, 0.6f);   // one short puff
         AposFx3D.Trail(target, warm, 1.2f);
         AposFx3D.ShakeCamera(player, 0.25f, 6f);
         if (R("A3") > 0 || R("A8") > 0)
