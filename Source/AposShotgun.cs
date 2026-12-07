@@ -296,6 +296,7 @@ public static class AposKnock
     public static void Ragdoll(EntityAlive target, Vector3 from, float force, float seconds)
     {
         if (target == null || target.IsDead() || target is EntityPlayer || target.EntityTags.Test_AnySet(TraderTag)) return;
+        AposProf.Note("ragdoll");
         if (target.AttachedToEntity != null) target.Detach();
         Vector3 dir = target.position - from;
         dir.y = 0f;

@@ -56,6 +56,7 @@ public static class AposFx
             }
             // a plain world effect, created even if one is already running: tied to an entity (entityThatCausedIt) the game
             // keeps one effect per entity and may skip it (the Home Run dust on a launched zombie never showed)
+            AposProf.Note("particle:" + name);
             ParticleEffect pe = new ParticleEffect(name, worldPos, 1f, Color.white, null, null, false, 1f, "");
             pe.ParticleId = key;
             // the last argument (_isWorldPos) must be true: then the game subtracts Origin.position (the floating origin)
@@ -205,6 +206,7 @@ public static class AposFx3D
 
     static GameObject Make(string name, Vector3 world)
     {
+        AposProf.Note("fx:" + name);
         GameObject go = new GameObject(name);
         go.transform.position = world - Origin.position;
         return go;
@@ -248,6 +250,7 @@ public static class AposFx3D
     // a short burst of light
     public static void Flash(Vector3 at, Color color, float range, float intensity, float life)
     {
+        AposProf.Note("light");
         try
         {
             GameObject go = Make("AposFlash", at);
@@ -421,6 +424,7 @@ public static class AposFx3D
     // the game's own camera shake (EntityPlayerLocal.shakeCamera, used when firing: 0.5 s, strength 5-20)
     public static void ShakeCamera(EntityPlayerLocal player, float time, float strength)
     {
+        AposProf.Note("shake");
         try
         {
             if (player != null && GameManager.Instance != null)

@@ -14,6 +14,15 @@ public static class AposProf
     static int frame = -1, gcLast = -1;
     static float lastLog = -100f;
     static readonly StringBuilder sb = new StringBuilder();
+    // what the mod set off lately (ragdolls, effects, lights...): its cost can land in the engine's later work
+    // (physics, rendering), outside the timed code, so the hitch line lists the events of the last 0.5 s
+    static readonly List<KeyValuePair<float, string>> events = new List<KeyValuePair<float, string>>();
+
+    public static void Note(string what)
+    {
+        events.Add(new KeyValuePair<float, string>(Time.realtimeSinceStartup, what));
+        if (events.Count > 200) events.RemoveRange(0, 100);
+    }
 
     public static long Start() { return Stopwatch.GetTimestamp(); }
 
@@ -45,6 +54,17 @@ public static class AposProf
                 if (kv.Value >= 0.5) sb.Append(", ").Append(kv.Key).Append(' ').Append(kv.Value.ToString("0.0"));
             sb.Append(gc > gcLast ? "; GC ran (" + (gc - gcLast) + ")" : "; no GC");
             if (cur.ContainsKey("AposMastery.Window")) sb.Append("; mastery window open");
+            // the mod's events of the last 0.5 s before this frame ended, counted by kind
+            Dictionary<string, int> recent = new Dictionary<string, int>();
+            float now = Time.realtimeSinceStartup;
+            foreach (KeyValuePair<float, string> e in events)
+                if (now - e.Key <= 0.5f + dt) { int c; recent.TryGetValue(e.Value, out c); recent[e.Value] = c + 1; }
+            if (recent.Count > 0)
+            {
+                sb.Append("; mod events:");
+                foreach (KeyValuePair<string, int> kv in recent) sb.Append(' ').Append(kv.Key).Append(" x").Append(kv.Value);
+            }
+            else sb.Append("; no mod events");
             UnityEngine.Debug.Log(sb.ToString());
         }
         gcLast = gc;
