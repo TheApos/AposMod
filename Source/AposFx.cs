@@ -58,7 +58,9 @@ public static class AposFx
             // keeps one effect per entity and may skip it (the Home Run dust on a launched zombie never showed)
             ParticleEffect pe = new ParticleEffect(name, worldPos, 1f, Color.white, null, null, false, 1f, "");
             pe.ParticleId = key;
-            GameManager.Instance.SpawnParticleEffectClient(pe, -1, true, false);
+            // the last argument (_isWorldPos) must be true: then the game subtracts Origin.position (the floating origin)
+            // from our logical world position; with false the effect appeared hundreds of metres away, out of sight
+            GameManager.Instance.SpawnParticleEffectClient(pe, -1, true, true);
             return true;
         }
         catch (System.Exception e) { Debug.LogWarning("[AposMod] particle " + name + ": " + e.Message); return false; }
@@ -570,6 +572,7 @@ public class AposFxCommand : ConsoleCmdAbstract
         {
             if (!AposFx.Particle(_params[1], at + Vector3.up, -1))
                 SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Not loaded: " + _params[1] + " (aposfx list [filter])");
+            else SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Spawned " + _params[1] + " 4 m in front of you.");
         }
         else if (what == "edge") AposFx.ScreenFlash(new Color(0.95f, 0.1f, 0.1f), 0.45f);
         else if (what == "slug")
