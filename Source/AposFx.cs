@@ -429,41 +429,17 @@ public static class AposFx3D
 
     // the sledge's Earthquake: dust and a bang at the impact, a fast bright ring and a slower wide one, a warm flash and
     // the camera shaking. big = the main quake (Doomsday: red), otherwise the Aftershock echo (smaller)
-    // the Earthquake: the ground, not an explosion - no blast and no fire flash; cracks run out from the hit, dust
-    // jumps up along the ring, earth-coloured rings roll out, and a long low camera shake (Doomsday: red cracks)
+    // the Earthquake, as first made (2026-11-28; players liked it): the game's dust blast at the hit, a warm flash,
+    // two ground rings and the camera shake (Doomsday red with a third ring)
     public static void Quake(EntityPlayerLocal player, Vector3 at, float radius, bool big, bool doomsday)
     {
-        Color earth = doomsday ? new Color(1f, 0.3f, 0.15f) : new Color(0.85f, 0.62f, 0.38f);
-        Color crack = doomsday ? new Color(1f, 0.2f, 0.1f) : new Color(1f, 0.55f, 0.2f);
-        Vector3 ground = at + Vector3.up * 0.05f;
-        int cracks = big ? 7 : 5;
-        float start = Random.value * 360f;
-        for (int i = 0; i < cracks; i++)
-        {
-            float ang = (start + i * 360f / cracks + Random.Range(-15f, 15f)) * Mathf.Deg2Rad;
-            Vector3 dir = new Vector3(Mathf.Cos(ang), 0f, Mathf.Sin(ang));
-            Vector3 side = new Vector3(-dir.z, 0f, dir.x);
-            Vector3 prev = ground;
-            float len = radius * Random.Range(0.75f, 1.05f);
-            for (int k = 1; k <= 3; k++)
-            {
-                Vector3 next = ground + dir * (len * k / 3f) + side * Random.Range(-0.35f, 0.35f) * (k < 3 ? 1f : 0.5f);
-                Tracer(prev, next, crack, big ? 0.8f : 0.6f);
-                prev = next;
-            }
-        }
-        // dust kicked up around the ring and at the centre (short puffs, not lingering clouds)
-        int puffs = big ? 6 : 4;
-        AposFx.Particle("p_twitch_smokePuff", at, -1, 0.5f);
-        for (int i = 0; i < puffs; i++)
-        {
-            float ang = (start + 30f + i * 360f / puffs) * Mathf.Deg2Rad;
-            AposFx.Particle("p_twitch_smokePuff", at + new Vector3(Mathf.Cos(ang), 0f, Mathf.Sin(ang)) * radius * 0.7f, -1, 0.5f);
-        }
-        Shockwave(at, radius * 0.55f, earth, 0.4f);
-        Shockwave(at, radius, earth, big ? 0.8f : 0.6f);
-        if (doomsday) Shockwave(at, radius * 1.4f, earth, 1f);
-        ShakeCamera(player, big ? 0.8f : 0.5f, doomsday ? 25f : big ? 16f : 10f);
+        Color c = doomsday ? new Color(1f, 0.25f, 0.15f) : new Color(1f, 0.65f, 0.3f);
+        AposFx.Blast(at);
+        Flash(at + Vector3.up * 0.5f, c, radius * 2.5f, big ? 7f : 4f, 0.45f);
+        Shockwave(at, radius * 0.5f, Color.Lerp(c, Color.white, 0.5f), 0.3f);
+        Shockwave(at, radius, c, big ? 0.7f : 0.5f);
+        if (doomsday) Shockwave(at, radius * 1.4f, c, 0.9f);
+        ShakeCamera(player, big ? 0.6f : 0.35f, doomsday ? 25f : big ? 15f : 8f);
     }
 
     // a knocked-down zombie (the sledge's Stagger): a small ring and a puff of light at its feet

@@ -2,7 +2,7 @@
 // icon (taken from the game's UI atlas, XUi.GetAtlasByName) plus the number that matters:
 // Mark (+N% your damage), slowed (-N% speed: Shackles / Hunter's Wound / Suppression, the strongest), Wound stacks,
 // Shattered, Armor Break, Concussed; effects (burning, bleeding, stun / knockdown, crippled, shock, acid, confusion, miasma)
-// with the seconds left. Only within 30 m and in line of sight; settings: aposhud off hides it.
+// that blink before they end (a slow pulse in the last 3 s, a fast flicker in the last second). Only within 30 m and in line of sight; settings: aposhud off hides it.
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -10,7 +10,9 @@ public static class AposStatus
 {
     const float Range = 30f;
 
-    class Tag { public string Sprite, Text; public Color Color; }
+    // Left: seconds until the debuff ends (-1 unknown): no number for it, the icon blinks instead - a slow pulse in the
+    // last 3 s, a fast flicker in the last second
+    class Tag { public string Sprite, Text; public Color Color; public float Left = -1f; }
     static readonly List<Tag> tags = new List<Tag>();
     static GUIStyle style;
 
@@ -79,7 +81,25 @@ public static class AposStatus
     }
 
     // icon: a vanilla symbol name ("fire" = ui_game_symbol_fire) or the mod's own sprite ("ui_apos_shattered")
-    static void Add(string icon, string text, Color c) { tags.Add(new Tag { Sprite = icon.StartsWith("ui_") ? icon : "ui_game_symbol_" + icon, Text = text, Color = c }); }
+    static void Add(string icon, string text, Color c) { Add(icon, text, c, -1f); }
+    static void Add(string icon, string text, Color c, float left) { tags.Add(new Tag { Sprite = icon.StartsWith("ui_") ? icon : "ui_game_symbol_" + icon, Text = text, Color = c, Left = left }); }
+
+    // seconds left of a buff on the zombie (its duration, also one set by AddBuff, minus the time it has run)
+    static float Left(EntityBuffs b, string buff)
+    {
+        BuffValue v = b.GetBuff(buff);
+        if (v == null || v.BuffClass == null || v.BuffClass.DurationMax <= 0f) return -1f;
+        return Mathf.Max(0f, v.BuffClass.DurationMax - v.DurationInSeconds);
+    }
+
+    // brightness of an icon by the time left: steady, a slow pulse (3 s .. 1 s), a fast flicker (the last second)
+    static float Blink(float left)
+    {
+        if (left < 0f || left > 3f) return 1f;
+        float t = Time.time;
+        if (left > 1f) return 0.45f + 0.55f * (0.5f + 0.5f * Mathf.Cos(t * Mathf.PI * 2f * 1.2f));
+        return Mathf.Sin(t * Mathf.PI * 2f * 7f) > 0f ? 1f : 0.2f;
+    }
 
     // ===== stacks the weapon classes keep on one target (thrust chain, combo, momentum, Breakdown...) =====
     // Every frame AposMastery.Update calls Begin(), then the held class's Tick adds its counter with Target().
@@ -103,23 +123,23 @@ public static class AposStatus
         List<Tag> own;
         if (perTarget.TryGetValue(e.entityId, out own)) tags.AddRange(own);
         EntityBuffs b = e.Buffs;
-        if (b.HasBuff("buffAposMark")) Add("hard_target", "+" + Pct(p.Buffs.GetCustomVar("aposMarkBonus")), new Color(1f, 0.82f, 0.3f));
+        if (b.HasBuff("buffAposMark")) Add("hard_target", "+" + Pct(p.Buffs.GetCustomVar("aposMarkBonus")), new Color(1f, 0.82f, 0.3f), Left(b, "buffAposMark"));
         float slow = 0f;
         if (b.HasBuff("buffAposShackles")) slow = Mathf.Max(slow, b.GetCustomVar("aposShackle"));
         if (b.HasBuff("buffAposWound")) slow = Mathf.Max(slow, -b.GetCustomVar("aposWoundSlow"));
-        if (slow > 0.001f) Add("run", "-" + Pct(slow), new Color(0.45f, 0.75f, 1f));
+        if (slow > 0.001f) Add("run", "-" + Pct(slow), new Color(0.45f, 0.75f, 1f), Mathf.Max(Left(b, "buffAposShackles"), Left(b, "buffAposWound")));
         // machine gun Suppression: its own icon (a figure shielding itself), how much it slows
-        if (b.HasBuff("buffAposSuppressed") && -b.GetCustomVar("aposSupSlow") > 0.001f) Add("ui_apos_suppressed", "-" + Pct(-b.GetCustomVar("aposSupSlow")), new Color(0.45f, 0.75f, 1f));
-        if (b.HasBuff("buffAposWound")) Add("ui_apos_blood", "x" + Mathf.Max(1, (int)b.GetCustomVar("aposWound")), new Color(1f, 0.35f, 0.3f));
-        if (b.HasBuff("buffAposShattered")) Add("ui_apos_shattered", "+50%", new Color(1f, 0.6f, 0.2f));
+        if (b.HasBuff("buffAposSuppressed") && -b.GetCustomVar("aposSupSlow") > 0.001f) Add("ui_apos_suppressed", "-" + Pct(-b.GetCustomVar("aposSupSlow")), new Color(0.45f, 0.75f, 1f), b.GetCustomVar("aposSupTime"));
+        if (b.HasBuff("buffAposWound")) Add("ui_apos_blood", "x" + Mathf.Max(1, (int)b.GetCustomVar("aposWound")), new Color(1f, 0.35f, 0.3f), Left(b, "buffAposWound"));
+        if (b.HasBuff("buffAposShattered")) Add("ui_apos_shattered", "+50%", new Color(1f, 0.6f, 0.2f), Left(b, "buffAposShattered"));
         // spear "Tip in the Wound": +25% per hit on it, up to +100%
         if (b.GetCustomVar("aposTip") > 0f && b.GetCustomVar("aposTipHits") > 0f) Add("spear", "+" + Mathf.RoundToInt(25f * b.GetCustomVar("aposTipHits")) + "%", new Color(1f, 0.5f, 0.3f));
-        if (b.HasBuff("buffAposArmorBreak")) Add("ui_apos_armorbreak", "-" + Pct(b.GetCustomVar("aposArmorBreak")), new Color(0.8f, 0.8f, 0.8f));
-        if (b.HasBuff("buffAposConcussed")) Add("concussion", "+50%", new Color(1f, 0.9f, 0.4f));   // takes +50% from everything (AposCombat)
+        if (b.HasBuff("buffAposArmorBreak")) Add("ui_apos_armorbreak", "-" + Pct(b.GetCustomVar("aposArmorBreak")), new Color(0.8f, 0.8f, 0.8f), Left(b, "buffAposArmorBreak"));
+        if (b.HasBuff("buffAposConcussed")) Add("concussion", "+50%", new Color(1f, 0.9f, 0.4f), Left(b, "buffAposConcussed"));   // takes +50% from everything (AposCombat)
         Effects(b);
     }
 
-    // ===== effects (vanilla and ours): one icon per kind with the seconds left (the longest buff of that kind) =====
+    // ===== effects (vanilla and ours): one icon per kind; the longest buff of that kind sets its blink =====
     // name prefix -> kind; the first match wins. Cooldowns, particles and the player-only hazard buff are skipped.
     static readonly string[] EffectPrefix = { "buffBurning", "buffInjuryBleeding", "buffAposDeepBleed", "buffInjuryStunned0", "buffInjuryKnockdown0",
                                               "buffInjuryCrippled01", "buffShocked", "buffAposCorroded", "buffAposAcidSlow", "buffAposEmp", "buffAposConfused", "buffAposMiasma" };
@@ -162,14 +182,14 @@ public static class AposStatus
             if (k == 0)
                 for (int f = 0; f < BurnBuffs.Length; f++)
                     if (b.HasBuff(BurnBuffs[f])) kindLeft[0] = Mathf.Max(kindLeft[0], b.GetCustomVar(BurnVars[f]));
-            string text = kindLeft[k] >= 0.5f ? Mathf.CeilToInt(kindLeft[k]) + "s" : "";
+            string text = "";
             // bleeding: also how much it takes per second (the bigger of the vanilla bleed and the deep bleed tick)
             if (k == 1)
             {
                 float tick = Mathf.Max(b.HasBuff("buffInjuryBleeding") ? -b.GetCustomVar("aposBleedTick") : 0f, b.HasBuff("buffAposDeepBleed") ? -b.GetCustomVar("aposDeepBleedTick") : 0f);
-                if (tick >= 1f) text = "-" + Mathf.RoundToInt(tick) + "/s" + (text.Length > 0 ? " " + text : "");
+                if (tick >= 1f) text = "-" + Mathf.RoundToInt(tick) + "/s";
             }
-            Add(KindIcon[k], text, KindColor[k]);
+            Add(KindIcon[k], text, KindColor[k], kindLeft[k] > 0f ? kindLeft[k] : -1f);
         }
     }
 
@@ -205,13 +225,14 @@ public static class AposStatus
             for (int t = 0; t < tags.Count; t++)
             {
                 Tag tg = tags[t];
+                float blink = Blink(tg.Left);
                 Icon ic = GetIcon(p, tg.Sprite);
                 Rect ir = new Rect(x, y, size, size);
                 if (ic != null)
                 {
-                    GUI.color = new Color(0f, 0f, 0f, 0.7f);
+                    GUI.color = new Color(0f, 0f, 0f, 0.7f * blink);
                     GUI.DrawTextureWithTexCoords(new Rect(ir.x + 1.5f, ir.y + 1.5f, size, size), ic.Tex, ic.Uv);
-                    GUI.color = tg.Color;
+                    GUI.color = new Color(tg.Color.r, tg.Color.g, tg.Color.b, tg.Color.a * blink);
                     GUI.DrawTextureWithTexCoords(ir, ic.Tex, ic.Uv);
                 }
                 else
@@ -222,9 +243,9 @@ public static class AposStatus
                 if (tg.Text.Length > 0)
                 {
                     Rect tr = new Rect(x + size + 2f, y, 80f * k, size);
-                    GUI.color = new Color(0f, 0f, 0f, 0.85f);
+                    GUI.color = new Color(0f, 0f, 0f, 0.85f * blink);
                     GUI.Label(new Rect(tr.x + 1.5f, tr.y + 1.5f, tr.width, tr.height), tg.Text, style);
-                    GUI.color = tg.Color;
+                    GUI.color = new Color(tg.Color.r, tg.Color.g, tg.Color.b, tg.Color.a * blink);
                     GUI.Label(tr, tg.Text, style);
                 }
                 x += w[t];

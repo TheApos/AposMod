@@ -53,13 +53,16 @@ public static class AposKnuckles
         if (move != 0f) AposHud.AddSpeed("ui_apos_speed", move, "", move > 0f ? "B2" : "A8");
 
         Color gold = new Color(1f, 0.82f, 0.3f);
-        // Counter Punch charges come from hits you take: a defence widget (bottom, left of the toolbelt)
-        AposHud.Add(true, "boxer", charges + "/" + cap, charges > 0 ? new Color(1f, 0.6f, 0.2f) : new Color(0.6f, 0.6f, 0.6f), charges >= cap, "Base");
-        if (R("A2") > 0 && charges > 0) AposHud.Add(true, "defense", "-" + Mathf.RoundToInt(SkinPct(player) * 100f) + "%", new Color(1f, 0.6f, 0.2f), false, "A2");
-        if (R("B1") > 0 && combo > 0)
+        // like the other classes' key stacks: the arcs beside the crosshair. Right = Counter Punch charges (the class
+        // trait, from hits you take); left = the Combo series (B1). Iron Skin stays in the defence row by the toolbelt.
+        Color orange = new Color(1f, 0.6f, 0.2f);
+        AposHud.Gauge(false, charges, cap, charges > 0 ? orange : new Color(0.6f, 0.6f, 0.6f), charges >= cap, "boxer", charges + "/" + cap, "Base");
+        if (R("A2") > 0 && charges > 0) AposHud.Add(true, "defense", "-" + Mathf.RoundToInt(SkinPct(player) * 100f) + "%", orange, false, "A2");
+        if (R("B1") > 0)
         {
-            AposHud.Add(false, "twitch_strength_melee", combo + "/" + ComboMax(), new Color(0.4f, 0.75f, 1f), combo >= 10, "B1");
-            AposStatus.Target(comboTarget, "twitch_strength_melee", combo + "/" + ComboMax(), new Color(0.4f, 0.75f, 1f));
+            Color blue = new Color(0.4f, 0.75f, 1f);
+            AposHud.Gauge(true, Mathf.Min(combo, ComboMax()), ComboMax(), blue, combo >= 10, "twitch_strength_melee", combo + "/" + ComboMax(), "B1");
+            if (combo > 0) AposStatus.Target(comboTarget, "twitch_strength_melee", combo + "/" + ComboMax(), blue);
         }
         if (R("B6") > 0 && Time.time - lastTaken >= 5f) AposHud.AddNextHit("sneak_attack", Opener[R("B6")], "B6");
     }
@@ -158,13 +161,13 @@ public static class AposKnuckles
             bloodBank = 0f;
             if (used > 0 && R("A6") > 0) player.AddHealth(Mathf.RoundToInt(LickWounds[R("A6")] * used));
             if (!response.Fatal && used > 0) AposKnock.Ragdoll(target, player.position, 300f, lastFull && R("A8") > 0 ? 3f : 1.5f);
-            // Counter Punch: a flash and a puff of dust, the shake grows with the charges (Knockout: red screen edges, heavy)
+            // Counter Punch: a flash and a spray of blood, the shake grows with the charges (Knockout: red screen edges, heavy)
             if (used > 0)
             {
                 bool knockout = lastFull && R("A8") > 0;
                 Color c = knockout ? new Color(1f, 0.25f, 0.2f) : new Color(1f, 0.55f, 0.2f);
                 AposFx3D.Flash(AposFx3D.Chest(target), c, 2f + used, 3f + used, 0.3f);
-                AposFx.Particle("p_twitch_smokePuff", AposFx3D.Chest(target), target.entityId, 0.6f);   // one short puff
+                AposFx.Particle("blood_death", AposFx3D.Chest(target), target.entityId);   // blood flies off the punched zombie
                 AposFx3D.ShakeCamera(player, 0.25f, knockout ? 14f : 3f + used * 1.5f);
                 if (knockout) AposFx.ScreenFlash(c, 0.45f);
             }

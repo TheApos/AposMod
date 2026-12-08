@@ -357,16 +357,6 @@
    "when": "Каждый удар в хребет (капстоун B8)."
   }
  },
- "Blades|z|Blades_Base|-8/s 14s": {
-  "en": {
-   "what": "Bleeding over a zombie: damage per second and seconds left.",
-   "when": "After a power hit (and a normal one with Deep Cuts)."
-  },
-  "ru": {
-   "what": "Кровотечение над зомби: урон в секунду и сколько секунд осталось.",
-   "when": "После силового удара (и обычного с «Глубокими порезами»)."
-  }
- },
  "Clubs|gR|Clubs_B1|4/8  +40%": {
   "en": {
    "what": "Rage stacks and the damage bonus from them (+10% per stack, up to +30% with Frenzy). Swing speed (+5% per stack) is in the energy block at the bottom right.",
@@ -517,16 +507,6 @@
    "when": "Силовой удар сразу после бега."
   }
  },
- "Knuckles|def|Knuckles_Base|1/2": {
-  "en": {
-   "what": "Counter Punch charges (from hits you took): current / maximum.",
-   "when": "Always with knuckles; grey with no charges, bright when full."
-  },
-  "ru": {
-   "what": "Заряды «Контрудара» (от пропущенных ударов): сколько есть / максимум.",
-   "when": "Всегда с кастетами; серый без зарядов, яркий, когда полные."
-  }
- },
  "Knuckles|spd|Knuckles_B2|+10%": {
   "en": {
    "what": "Light Feet: how much faster you are after a hit.",
@@ -555,16 +535,6 @@
   "ru": {
    "what": "«Железная кожа»: насколько меньше урона ты получаешь.",
    "when": "Пока есть хоть один заряд."
-  }
- },
- "Knuckles|atk|Knuckles_B1|6/10": {
-  "en": {
-   "what": "Combo: which hit in a row without being hit yourself.",
-   "when": "While nobody hits you. The same number is shown over the target."
-  },
-  "ru": {
-   "what": "«Серия»: какой удар подряд без пропущенного удара.",
-   "when": "Пока тебя не ударили. То же число над целью."
   }
  },
  "Knuckles|alert|buffAposShadow|x2": {
@@ -895,102 +865,6 @@
    "when": "Пока оглушён."
   }
  },
- "zombie|z|Горение|12s": {
-  "en": {
-   "what": "Burning: seconds left (from a Molotov, a fire arrow, an element).",
-   "when": "While it burns.",
-   "src": "Molotov, fire arrows / bolts, the \"Fire\" weapon mod, the Explosion reaction, Burning elite"
-  },
-  "ru": {
-   "what": "Горение: секунды, что остались (от молотова, огненной стрелы, стихии).",
-   "when": "Пока горит.",
-   "src": "Молотов, огненные стрелы / болты, мод оружия «Огонь», реакция «Взрыв», «Пылающая» элита"
-  }
- },
- "zombie|z|Кровотечение|-8/s 14s": {
-  "en": {
-   "what": "Bleeding: damage per second and seconds left.",
-   "when": "While it bleeds.",
-   "src": "Knife power hits, Deep Cuts, barbed arrows, shotgun Ragged Wounds, spear, machine gun (Shred), Miasma, vanilla bleeding mods"
-  },
-  "ru": {
-   "what": "Кровотечение: урон в секунду и секунды, что остались.",
-   "when": "Пока кровоточит.",
-   "src": "Силовые удары ножа, «Глубокие порезы», зазубренные стрелы, «Рваные раны» дробовика, копьё, пулемёт («Разрыв»), «Миазмы», ванильные моды на кровотечение"
-  }
- },
- "zombie|z|Оглушение|2s": {
-  "en": {
-   "what": "Stunned or knocked down.",
-   "when": "While it lasts.",
-   "src": "Club Home Run, sledgehammer Earthquake, baton Chain Lightning, Confusion, vanilla stuns"
-  },
-  "ru": {
-   "what": "Оглушение или сбит с ног.",
-   "when": "Пока действует.",
-   "src": "«Хоумран» дубинки, «Землетрясение» кувалды, «Цепная молния» дубинки, «Замешательство», ванильные оглушения"
-  }
- },
- "zombie|z|Покалечен|8s": {
-  "en": {
-   "what": "Crippled legs.",
-   "when": "While it lasts.",
-   "src": "Vanilla crippled legs (leg hits, the \"Pummel Pete\" perk, etc.)"
-  },
-  "ru": {
-   "what": "Покалеченные ноги.",
-   "when": "Пока действует.",
-   "src": "Ванильные покалеченные ноги (удары по ногам, перк «Громила Пит» и т. п.)"
-  }
- },
- "zombie|z|Шок|3s": {
-  "en": {
-   "what": "Shock (from an arrow, a trap, a baton, the \"Shock\" mod).",
-   "when": "While it lasts.",
-   "src": "Electric arrows, bow Shock Trap, batons, the \"Shock\" weapon mod, Electric elite"
-  },
-  "ru": {
-   "what": "Шок (стрелой, ловушкой, дубинкой, модом «Ток»).",
-   "when": "Пока действует.",
-   "src": "Электрические стрелы, «Электроловушка» лука, дубинки, мод оружия «Ток», «Электрическая» элита"
-  }
- },
- "zombie|z|Кислота|5s": {
-  "en": {
-   "what": "Acid: -25% physical resistance.",
-   "when": "6 s after an acid hit.",
-   "src": "Acid arrows, the \"Acid\" weapon mod, acid fragments (bow Elemental Splinters)"
-  },
-  "ru": {
-   "what": "Кислота: −25% физического сопротивления.",
-   "when": "6 с после кислотного попадания.",
-   "src": "Кислотные стрелы, мод оружия «Кислота», осколки с кислотой («Стихийные осколки» лука)"
-  }
- },
- "zombie|z|Замешательство|4s": {
-  "en": {
-   "what": "Confusion (fire + shock): -60% speed, -30 physical resistance.",
-   "when": "5 s.",
-   "src": "Element reaction: fire + shock on one zombie"
-  },
-  "ru": {
-   "what": "«Замешательство» (огонь + шок): −60% скорости, −30 физического сопротивления.",
-   "when": "5 с.",
-   "src": "Реакция стихий: огонь + шок на одном зомби"
-  }
- },
- "zombie|z|Миазмы|5s": {
-  "en": {
-   "what": "Miasma (acid + shock): -20% max health and bleeding.",
-   "when": "6 s.",
-   "src": "Element reaction: acid + shock on one zombie"
-  },
-  "ru": {
-   "what": "«Миазмы» (кислота + шок): −20% макс. здоровья и кровотечение.",
-   "when": "6 с.",
-   "src": "Реакция стихий: кислота + шок на одном зомби"
-  }
- },
  "zombie|z|Spears_B4|x3": {
   "en": {
    "what": "Counter on the target: spear Thrust Chain.",
@@ -1163,6 +1037,132 @@
   "ru": {
    "what": "SPINE STRIKE!! ножа: сколько урона нанёс удар в хребет.",
    "when": "Каждый удар в хребет (капстоун B8)."
+  }
+ },
+ "Blades|z|Blades_Base|-8/s": {
+  "en": {
+   "what": "Bleeding over a zombie: damage per second; the icon blinks before it ends.",
+   "when": "After a power hit (and a normal one with Deep Cuts)."
+  },
+  "ru": {
+   "what": "Кровотечение над зомби: урон в секунду; перед концом значок мигает.",
+   "when": "После силового удара (и обычного с «Глубокими порезами»)."
+  }
+ },
+ "zombie|z|Горение|fire": {
+  "en": {
+   "what": "Burning (from a Molotov, a fire arrow, an element). Before it ends the icon pulses slowly, in the last second it flickers fast (every status over a zombie does).",
+   "when": "While it burns.",
+   "src": "Molotov, fire arrows / bolts, the \"Fire\" weapon mod, the Explosion reaction, Burning elite"
+  },
+  "ru": {
+   "what": "Горение (от молотова, огненной стрелы, стихии). Перед концом значок медленно мигает, в последнюю секунду — быстро (так у всех статусов над зомби).",
+   "when": "Пока горит.",
+   "src": "Молотов, огненные стрелы / болты, мод оружия «Огонь», реакция «Взрыв», «Пылающая» элита"
+  }
+ },
+ "zombie|z|Кровотечение|-8/s": {
+  "en": {
+   "what": "Bleeding: damage per second.",
+   "when": "While it bleeds.",
+   "src": "Knife power hits, Deep Cuts, barbed arrows, shotgun Ragged Wounds, spear, machine gun (Shred), Miasma, vanilla bleeding mods"
+  },
+  "ru": {
+   "what": "Кровотечение: урон в секунду.",
+   "when": "Пока кровоточит.",
+   "src": "Силовые удары ножа, «Глубокие порезы», зазубренные стрелы, «Рваные раны» дробовика, копьё, пулемёт («Разрыв»), «Миазмы», ванильные моды на кровотечение"
+  }
+ },
+ "zombie|z|Оглушение|stunned": {
+  "en": {
+   "what": "Stunned or knocked down.",
+   "when": "While it lasts.",
+   "src": "Club Home Run, sledgehammer Earthquake, baton Chain Lightning, Confusion, vanilla stuns"
+  },
+  "ru": {
+   "what": "Оглушение или сбит с ног.",
+   "when": "Пока действует.",
+   "src": "«Хоумран» дубинки, «Землетрясение» кувалды, «Цепная молния» дубинки, «Замешательство», ванильные оглушения"
+  }
+ },
+ "zombie|z|Покалечен|ui_apos_crippled": {
+  "en": {
+   "what": "Crippled legs.",
+   "when": "While it lasts.",
+   "src": "Vanilla crippled legs (leg hits, the \"Pummel Pete\" perk, etc.)"
+  },
+  "ru": {
+   "what": "Покалеченные ноги.",
+   "when": "Пока действует.",
+   "src": "Ванильные покалеченные ноги (удары по ногам, перк «Громила Пит» и т. п.)"
+  }
+ },
+ "zombie|z|Шок|electric_power": {
+  "en": {
+   "what": "Shock (from an arrow, a trap, a baton, the \"Shock\" mod).",
+   "when": "While it lasts.",
+   "src": "Electric arrows, bow Shock Trap, batons, the \"Shock\" weapon mod, Electric elite"
+  },
+  "ru": {
+   "what": "Шок (стрелой, ловушкой, дубинкой, модом «Ток»).",
+   "when": "Пока действует.",
+   "src": "Электрические стрелы, «Электроловушка» лука, дубинки, мод оружия «Ток», «Электрическая» элита"
+  }
+ },
+ "zombie|z|Кислота|ui_apos_blood": {
+  "en": {
+   "what": "Acid: -25% physical resistance.",
+   "when": "6 s after an acid hit.",
+   "src": "Acid arrows, the \"Acid\" weapon mod, acid fragments (bow Elemental Splinters)"
+  },
+  "ru": {
+   "what": "Кислота: −25% физического сопротивления.",
+   "when": "6 с после кислотного попадания.",
+   "src": "Кислотные стрелы, мод оружия «Кислота», осколки с кислотой («Стихийные осколки» лука)"
+  }
+ },
+ "zombie|z|Замешательство|twitch_confused_controls": {
+  "en": {
+   "what": "Confusion (fire + shock): -60% speed, -30 physical resistance.",
+   "when": "5 s.",
+   "src": "Element reaction: fire + shock on one zombie"
+  },
+  "ru": {
+   "what": "«Замешательство» (огонь + шок): −60% скорости, −30 физического сопротивления.",
+   "when": "5 с.",
+   "src": "Реакция стихий: огонь + шок на одном зомби"
+  }
+ },
+ "zombie|z|Миазмы|infection": {
+  "en": {
+   "what": "Miasma (acid + shock): -20% max health and bleeding.",
+   "when": "6 s.",
+   "src": "Element reaction: acid + shock on one zombie"
+  },
+  "ru": {
+   "what": "«Миазмы» (кислота + шок): −20% макс. здоровья и кровотечение.",
+   "when": "6 с.",
+   "src": "Реакция стихий: кислота + шок на одном зомби"
+  }
+ },
+ "Knuckles|gR|Knuckles_Base|1/2": {
+  "en": {
+   "what": "Counter Punch charges (from hits you took): the right arc by the crosshair, current / maximum.",
+   "when": "Always with knuckles; grey with no charges, bright and pulsing when full."
+  },
+  "ru": {
+   "what": "Заряды «Контрудара» (от пропущенных ударов): правая дуга у прицела, сколько есть / максимум.",
+   "when": "Всегда с кастетами; серая без зарядов, яркая и пульсирует, когда полные."
+  }
+ },
+ "Knuckles|gL|Knuckles_B1|6/10": {
+  "en": {
+   "what": "Combo: the left arc by the crosshair, which hit in a row without being hit yourself.",
+   "when": "While nobody hits you. The same number is shown over the target."
+  },
+  "ru": {
+   "what": "«Серия»: левая дуга у прицела, какой удар подряд без пропущенного удара.",
+   "when": "Пока тебя не ударили. То же число над целью."
   }
  }
 }
