@@ -119,7 +119,7 @@ public static class AposBowTree
             // Shadow: a silent kill (the zombie did not see you) hides you for 5 s, the next arrow counts as from stealth
             if (R("B5") > 0 && (target.IsSleeping || target.GetAttackTarget() != player))
             {
-                player.Buffs.AddBuff("buffAposBowShadow");
+                AposCompat.AddBuff(player.Buffs, "buffAposBowShadow");
                 shadowNext = true;
             }
         }
@@ -163,7 +163,7 @@ public static class AposBowTree
         e.Buffs.SetCustomVar("aposWound", stacks);
         e.Buffs.SetCustomVar("aposWoundDmg", WoundDmg[b3]);
         e.Buffs.SetCustomVar("aposWoundSlow", -WoundSlow[b3] * stacks);
-        e.Buffs.AddBuff("buffAposWound", -1, true, false, 8f);
+        AposCompat.AddBuff(e.Buffs, "buffAposWound", -1, true, false, 8f);
     }
 
     static void Pierce(EntityPlayerLocal player, EntityAlive target)
@@ -254,7 +254,7 @@ public static class AposBowTree
         {
             // the mod's acid lives while aposCorrodeTime > 0 (buffs.xml): without it the buff is gone at once
             if (element == "buffAposCorroded") e.Buffs.SetCustomVar("aposCorrodeTime", 6f);
-            e.Buffs.AddBuff(element);
+            AposCompat.AddBuff(e.Buffs, element);
         }
         if (R("H1") > 0) Wound(e);
     }
@@ -314,7 +314,7 @@ public static class AposBowTree
         foreach (EntityAlive e in near)
         {
             AposSplash.Deal(e, d, player.entityId, EnumDamageTypes.Electrical);
-            if (!e.IsDead()) e.Buffs.AddBuff("buffShocked", -1, true, false, r2 ? 4f : 2f);
+            if (!e.IsDead()) AposCompat.AddBuff(e.Buffs, "buffShocked", -1, true, false, r2 ? 4f : 2f);
             hits++;
         }
         if (hits > 0) AposReactions.Add(AposReactions.SplinterMine, d, hits);

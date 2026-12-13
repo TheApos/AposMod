@@ -398,7 +398,7 @@ public static class AposHud
                 c.LocalizedName = InfoName[n];
                 c.DescriptionKey = w.Skill + "_D";
                 c.Description = SkillSource(w.Skill) + "\n" + Localization.Get(c.DescriptionKey);
-                if (!p.Buffs.HasBuff(c.Name)) p.Buffs.AddBuff(c.Name);
+                if (!p.Buffs.HasBuff(c.Name)) AposCompat.AddBuff(p.Buffs, c.Name);
                 n++;
             }
         }

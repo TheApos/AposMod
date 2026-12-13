@@ -156,7 +156,7 @@ public static class AposSledge
         }
         else if (!response.Fatal && Random.value < Stagger[R("A4")])
         {
-            target.Buffs.AddBuff("buffInjuryKnockdown01");
+            AposCompat.AddBuff(target.Buffs, "buffInjuryKnockdown01");
             AposFx3D.Knock(player, target);
         }
     }
@@ -164,7 +164,7 @@ public static class AposSledge
     static void BreakArmor(EntityAlive e, float cut)
     {
         if (e.Buffs.GetCustomVar("aposArmorBreak") < cut || !e.Buffs.HasBuff("buffAposArmorBreak")) e.Buffs.SetCustomVar("aposArmorBreak", cut);
-        e.Buffs.AddBuff("buffAposArmorBreak", -1, true, false, 10f);
+        AposCompat.AddBuff(e.Buffs, "buffAposArmorBreak", -1, true, false, 10f);
     }
 
     // the Earthquake: knock down everyone around, a share of the blow to each; first = the main one (cooldown, Rift,
@@ -193,8 +193,8 @@ public static class AposSledge
             if (e.IsDead()) continue;
             AposKnock.Ragdoll(e, pos, 250f, down);
             if (R("A10") > 0) AposArmor.Add(player, QuakeArmor[R("A10")]);
-            if (R("A8") > 0) e.Buffs.AddBuff("buffInjuryStunned01", -1, true, false, down + 3f);   // Aftershock: stunned after getting up
-            if (element != null && e != center) e.Buffs.AddBuff(element);
+            if (R("A8") > 0) AposCompat.AddBuff(e.Buffs, "buffInjuryStunned01", -1, true, false, down + 3f);   // Aftershock: stunned after getting up
+            if (element != null && e != center) AposCompat.AddBuff(e.Buffs, element);
             if (R("H1") > 0) BreakArmor(e, Mathf.Max(0.1f, ArmorBreak[R("B3")]));                // Fault Line
         }
     }

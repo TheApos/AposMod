@@ -144,7 +144,7 @@ public static class AposShotgun
             if (n == 7 && R("B5") > 0)
             {
                 AposMastery.RequestDismember();
-                target.Buffs.AddBuff("buffInjuryStunned01", -1, true, false, 1f);
+                AposCompat.AddBuff(target.Buffs, "buffInjuryStunned01", -1, true, false, 1f);
             }
         }
         if (R("B6") > 0 && target.Buffs.HasBuff("buffInjuryBleeding")) mult += Bloodletting[R("B6")];
@@ -167,8 +167,8 @@ public static class AposShotgun
         {
             if (!response.Fatal)
             {
-                if (Random.value * 100f < Ragged[R("B3")]) target.Buffs.AddBuff("buffInjuryBleeding");
-                if (R("B8") > 0 && Random.value < 0.2f) target.Buffs.AddBuff("buffBurningElement");
+                if (Random.value * 100f < Ragged[R("B3")]) AposCompat.AddBuff(target.Buffs, "buffInjuryBleeding");
+                if (R("B8") > 0 && Random.value < 0.2f) AposCompat.AddBuff(target.Buffs, "buffBurningElement");
                 if (!knocked.Contains(target.entityId) && (target.position - player.position).magnitude <= PointBlank)
                     Throw(player, target, BuckForce + BrawnForce(player), BuckDown, dealt);
             }
@@ -184,7 +184,7 @@ public static class AposShotgun
             // Blood and Bone: a zombie that dies bleeding sprays everyone within 3 m
             if (R("H2") > 0 && target.Buffs.HasBuff("buffInjuryBleeding"))
             {
-                foreach (EntityAlive e in Around(target, 3f)) e.Buffs.AddBuff("buffInjuryBleeding");
+                foreach (EntityAlive e in Around(target, 3f)) AposCompat.AddBuff(e.Buffs, "buffInjuryBleeding");
             }
         }
     }
@@ -212,8 +212,8 @@ public static class AposShotgun
         AposFx3D.Flash(chest, hot, slug ? 7f : 4f, slug ? 7f : 4f, 0.3f);
         AposFx.Particle("blood_death", chest, target.entityId);
         if (slug) AposFx3D.ShakeCamera(player, 0.25f, 6f);
-        if (R("A5") > 0) target.Buffs.AddBuff(Shattered, -1, true, false, time + 3f);
-        if (R("H2") > 0) target.Buffs.AddBuff("buffInjuryBleeding");
+        if (R("A5") > 0) AposCompat.AddBuff(target.Buffs, Shattered, -1, true, false, time + 3f);
+        if (R("H2") > 0) AposCompat.AddBuff(target.Buffs, "buffInjuryBleeding");
         int ram = R("A3");
         if (ram > 0) landings.Add(new Landing { Body = target, At = Time.time + 0.6f, Damage = ram >= 3 ? Mathf.RoundToInt(dealt * 0.25f) : 0 });
     }
@@ -225,7 +225,7 @@ public static class AposShotgun
         foreach (EntityAlive e in Around(l.Body, r))
         {
             AposKnock.Ragdoll(e, l.Body.position, 300f, 1.5f);
-            if (R("A5") > 0) e.Buffs.AddBuff(Shattered, -1, true, false, 4.5f);
+            if (R("A5") > 0) AposCompat.AddBuff(e.Buffs, Shattered, -1, true, false, 4.5f);
             if (l.Damage > 0) AposSplash.Deal(e, l.Damage, player.entityId, EnumDamageTypes.Bashing);
         }
     }
@@ -243,8 +243,8 @@ public static class AposShotgun
             if (R("B6") > 0 && e.Buffs.HasBuff("buffInjuryBleeding")) d = Mathf.RoundToInt(d * (1f + Bloodletting[R("B6")]));
             AposSplash.Deal(e, d, player.entityId, EnumDamageTypes.Piercing);
             if (e.IsDead()) continue;
-            if (Random.value * 100f < Ragged[R("B3")]) e.Buffs.AddBuff("buffInjuryBleeding");
-            if (R("B8") > 0 && Random.value < 0.2f) e.Buffs.AddBuff("buffBurningElement");
+            if (Random.value * 100f < Ragged[R("B3")]) AposCompat.AddBuff(e.Buffs, "buffInjuryBleeding");
+            if (R("B8") > 0 && Random.value < 0.2f) AposCompat.AddBuff(e.Buffs, "buffBurningElement");
         }
     }
 

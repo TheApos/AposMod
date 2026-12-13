@@ -38,7 +38,7 @@ public class AposSurvival : MonoBehaviour
         if (AposAffixes.Level(player, "perkRuleOneCardio") >= 5 && stats.Stamina.Value < 1f && !player.Buffs.HasBuff("buffAposSecondLungsCD"))
         {
             stats.Stamina.Value += stats.Stamina.Max * 0.5f;
-            player.Buffs.AddBuff("buffAposSecondLungsCD");
+            AposCompat.AddBuff(player.Buffs, "buffAposSecondLungsCD");
         }
 
         if (AposAffixes.Level(player, "perkSlowMetabolism") >= 5)

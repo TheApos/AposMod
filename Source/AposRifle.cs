@@ -180,10 +180,10 @@ public static class AposRifle
         int b4 = R("B4");
         if (b4 > 0 && !e.Buffs.HasBuff("buffAposRicochetCD"))
         {
-            e.Buffs.AddBuff("buffInjuryStunned01", -1, true, false, Stun[b4]);
-            e.Buffs.AddBuff("buffAposRicochetCD");
+            AposCompat.AddBuff(e.Buffs, "buffInjuryStunned01", -1, true, false, Stun[b4]);
+            AposCompat.AddBuff(e.Buffs, "buffAposRicochetCD");
         }
-        if (element != null && R("B6") > 0 && Random.value < Elemental[R("B6")]) e.Buffs.AddBuff(element);
+        if (element != null && R("B6") > 0 && Random.value < Elemental[R("B6")]) AposCompat.AddBuff(e.Buffs, element);
     }
 
     static void Skewer(EntityPlayerLocal player, EntityAlive target)

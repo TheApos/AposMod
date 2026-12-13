@@ -159,7 +159,7 @@ public static class AposSpear
         if (R("A6") > 0)
         {
             player.Buffs.SetCustomVar("aposRetreat", Retreat[R("A6")]);
-            player.Buffs.AddBuff("buffAposSpearRetreat");
+            AposCompat.AddBuff(player.Buffs, "buffAposSpearRetreat");
         }
         if (riposteLeft > 0) riposteLeft--;
         if (lastParry)
@@ -167,7 +167,7 @@ public static class AposSpear
             riposteLeft = Riposte[R("B7")];
             AposFx.Toast(Localization.Get("aposParryToast"), new Color(1f, 0.85f, 0.4f));
             Audio.Manager.PlayInsidePlayerHead("metalhitmetal", player.entityId);
-            if (!response.Fatal) target.Buffs.AddBuff("buffInjuryStunned01", -1, true, false, 0.6f);
+            if (!response.Fatal) AposCompat.AddBuff(target.Buffs, "buffInjuryStunned01", -1, true, false, 0.6f);
             // Spear Master: a parry works like a power hit: thrown 3 m and the line behind pierced
             if (R("H3") > 0)
             {
@@ -182,15 +182,15 @@ public static class AposSpear
             {
                 if (e == target) continue;
                 AposSplash.Deal(e, Mathf.Max(1, dealt), player.entityId, EnumDamageTypes.Piercing);
-                if (!e.IsDead()) e.Buffs.AddBuff("buffInjuryBleeding");
+                if (!e.IsDead()) AposCompat.AddBuff(e.Buffs, "buffInjuryBleeding");
             }
-            if (!response.Fatal) target.Buffs.AddBuff("buffInjuryBleeding");
+            if (!response.Fatal) AposCompat.AddBuff(target.Buffs, "buffInjuryBleeding");
         }
         if (response.Fatal) return;
         if (lastPower)
         {
             AposKnock.Ragdoll(target, player.position, 400f, 1.5f);
-            if (R("H1") > 0) target.Buffs.AddBuff("buffInjuryBleeding");
+            if (R("H1") > 0) AposCompat.AddBuff(target.Buffs, "buffInjuryBleeding");
             if (R("A5") > 0 && target.entityId == firstPowerTarget)
             {
                 target.Buffs.SetCustomVar("aposTip", 1f);
@@ -201,7 +201,7 @@ public static class AposSpear
         else
         {
             AposKnock.Ragdoll(target, player.position, Push[R("A1")], 0.2f);
-            if (Random.value < DeepThrust[R("B2")]) target.Buffs.AddBuff("buffInjuryBleeding");
+            if (Random.value < DeepThrust[R("B2")]) AposCompat.AddBuff(target.Buffs, "buffInjuryBleeding");
             if (R("A4") > 0) bowls.Add(new Bowl { Body = target, At = Time.time + 0.4f });
         }
     }

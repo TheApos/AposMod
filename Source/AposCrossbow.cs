@@ -45,7 +45,7 @@ public static class AposCrossbow
             AposFx3D.Beam(e, new Color(1f, 0.2f, 0.2f), 0.5f);   // newly marked: a red beam down onto its head
         }
         e.Buffs.SetCustomVar("aposMarkTime", time);
-        e.Buffs.AddBuff("buffAposMark");
+        AposCompat.AddBuff(e.Buffs, "buffAposMark");
     }
 
     // Weak Spot: your body hits on a marked zombie count as headshots for other classes (pistol streak, rifle ricochet)
@@ -220,8 +220,8 @@ public static class AposCrossbow
         List<EntityAlive> hit = new List<EntityAlive>(AposBowTree.Around(pos, radius));
         AposFx.Blast(pos + Vector3.up * (c.Body != null ? 1f : 0.3f));
         AposFx3D.Boom(pos + Vector3.up * 0.5f, radius);
-        if (c.Body != null && !c.Body.IsDead()) c.Body.Buffs.AddBuff("buffAposChainBlast");
-        else if (hit.Count > 0) hit[0].Buffs.AddBuff("buffAposChainBlast");
+        if (c.Body != null && !c.Body.IsDead()) AposCompat.AddBuff(c.Body.Buffs, "buffAposChainBlast");
+        else if (hit.Count > 0) AposCompat.AddBuff(hit[0].Buffs, "buffAposChainBlast");
         int b3 = R("B3"), b6 = R("B6");
         bool innerKill = false;
         List<EntityAlive> markedDead = new List<EntityAlive>();
@@ -238,8 +238,8 @@ public static class AposCrossbow
                 if (marked) markedDead.Add(e);
                 continue;
             }
-            if (b3 > 0 && Random.value < Incendiary[b3]) e.Buffs.AddBuff("buffBurningElement");
-            if (b3 >= 3) e.Buffs.AddBuff("buffShocked", -1, true, false, 1f);
+            if (b3 > 0 && Random.value < Incendiary[b3]) AposCompat.AddBuff(e.Buffs, "buffBurningElement");
+            if (b3 >= 3) AposCompat.AddBuff(e.Buffs, "buffShocked", -1, true, false, 1f);
             if (b6 > 0) AposKnock.Ragdoll(e, pos, b6 >= 2 ? 400f : 250f, b6 >= 2 ? 2f : 0.5f);
             if (R("H1") > 0) Mark(player, e);                    // Marking Blast
         }

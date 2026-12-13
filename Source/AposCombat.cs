@@ -128,7 +128,7 @@ public static class AposCombat
             // Demolitions Expert 5 "Chain Reaction": a zombie killed by your explosive blows up too
             if (IsExplosive(weaponClass) && AposAffixes.Level(attacker, "perkDemolitionsExpert") >= 5)
             {
-                target.Buffs.AddBuff("buffAposChainBlast"); // visual only
+                AposCompat.AddBuff(target.Buffs, "buffAposChainBlast"); // visual only
                 int blast = Mathf.Max(ChainDamage, Mathf.RoundToInt(response.Strength * ChainShare));
                 List<EntityAlive> hit = new List<EntityAlive>(Around(world, target, ChainRadius));
                 if (hit.Count > 0 && AposSplash.IsLocal(attacker.entityId)) AposReactions.Add(AposReactions.ChainReaction, blast, hit.Count);
@@ -161,7 +161,7 @@ public static class AposCombat
         float max = player.Stats.Health.Max;
         if (healthAfter <= 0 || healthAfter >= max * 0.2f) return;
         player.AddHealth(Mathf.RoundToInt(max * 0.7f));
-        player.Buffs.AddBuff("buffAposSecondWindCD");
+        AposCompat.AddBuff(player.Buffs, "buffAposSecondWindCD");
     }
 
     static bool IsArmorPiercing(ItemValue attacking, EntityPlayer attacker)

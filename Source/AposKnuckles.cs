@@ -49,7 +49,7 @@ public static class AposKnuckles
         // Light Feet: 5 s after a hit you move faster; Knockout: 15 s after it you move 20% slower
         float move = (R("B2") > 0 && Time.time - lastHitAt < 5f ? LightFeet[R("B2")] : 0f) - (Time.time < slowUntil ? 0.2f : 0f);
         if (player.Buffs.GetCustomVar("aposKnuckleMove") != move) player.Buffs.SetCustomVar("aposKnuckleMove", move);
-        if (move != 0f) player.Buffs.AddBuff("buffAposKnuckleMove"); // short, refreshed while it applies
+        if (move != 0f) AposCompat.AddBuff(player.Buffs, "buffAposKnuckleMove"); // short, refreshed while it applies
         if (move != 0f) AposHud.AddSpeed("ui_apos_speed", move, "", move > 0f ? "B2" : "A8");
 
         Color gold = new Color(1f, 0.82f, 0.3f);
@@ -106,7 +106,7 @@ public static class AposKnuckles
         if (fullBefore && R("A5") > 0 && attacker != null && !(attacker is EntityPlayer))
         {
             AposKnock.Ragdoll(attacker, p.position, 300f, 1f);
-            attacker.Buffs.AddBuff("buffInjuryStunned01", -1, true, false, 1f);
+            AposCompat.AddBuff(attacker.Buffs, "buffInjuryStunned01", -1, true, false, 1f);
         }
     }
 
@@ -185,7 +185,7 @@ public static class AposKnuckles
         }
         if (response.Fatal) { if (target.entityId == comboTarget) comboTarget = -1; return; }
         // Wall of Fists: at 10+ combo every punch interrupts the target's swing
-        if (R("B5") > 0 && combo >= 10) target.Buffs.AddBuff("buffInjuryStunned01", -1, true, false, 0.4f);
+        if (R("B5") > 0 && combo >= 10) AposCompat.AddBuff(target.Buffs, "buffInjuryStunned01", -1, true, false, 0.4f);
         // Hundred Fists: from 15 combo every 5th punch hits everyone near
         if (R("B8") > 0 && combo >= 15 && combo % 5 == 0)
         {

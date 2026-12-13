@@ -51,7 +51,7 @@ public static class AposKnife
         int s = Mathf.Min(Cap(p), Stacks(p) + n);
         p.Buffs.SetCustomVar("aposKnifeStacks", s);
         p.Buffs.SetCustomVar("aposKnifeTime", StackTime[R("A7")]);
-        if (!p.Buffs.HasBuff("buffAposKnifeRegen")) p.Buffs.AddBuff("buffAposKnifeRegen");
+        if (!p.Buffs.HasBuff("buffAposKnifeRegen")) AposCompat.AddBuff(p.Buffs, "buffAposKnifeRegen");
     }
 
     // ===== hits =====
@@ -149,7 +149,7 @@ public static class AposKnife
             // Blood Plague: a bleeding zombie's death passes the bleeding to the 2 nearest within 4 m
             if (R("A5") > 0 && lastBleeding)
             {
-                foreach (EntityAlive e in AposMelee.Nearest(target.position, 4f, target, 2)) e.Buffs.AddBuff("buffInjuryBleeding");
+                foreach (EntityAlive e in AposMelee.Nearest(target.position, 4f, target, 2)) AposCompat.AddBuff(e.Buffs, "buffInjuryBleeding");
             }
             if (lastCrit && R("B7") > 0) chainLeft = ChainCrits[R("B7")];
             // Handoff: a stealth knife kill primes the pistol streak for 5 s
@@ -157,7 +157,7 @@ public static class AposKnife
             return;
         }
         // bleeding: every power hit, normal hits with Deep Cuts; Bloody Crit: every crit
-        if (lastPower || Random.value < DeepCuts[R("A2")] || (lastCrit && R("H1") > 0)) target.Buffs.AddBuff("buffInjuryBleeding");
+        if (lastPower || Random.value < DeepCuts[R("A2")] || (lastCrit && R("H1") > 0)) AposCompat.AddBuff(target.Buffs, "buffInjuryBleeding");
         // Bloody Crit on a zombie that already bled: the wound tears open, the bleeding's damage comes at once
         if (lastCrit && R("H1") > 0 && lastBleeding) AposSplash.Deal(target, Mathf.Max(1, Mathf.RoundToInt(dealt * 0.6f)), player.entityId, EnumDamageTypes.BloodLoss);
     }

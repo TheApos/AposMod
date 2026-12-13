@@ -49,7 +49,7 @@ public static class AposClub
         if (cap <= 0) return;
         p.Buffs.SetCustomVar("aposRageStacks", Mathf.Min(cap, Stacks(p) + n));
         if (refresh || n > 0) p.Buffs.SetCustomVar("aposRageTime", RageTime[R("B6")]);
-        if (!p.Buffs.HasBuff("buffAposRage")) p.Buffs.AddBuff("buffAposRage");
+        if (!p.Buffs.HasBuff("buffAposRage")) AposCompat.AddBuff(p.Buffs, "buffAposRage");
     }
 
     public static void Tick(EntityPlayerLocal player, bool held)
@@ -142,11 +142,11 @@ public static class AposClub
     {
         if (e.IsDead() || e.Buffs.HasBuff("buffAposStunCD")) return;
         float time = StunTime;
-        e.Buffs.AddBuff("buffInjuryStunned01", -1, true, false, time);
-        e.Buffs.AddBuff("buffAposStunCD", -1, true, false, time + 3f);
+        AposCompat.AddBuff(e.Buffs, "buffInjuryStunned01", -1, true, false, time);
+        AposCompat.AddBuff(e.Buffs, "buffAposStunCD", -1, true, false, time + 3f);
         AposMinor.Rung(e, time);                                                         // minor A9 Ringing Ears
         // Concussion: +50% from everything (AposCombat) for the stun and 2 s after it
-        if (R("A5") > 0) e.Buffs.AddBuff("buffAposConcussed", -1, true, false, ConcussionTime);
+        if (R("A5") > 0) AposCompat.AddBuff(e.Buffs, "buffAposConcussed", -1, true, false, ConcussionTime);
         if (R("H1") > 0) AddRage(player, 1, true);                                      // Stunning Rage
     }
 

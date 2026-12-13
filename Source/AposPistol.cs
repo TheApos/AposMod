@@ -83,7 +83,7 @@ public static class AposPistol
         modeShots = BaseShots + 3 * R("A3");
         player.Buffs.SetCustomVar("aposPShot", 0f); // the activating shot is not one of the empowered ones
         player.Buffs.SetCustomVar("aposHHShots", modeShots);
-        player.Buffs.AddBuff(ModeBuff);
+        AposCompat.AddBuff(player.Buffs, ModeBuff);
     }
 
     static void EndMode(EntityPlayerLocal player)
@@ -114,7 +114,7 @@ public static class AposPistol
         if (modeShots > 0)
         {
             if (player.Buffs.GetCustomVar("aposHHShots") != modeShots) player.Buffs.SetCustomVar("aposHHShots", modeShots);
-            if (!player.Buffs.HasBuff(ModeBuff)) player.Buffs.AddBuff(ModeBuff);
+            if (!player.Buffs.HasBuff(ModeBuff)) AposCompat.AddBuff(player.Buffs, ModeBuff);
         }
         else if (player.Buffs.HasBuff(ModeBuff)) player.Buffs.RemoveBuff(ModeBuff);
 
@@ -290,7 +290,7 @@ public static class AposPistol
     {
         if (target.Buffs.HasBuff("buffAposShackles") && target.Buffs.GetCustomVar("aposShackle") > slow) slow = target.Buffs.GetCustomVar("aposShackle");
         target.Buffs.SetCustomVar("aposShackle", slow);
-        target.Buffs.AddBuff("buffAposShackles", -1, true, false, seconds);
+        AposCompat.AddBuff(target.Buffs, "buffAposShackles", -1, true, false, seconds);
     }
 
     // Blood Fireworks: a headshot kill in the mode bursts the head: zombies within 3 m slowed by 80% and stunned for 1 s, +3 rounds
@@ -302,7 +302,7 @@ public static class AposPistol
             EntityAlive e = list[i] as EntityAlive;
             if (e == null || e == center || e is EntityPlayer || e.IsDead()) continue;
             if ((e.position - center.position).sqrMagnitude > FireworksRadius * FireworksRadius) continue;
-            e.Buffs.AddBuff("buffInjuryStunned01", -1, true, false, 1f);
+            AposCompat.AddBuff(e.Buffs, "buffInjuryStunned01", -1, true, false, 1f);
             Shackle(e, 0.8f, 3f);
         }
         AposAmmo.LoadRounds(player, 3);

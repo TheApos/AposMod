@@ -46,7 +46,7 @@ public static class AposBaton
 
     static void Shock(EntityAlive e, float seconds)
     {
-        e.Buffs.AddBuff("buffShocked", -1, true, false, seconds);
+        AposCompat.AddBuff(e.Buffs, "buffShocked", -1, true, false, seconds);
         e.Buffs.SetCustomVar("aposShockUntil", Mathf.Max(e.Buffs.GetCustomVar("aposShockUntil"), Time.time + seconds));
     }
 
@@ -171,7 +171,7 @@ public static class AposBaton
                 if (e.IsDead()) { killed = true; ShortCircuitAt(player, e.position); continue; }
             }
             Shock(e, stun);
-            e.Buffs.AddBuff("buffInjuryStunned01", -1, true, false, stun);
+            AposCompat.AddBuff(e.Buffs, "buffInjuryStunned01", -1, true, false, stun);
             fed++;
         }
         if (R("A6") > 0 && fed > 0) player.AddStamina(CrowdFeed[R("A6")] * fed);

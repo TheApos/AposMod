@@ -109,10 +109,10 @@ public class AposElites : MonoBehaviour
         e.Buffs.SetCustomVar("aposEliteFill", 1f);
         e.Buffs.SetCustomVar(HealthVar, AposSettings.EliteHealth[StarIndex(e)] - 1f);
         e.Buffs.SetCustomVar(DamageVar, AposSettings.EliteDamage[StarIndex(e)] - 1f);
-        e.Buffs.AddBuff("buffAposElite");
+        AposCompat.AddBuff(e.Buffs, "buffAposElite");
         for (int i = 0; i < Modifiers.Length; i++)
         {
-            if ((mask & (1 << i)) != 0) e.Buffs.AddBuff("buffAposElite" + Modifiers[i]);
+            if ((mask & (1 << i)) != 0) AposCompat.AddBuff(e.Buffs, "buffAposElite" + Modifiers[i]);
         }
     }
 
@@ -238,7 +238,7 @@ public class AposElites : MonoBehaviour
     static void Blast(EntityAlive dead)
     {
         int s = StarIndex(dead);
-        dead.Buffs.AddBuff("buffAposChainBlast"); // visual only
+        AposCompat.AddBuff(dead.Buffs, "buffAposChainBlast"); // visual only
         List<Entity> list = GameManager.Instance.World.Entities.list;
         for (int i = 0; i < list.Count; i++)
         {

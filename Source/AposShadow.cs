@@ -90,7 +90,7 @@ public class AposShadow : MonoBehaviour
         }
         else if (!has && Time.time - calmSince >= CalmTime)
         {
-            p.Buffs.AddBuff(Buff);
+            AposCompat.AddBuff(p.Buffs, Buff);
         }
     }
 
@@ -129,7 +129,7 @@ public class AposShadow : MonoBehaviour
     {
         if (strikeTarget != target.entityId) return;
         strikeTarget = -1;
-        if (fatal && attacker != null && !attacker.IsDead() && HasStrike(attacker)) attacker.Buffs.AddBuff(Buff);
+        if (fatal && attacker != null && !attacker.IsDead() && HasStrike(attacker)) AposCompat.AddBuff(attacker.Buffs, Buff);
     }
 
     // Weapon damage only: burning/shock/bleeding ticks must not use up the Shadow

@@ -99,7 +99,7 @@ public static class AposMG
         AposMastery.SetStat(AposMastery.StatSpread, Mathf.Max(-1f, recoil / 100f));
         AposMastery.SetStat(AposMastery.StatMag, Drum[R("B3")] > 0f ? Mathf.Round(AposMastery.BaseMagazine(player) * Drum[R("B3")]) : 0f);
         // Wall of Fire: you move 40% slower while firing
-        if (R("A8") > 0 && firing) player.Buffs.AddBuff("buffAposWallSlow");
+        if (R("A8") > 0 && firing) AposCompat.AddBuff(player.Buffs, "buffAposWallSlow");
 
         // Emplacement: zombies in a 15 m cone in front are slowed by 30% even without a hit
         if (emplacement && Time.time >= nextCone)
@@ -198,7 +198,7 @@ public static class AposMG
             int b6 = R("B6");
             if (b6 > 0 && full)
             {
-                if (Random.value < ShredBleed[b6]) target.Buffs.AddBuff("buffInjuryBleeding");
+                if (Random.value < ShredBleed[b6]) AposCompat.AddBuff(target.Buffs, "buffInjuryBleeding");
                 if (Random.value < ShredLimb[b6]) AposMastery.RequestDismember();
             }
         }
@@ -214,7 +214,7 @@ public static class AposMG
             float r = lastFull ? 3f : 2f;
             int share = Mathf.Max(1, Mathf.RoundToInt(response.Strength * 0.5f));
             List<EntityAlive> hit = new List<EntityAlive>(Around(target.position, r));
-            target.Buffs.AddBuff("buffAposChainBlast"); // the explosion look
+            AposCompat.AddBuff(target.Buffs, "buffAposChainBlast"); // the explosion look
             foreach (EntityAlive e in hit)
             {
                 if (e == target) continue;
@@ -242,12 +242,12 @@ public static class AposMG
         e.Buffs.SetCustomVar("aposSupSlow", -slow);
         e.Buffs.SetCustomVar("aposSupFull", full ? 1f : 0f);
         e.Buffs.SetCustomVar("aposSupTime", 8f * (1f + LongSuppression[R("A9")]));   // minor A9: suppression lasts longer
-        if (!e.Buffs.HasBuff("buffAposSuppressed")) e.Buffs.AddBuff("buffAposSuppressed");
+        if (!e.Buffs.HasBuff("buffAposSuppressed")) AposCompat.AddBuff(e.Buffs, "buffAposSuppressed");
         // Wall of Fire: a fully suppressed zombie stops while you keep hitting it (and 2 s more); elites only -80%
         if (full && R("A8") > 0)
         {
             e.Buffs.SetCustomVar("aposWallStop", AposElites.IsElite(e) ? -0.8f : -1f);
-            e.Buffs.AddBuff("buffAposWallStop", -1, true, false, 2f);
+            AposCompat.AddBuff(e.Buffs, "buffAposWallStop", -1, true, false, 2f);
         }
     }
 
