@@ -163,10 +163,11 @@ public static class AposStatus
         {
             BuffValue v = active[i];
             string n = v != null ? v.BuffName : null;
-            if (n == null || v.Remove || n.EndsWith("Cooldown") || n.EndsWith("Particle") || n.EndsWith("CHTrigger") || n == "buffBurningHazardPlayer") continue;
+            // BuffName comes lower-case from the game ("buffinjurybleeding"): compare without case
+            if (n == null || v.Remove || n.EndsWith("Cooldown", System.StringComparison.OrdinalIgnoreCase) || n.EndsWith("Particle", System.StringComparison.OrdinalIgnoreCase) || n.EndsWith("CHTrigger", System.StringComparison.OrdinalIgnoreCase) || string.Equals(n, "buffBurningHazardPlayer", System.StringComparison.OrdinalIgnoreCase)) continue;
             for (int k = 0; k < EffectPrefix.Length; k++)
             {
-                if (!n.StartsWith(EffectPrefix[k])) continue;
+                if (!n.StartsWith(EffectPrefix[k], System.StringComparison.OrdinalIgnoreCase)) continue;
                 int kind = EffectKind[k];
                 kindOn[kind] = true;
                 BuffClass bc = v.BuffClass;

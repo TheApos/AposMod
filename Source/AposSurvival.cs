@@ -8,7 +8,7 @@ using UnityEngine;
 
 public class AposSurvival : MonoBehaviour
 {
-    static readonly HashSet<string> FoodBuffs = new HashSet<string>
+    static readonly HashSet<string> FoodBuffs = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase)
     {
         "buffAtomicSmoothieRun", "buffBeer", "buffBlackStrapCoffee", "buffBurntSmoothieRun", "buffBurnt_Hazard_Over",
         "buffChickenNuggets", "buffChickenWings", "buffCoffee", "buffDesert_Hazard_Over", "buffDrunkGrandpasAwesomeSauce",

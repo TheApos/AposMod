@@ -176,7 +176,7 @@ public class AposWardrobe : MonoBehaviour
         foreach (BuffValue b in p.Buffs.ActiveBuffs)
         {
             string n = b.BuffName;
-            if (n != null && n.StartsWith("buff") && n.EndsWith("SetBonus")) return true;
+            if (n != null && n.StartsWith("buff", System.StringComparison.OrdinalIgnoreCase) && n.EndsWith("SetBonus", System.StringComparison.OrdinalIgnoreCase)) return true;   // BuffName is lower-case
         }
         bool spare = false;
         p.bag.PerformActionOnSlots(s =>
