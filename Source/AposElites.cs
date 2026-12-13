@@ -614,7 +614,13 @@ public class AposElites : MonoBehaviour
     // so the tag almost never showed.) The ray starts a bit in front of the player and stops short of the target.
     public static bool InSight(EntityPlayerLocal p, EntityAlive e)
     {
-        Vector3 from = p.getHeadPosition(), to = e.getHeadPosition();
+        return InSight(p, e.getHeadPosition());
+    }
+
+    // to: a point in logical world coordinates (like getHeadPosition, not transform.position)
+    public static bool InSight(EntityPlayerLocal p, Vector3 to)
+    {
+        Vector3 from = p.getHeadPosition();
         Vector3 d = to - from;
         float dist = d.magnitude;
         if (dist < 1.5f) return true;

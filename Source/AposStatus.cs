@@ -211,9 +211,14 @@ public static class AposStatus
             if ((e.position - p.position).sqrMagnitude > Range * Range) continue;
             Collect(p, e);
             if (tags.Count == 0) continue;
-            Vector3 vp = cam.WorldToViewportPoint(e.transform.position + Vector3.up * (e.height * e.transform.localScale.y + 0.2f));
+            // a zombie on the ground (ragdoll / knockdown): its root transform stays where it fell from and its head is at
+            // ground level, so the row follows the pelvis and the sight ray aims just above it
+            Transform pelvis = AposMelee.Down(e) && e.emodel != null ? e.emodel.bipedPelvisTransform : null;
+            Vector3 anchor = pelvis != null ? pelvis.position + Vector3.up * 0.8f
+                                            : e.transform.position + Vector3.up * (e.height * e.transform.localScale.y + 0.2f);
+            Vector3 vp = cam.WorldToViewportPoint(anchor);
             if (vp.z <= 0f || vp.x < -0.1f || vp.x > 1.1f || vp.y < -0.1f || vp.y > 1.1f) continue;
-            if (!AposElites.InSight(p, e)) continue;
+            if (pelvis != null ? !AposElites.InSight(p, pelvis.position + Origin.position + Vector3.up * 0.4f) : !AposElites.InSight(p, e)) continue;
             // widths: icon + its number
             float total = 0f;
             float[] w = new float[tags.Count];
