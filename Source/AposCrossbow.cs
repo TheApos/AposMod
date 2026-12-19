@@ -220,8 +220,8 @@ public static class AposCrossbow
         List<EntityAlive> hit = new List<EntityAlive>(AposBowTree.Around(pos, radius));
         AposFx.Blast(pos + Vector3.up * (c.Body != null ? 1f : 0.3f));
         AposFx3D.Boom(pos + Vector3.up * 0.5f, radius);
-        if (c.Body != null && !c.Body.IsDead()) AposCompat.AddBuff(c.Body.Buffs, "buffAposChainBlast");
-        else if (hit.Count > 0) AposCompat.AddBuff(hit[0].Buffs, "buffAposChainBlast");
+        if (c.Body != null && !c.Body.IsDead()) AposFx.BlastOn(c.Body);
+        else if (hit.Count > 0) AposFx.BlastOn(hit[0]);
         int b3 = R("B3"), b6 = R("B6");
         bool innerKill = false;
         List<EntityAlive> markedDead = new List<EntityAlive>();

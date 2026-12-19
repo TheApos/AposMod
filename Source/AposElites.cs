@@ -238,7 +238,7 @@ public class AposElites : MonoBehaviour
     static void Blast(EntityAlive dead)
     {
         int s = StarIndex(dead);
-        AposCompat.AddBuff(dead.Buffs, "buffAposChainBlast"); // visual only
+        AposFx.BlastOn(dead); // visual only
         List<Entity> list = GameManager.Instance.World.Entities.list;
         for (int i = 0; i < list.Count; i++)
         {

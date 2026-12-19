@@ -30,6 +30,7 @@ public static class AposSettings
     public static string HudPos = "below"; // attack counters: below / right / left of the crosshair
     public static bool ArmorBar = true;     // combat armor bar above the toolbelt (AposArmor.cs): aposhud armor on|off
     public static float ArmorY = 0f;        // ... moved up (+) or down (-) in 1080p pixels: aposhud armor y N
+    public static float BlastVolume = 0.3f; // volume of the mod's damage-free explosion looks (Earthquake, Chain Reaction...): aposfx volume N
     public static bool LootBagBeam = false; // loot beam above vanilla zombie loot bags (AposElites.UpdateGlows) // item names / name starts elites never drop (AposElites.WeaponPool)
 
     static string file;
@@ -73,6 +74,8 @@ public static class AposSettings
                     EliteBiomeDrop[i] = Clamp(ReadFloat(el, DropAttrs[i], fallback), 0f, 100f);
                 }
             }
+            XmlElement fx = doc.DocumentElement["Effects"];
+            if (fx != null) BlastVolume = Clamp(ReadFloat(fx, "blastVolume", BlastVolume), 0f, 1f);
             XmlElement lb = doc.DocumentElement["LootBeam"];
             if (lb != null) LootBagBeam = ReadBool(lb, "bags", LootBagBeam);
             XmlElement h = doc.DocumentElement["Hud"];
@@ -140,6 +143,10 @@ public static class AposSettings
                 el.SetAttribute(DropAttrs[i], EliteBiomeDrop[i].ToString("0.##", CultureInfo.InvariantCulture));
             }
             root.AppendChild(el);
+            root.AppendChild(doc.CreateComment(" Effects: blastVolume 0-1 = volume of the mod's explosion looks (Earthquake, Chain Reaction, elite and charge blasts; they do no damage). 1 = the game's full explosion sound (in game: aposfx volume N) "));
+            XmlElement fx = doc.CreateElement("Effects");
+            fx.SetAttribute("blastVolume", BlastVolume.ToString("0.##", CultureInfo.InvariantCulture));
+            root.AppendChild(fx);
             root.AppendChild(doc.CreateComment(" Loot beam (like the one above Eridium) above vanilla zombie loot bags. Many beams on blood moons (in game: aposbags on|off) "));
             XmlElement lb = doc.CreateElement("LootBeam");
             lb.SetAttribute("bags", LootBagBeam ? "true" : "false");

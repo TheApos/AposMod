@@ -128,7 +128,7 @@ public static class AposCombat
             // Demolitions Expert 5 "Chain Reaction": a zombie killed by your explosive blows up too
             if (IsExplosive(weaponClass) && AposAffixes.Level(attacker, "perkDemolitionsExpert") >= 5)
             {
-                AposCompat.AddBuff(target.Buffs, "buffAposChainBlast"); // visual only
+                AposFx.BlastOn(target); // visual only
                 int blast = Mathf.Max(ChainDamage, Mathf.RoundToInt(response.Strength * ChainShare));
                 List<EntityAlive> hit = new List<EntityAlive>(Around(world, target, ChainRadius));
                 if (hit.Count > 0 && AposSplash.IsLocal(attacker.entityId)) AposReactions.Add(AposReactions.ChainReaction, blast, hit.Count);

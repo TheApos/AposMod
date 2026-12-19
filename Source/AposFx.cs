@@ -7,17 +7,43 @@ using UnityEngine;
 
 public static class AposFx
 {
-    public static void Blast(Vector3 worldPos)
+    // a damage-free explosion look of the game's explosion prefab number `index` (11 = the quake / charge blast,
+    // 13 = the one of the XML Explode action), its sound turned down to Settings.xml blastVolume
+    public static void Blast(Vector3 worldPos) { Blast(worldPos, 11); }
+
+    // the explosion look on an entity, where the XML Explode action puts it (prefab 13 above the head)
+    public static void BlastOn(EntityAlive e) { if (e != null) Blast(e.getHeadPosition() + Vector3.up * 0.5f, 13); }
+
+    public static void Blast(Vector3 worldPos, int index)
     {
         try
         {
             GameManager gm = GameManager.Instance;
+            if (gm == null) return;
             // the block-change list must not be null: ExplosionClient reads its Count
-            if (gm != null) gm.ExplosionClient(worldPos, Quaternion.identity, 11, 0, 0f, 0f, -1, new List<BlockChangeInfo>());
+            GameObject go = gm.ExplosionClient(worldPos, Quaternion.identity, index, 0, 0f, 0f, -1, new List<BlockChangeInfo>());
+            if (go != null) Quiet(go, AposSettings.BlastVolume);
         }
         catch (System.Exception e)
         {
             Debug.LogWarning("[AposMod] Blast effect failed: " + e.Message);
+        }
+    }
+
+    // the explosion prefab plays its sound in vp_Explosion.DoExplode on its first Update (AudioSource.Play keeps the
+    // volume set here), so lowering it right after the prefab is made is enough
+    static void Quiet(GameObject go, float volume)
+    {
+        foreach (vp_Explosion ex in go.GetComponentsInChildren<vp_Explosion>(true))
+        {
+            if (volume <= 0f) { ex.Sound = null; continue; }
+            AudioSource a = ex.Audio;
+            if (a != null) a.volume *= volume;
+        }
+        foreach (AudioSource a in go.GetComponentsInChildren<AudioSource>(true))
+        {
+            if (volume <= 0f) a.mute = true;
+            else if (a.volume > volume) a.volume = volume;
         }
     }
 
@@ -601,7 +627,7 @@ public class AposFxCommand : ConsoleCmdAbstract
 {
     public override string[] getCommands() { return new string[] { "aposfx" }; }
 
-    public override string getDescription() { return "AposMod: show an effect in front of you: aposfx shock|boom|bolt|quake [doom]|echo|knock|chain|impact|tracer|slug|edge | list [filter] (the game's loaded particle effects) | p <name> (spawn one)"; }
+    public override string getDescription() { return "AposMod: aposfx volume N (0-1: the volume of the mod's explosion looks) | show an effect in front of you: aposfx shock|boom|bolt|quake [doom]|echo|knock|chain|impact|tracer|slug|edge | list [filter] (the game's loaded particle effects) | p <name> (spawn one)"; }
 
     public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
     {
@@ -611,6 +637,18 @@ public class AposFxCommand : ConsoleCmdAbstract
         Vector3 f = p.GetLookVector(); f.y = 0f; f.Normalize();
         Vector3 at = p.position + f * 4f + Vector3.up * 0.5f;
         string what = _params.Count > 0 ? _params[0] : "shock";
+        if (what == "volume")
+        {
+            float v;
+            if (_params.Count > 1 && float.TryParse(_params[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out v))
+            {
+                AposSettings.BlastVolume = AposSettings.Clamp(v, 0f, 1f);
+                AposSettings.Save();
+            }
+            SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Explosion look volume (Earthquake, Chain Reaction, blasts): "
+                + AposSettings.BlastVolume.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + " (0 = silent, 1 = the game's full explosion; aposfx volume N)");
+            return;
+        }
         if (what == "boom") { AposFx.Blast(at); AposFx3D.Boom(at, 3f); }
         else if (what == "quake") AposFx3D.Quake(p, at, 4f, true, _params.Count > 1 && _params[1] == "doom");
         else if (what == "echo") AposFx3D.Quake(p, at, 4f, false, false);

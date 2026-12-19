@@ -214,7 +214,7 @@ public static class AposMG
             float r = lastFull ? 3f : 2f;
             int share = Mathf.Max(1, Mathf.RoundToInt(response.Strength * 0.5f));
             List<EntityAlive> hit = new List<EntityAlive>(Around(target.position, r));
-            AposCompat.AddBuff(target.Buffs, "buffAposChainBlast"); // the explosion look
+            AposFx.BlastOn(target); // the explosion look
             foreach (EntityAlive e in hit)
             {
                 if (e == target) continue;
