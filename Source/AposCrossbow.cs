@@ -311,6 +311,8 @@ public static class AposProjectiles
     // The hit happens inside checkCollision, so the ammo of the projectile being checked is kept here meanwhile.
     static string current;
     static int currentFrame = -1;
+    // an arrow / bolt is being checked right now (its hit runs inside checkCollision)
+    public static bool Checking { get { return current != null && Time.frameCount == currentFrame; } }
 
     // the ammo item name of an arrow / bolt hit (or the attacking item's own name for anything else)
     public static string AmmoOf(DamageSource source)
@@ -335,6 +337,12 @@ public static class AposProjectiles
         try
         {
             if (__state != ProjectileMoveScript.State.Active || __instance.state == ProjectileMoveScript.State.Active) return;
+            if (__instance.state == ProjectileMoveScript.State.Sticky && StuckToShooter(__instance))
+            {
+                Debug.Log("[AposMod] An arrow stuck to its shooter, removed");
+                ProjectileManager.RemoveProjectile(__instance.ProjectileID, false);
+                return;
+            }
             if (Time.time - lastEntityHit < 0.1f) return;           // it stuck in a zombie: the hit hooks handle that
             World world = GameManager.Instance.World;
             EntityPlayerLocal player = world != null ? world.GetPrimaryPlayer() : null;
@@ -349,5 +357,38 @@ public static class AposProjectiles
         {
             Debug.LogError("[AposMod] Projectile hook failed: " + e);
         }
+    }
+
+    // stuck arrows live 180 s: one that hangs on the player's own body or camera blocks the view all that time
+    static bool StuckToShooter(ProjectileMoveScript arrow)
+    {
+        EntityPlayerLocal p = arrow.firingEntity as EntityPlayerLocal;
+        if (p == null) return false;
+        Transform t = arrow.transform;
+        return t.IsChildOf(p.transform) || (p.playerCamera != null && t.IsChildOf(p.playerCamera.transform))
+            || ItemActionAttack.FindHitEntity(Voxel.voxelRayHitInfo) == p;
+    }
+}
+
+// What an arrow hit is kept in the shared static Voxel.voxelRayHitInfo. checkCollision calls ItemActionAttack.Hit (damage,
+// splinters, every mod's hit hooks) and only THEN reads it again to choose what the arrow sticks to. Any ray cast during
+// the hit (e.g. a zombie looking for the player) replaces it, and the arrow sticks to whatever that ray met - the player
+// too. So the hit info is put back after the hit.
+[HarmonyLib.HarmonyPatch(typeof(ItemActionAttack), "Hit")]
+public static class AposArrowHitInfo
+{
+    [HarmonyLib.HarmonyPriority(HarmonyLib.Priority.First)]
+    static void Prefix(out WorldRayHitInfo __state)
+    {
+        __state = AposProjectiles.Checking && Voxel.voxelRayHitInfo != null ? Voxel.voxelRayHitInfo.Clone() : null;
+    }
+
+    [HarmonyLib.HarmonyPriority(HarmonyLib.Priority.Last)]
+    static void Postfix(WorldRayHitInfo __state)
+    {
+        if (__state == null || Voxel.voxelRayHitInfo == null) return;
+        if (Voxel.voxelRayHitInfo.transform != __state.transform || Voxel.voxelRayHitInfo.tag != __state.tag)
+            Debug.Log("[AposMod] Arrow hit info was replaced during the hit (" + __state.tag + " -> " + Voxel.voxelRayHitInfo.tag + "), restored");
+        Voxel.voxelRayHitInfo.CopyFrom(__state);
     }
 }
